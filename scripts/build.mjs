@@ -357,7 +357,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
   ${STRETCH.map(([a, v, b, cap], i) => `
   <div class="stretch__row ${i % 2 ? 'stretch__row--r' : ''}" data-stretch-row>
     <p class="stretch__word" aria-label="${a}${v}${b}"><span aria-hidden="true">${a}<span class="stretch__v" data-stretch-v="${v}">${v.repeat(3)}</span>${b}.</span></p>
-    <p class="stretch__cap">${cap}</p>
+    
   </div>`).join('')}
 </section>
 
@@ -386,7 +386,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
         <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'cold-coco') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
         <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>`}
         <div class="how__labels">
-          ${['Add ice', 'Pour milk', 'Add Cold Coco premix', 'Blend', 'Perfect Cold Coco'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
+          ${['Add ice', 'Pour milk', 'Add Cold Coco premix', 'Blend'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
         </div>
       </div>
     </div>

@@ -422,6 +422,7 @@
         $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
         $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === beat));
         if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.46 && f < 0.7);
+        $('[data-coco-film]', how)?.classList.toggle('is-done', f >= 0.995);
         coco.kick();
       } else {
         const step = Math.min(2, Math.floor(p * 3));
