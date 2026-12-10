@@ -828,3 +828,11 @@ p, li, .lead { font-weight: 500; }
   .taste__media video, .taste__media img { object-position: 88% 12%; }
   .taste::before { background: linear-gradient(90deg, rgba(27, 13, 8, .9) 0%, rgba(27, 13, 8, .4) 40%, rgba(27, 13, 8, 0) 60%); }
 }
+
+/* finished glass stays alive: slow breathe and a moving light sweep */
+.how__film::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 236, 210, .16) 47%, transparent 56%); background-size: 260% 100%; transition: opacity .8s var(--ease); }
+.how__film.is-done::after { opacity: 1; animation: glassSheen 4.5s ease-in-out infinite; }
+.how__film.is-done .how__canvas { animation: glassBreathe 5s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+@keyframes glassSheen { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+@keyframes glassBreathe { from { transform: scale(1) translateY(0); } to { transform: scale(1.025) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .how__film.is-done::after, .how__film.is-done .how__canvas { animation: none; } }
