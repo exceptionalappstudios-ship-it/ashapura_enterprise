@@ -251,7 +251,7 @@
       beats.forEach((el, i) => el.classList.toggle('is-active', p >= BEATS[i][0] && p < BEATS[i][1]));
     };
     const tick = () => {
-      st.cur += (st.target - st.cur) * 0.16;
+      st.cur += (st.target - st.cur) * 0.1;
       if (Math.abs(st.target - st.cur) < 0.0004) st.cur = st.target;
       apply(st.cur);
       draw(Math.round(clamp((st.cur - 0.06) / 0.9) * (n - 1)));
@@ -308,7 +308,7 @@
       if (!film.classList.contains('is-ready')) film.classList.add('is-ready');
     };
     const tick = () => {
-      st.cur += (st.target - st.cur) * 0.18;
+      st.cur += (st.target - st.cur) * 0.1;
       if (Math.abs(st.target - st.cur) < 0.0005) st.cur = st.target;
       draw(Math.round(st.cur * (n - 1)));
       st.raf = st.cur !== st.target ? requestAnimationFrame(tick) : 0;
@@ -377,12 +377,12 @@
       if (coco) {
         coco.target = Math.min(1, p / 0.9); // last 10% of the scroll holds the finished glass
         const f = coco.target;
-        // film beats: 0-.25 ice, .25-.5 milk, .5-.75 premix, .75-1 blend
-        const step = f < 0.5 ? 0 : f < 0.75 ? 1 : 2;
-        const beat = f >= 0.995 ? 4 : Math.min(3, Math.floor(f * 4));
+        // film beats (clips 5s, 5s, 5s, 6s): ice, milk, premix, blend
+        const step = f < 0.476 ? 0 : f < 0.714 ? 1 : 2;
+        const beat = f >= 0.995 ? 4 : f < 0.238 ? 0 : f < 0.476 ? 1 : f < 0.714 ? 2 : 3;
         $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
         $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === beat));
-        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.47 && f < 0.72);
+        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.46 && f < 0.7);
         coco.kick();
       } else {
         const step = Math.min(2, Math.floor(p * 3));
