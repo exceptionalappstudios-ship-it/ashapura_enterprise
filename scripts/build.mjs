@@ -424,10 +424,6 @@ function home(r) {
           <h3 class="fcard__name"><a href="${r}products/${p.slug}/">${p.short}</a></h3>
           <p class="fcard__tag">${esc(p.tagline)}</p>
           <p class="fcard__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
-          <div class="pcta">
-            <button class="btn btn--ink" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('cart')} Add to cart</button>
-            <a class="btn btn--text" href="${r}products/${p.slug}/">Details ${icon('arrow')}</a>
-          </div>
         </div>
       </article>`).join('')}
     </div>
@@ -441,7 +437,6 @@ function home(r) {
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
     <p>The café shake you love, made in your kitchen or behind your counter in minutes.</p>
-    <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
   </div>
 </section>
 
@@ -452,7 +447,6 @@ function home(r) {
       <p class="kicker">For shake lovers</p>
       <h3>Your favourite shakes, whenever you crave them.</h3>
       <p>Café-style at home, in minutes. No barista needed.</p>
-      <a class="btn btn--ink btn--lg" href="${r}products/">Shop now ${icon('arrow')}</a>
     </article>
     <article class="aud aud--biz reveal" style="--i:1">
       ${photo(r, 'cafe', 'Café owner serving shakes', 'aud__photo', '(max-width: 900px) 100vw, 640px')}
@@ -461,7 +455,6 @@ function home(r) {
         <p class="kicker kicker--light">For business owners</p>
         <h3>Put shakes on your menu without the complicated prep.</h3>
         <p>Give customers delicious, consistent shakes. Our premixes make it easy to expand your menu.</p>
-        <a class="btn btn--caramel btn--lg" href="${r}bulk-orders/">Explore bulk orders ${icon('arrow')}</a>
       </div>
     </article>
   </div>
@@ -473,10 +466,6 @@ function home(r) {
     <div class="biz__copy reveal">
       <h2 class="h2 h2--light">Your shake business<br><em>could start here.</em></h2>
       <p class="lead lead--light">Dreaming of your own food business? Our easy-to-prepare premixes help you serve delicious shakes without complicated preparation.</p>
-      <div class="biz__ctas">
-        <a class="btn btn--caramel btn--lg" href="${r}bulk-orders/?type=Starting%20a%20new%20business#enquiry">Start your business today ${icon('arrow')}</a>
-        <button class="btn btn--ghost-light btn--lg" data-open-sample>Order a sample</button>
-      </div>
     </div>
     <ul class="biz__list">
       ${[
@@ -520,7 +509,6 @@ ${partners.length ? `
         </a>
       </li>`).join('')}
     </ul>
-    <p class="partners__cta reveal">Serving AE Foods at your café? <a href="${r}bulk-orders/#enquiry">Join them</a></p>
   </div>
 </section>` : ''}
 
@@ -534,7 +522,6 @@ ${partners.length ? `
         <li>${icon('check')} All four flavours available in bulk</li>
         <li>${icon('check')} Distributor enquiries welcome</li>
       </ul>
-      <a class="btn btn--wa" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
     </div>
     <div class="bulk__card reveal" style="--i:1">${bulkForm(r)}</div>
   </div>

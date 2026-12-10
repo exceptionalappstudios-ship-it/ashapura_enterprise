@@ -675,3 +675,8 @@ p, li, .lead { font-weight: 500; }
   .pcafe__name { margin-top: 0; flex: 1; }
   .pcafe__via { flex-basis: 100%; }
 }
+
+/* ---------- Fewer CTAs (v3): whole flavour card is the link ---------- */
+.fcard { position: relative; cursor: pointer; }
+.fcard__name a::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.aud p:not(.kicker):last-child, .biz__copy .lead { margin-bottom: 0; }
