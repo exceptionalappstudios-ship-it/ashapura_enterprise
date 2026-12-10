@@ -131,6 +131,46 @@
   }
 
   /* ---------------- Hero flavour switcher ---------------- */
+
+  /* ---------- Flavour wheel ---------- */
+  const fw = $('[data-fw]');
+  if (fw) {
+    const data = JSON.parse($('[data-fw-data]', fw).textContent);
+    const items = $$('[data-fw-item]', fw); const cards = $$('[data-fw-card]', fw); const dots = $$('.fw__dots button', fw);
+    const ring = $('[data-fw-ring]', fw); const n = items.length; let cur = 0; let timer;
+    const go = (k) => {
+      cur = (k + n) % n;
+      items.forEach((it, i) => {
+        let d = (i - cur + n) % n; if (d > n / 2) d -= n;
+        it.style.setProperty('--d', d);
+        it.classList.toggle('is-active', d === 0); it.classList.toggle('is-far', Math.abs(d) > 1);
+      });
+      cards.forEach((c, i) => { c.classList.toggle('is-active', i === cur); c.setAttribute('aria-hidden', String(i !== cur)); });
+      dots.forEach((b, i) => b.setAttribute('aria-selected', String(i === cur)));
+      const f = data[cur];
+      fw.style.setProperty('--fbg', f.bg); fw.style.setProperty('--fink', f.ink); fw.style.setProperty('--facc', f.acc);
+      if (ring) ring.textContent = `${f.name} ✦ `.repeat(3);
+    };
+    const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 5200); };
+    fw.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-fw-go]');
+      if (g) {
+        const k = +g.dataset.fwGo;
+        if (k === cur && g.classList.contains('fw__pick')) { location.href = $(`[data-fw-card="${k}"] .fw__name a`, fw).href; return; }
+        go(k); restart(); return;
+      }
+      if (e.target.closest('[data-fw-prev]')) { go(cur - 1); restart(); }
+      if (e.target.closest('[data-fw-next]')) { go(cur + 1); restart(); }
+      if (e.target.closest('[data-order-now]')) setTimeout(() => { location.href = `${document.body.dataset.root || '/'}checkout/`; }, 150);
+    });
+    let sx = null;
+    fw.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    fw.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); } });
+    fw.addEventListener('mouseenter', () => clearInterval(timer));
+    fw.addEventListener('mouseleave', restart);
+    go(0); restart();
+  }
+
   const hero = $('[data-hero]');
   if (hero) {
     const data = JSON.parse($('[data-hero-data]', hero).textContent);
