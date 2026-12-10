@@ -536,7 +536,7 @@ em { font-style: italic; font-weight: 500; }
 .ribbon__text { font-family: var(--f-display); font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 32px; letter-spacing: .01em; fill: var(--cocoa); dominant-baseline: central; }
 
 /* ---------- How it works (pinned) ---------- */
-.how { position: relative; height: 320vh; background: var(--cocoa-2); color: var(--paper); }
+.how { position: relative; height: 420vh; background: var(--cocoa-2); color: var(--paper); }
 .how__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; overflow: hidden; }
 .how__spot { position: absolute; left: 70%; top: -10%; width: 70vmin; height: 120%; transform: translateX(-50%); background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(255, 214, 160, .28) 172deg, rgba(255, 224, 180, .38) 180deg, rgba(255, 214, 160, .28) 188deg, transparent 200deg); filter: blur(10px); mix-blend-mode: screen; }
 .how__sticky::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 45% at 70% 62%, rgba(197, 138, 80, .35), transparent 70%), radial-gradient(70% 50% at 70% 100%, rgba(118, 80, 59, .5), transparent 70%); }
@@ -608,6 +608,35 @@ em { font-style: italic; font-weight: 500; }
 
 /* ---------- Heavy type (v3) ---------- */
 body { font-weight: 500; }
+
+/* ---------- How it works: scroll-scrubbed Cold Coco film ---------- */
+.how__film { position: absolute; inset: -6% -4%; -webkit-mask-image: radial-gradient(closest-side at 50% 54%, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side at 50% 54%, #000 58%, transparent 100%); }
+.how__canvas, .how__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.how__canvas { opacity: 0; transition: opacity .6s var(--ease); }
+.how__film.is-ready .how__canvas { opacity: 1; }
+.how__film.is-ready .how__poster { opacity: 0; }
+.how__packwrap { position: absolute; right: 2%; top: 8%; width: clamp(80px, 22%, 150px); aspect-ratio: 990 / 1511; opacity: 0; transform: translate(30px, -20px) rotate(18deg) scale(.9); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; }
+.how__packwrap.is-active { opacity: 1; transform: translate(0, 0) rotate(-14deg) scale(1); }
+.how__pack { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
+.how__label[data-how-label='2'] { left: -4%; bottom: 34%; }
+.how__label[data-how-label='3'] { right: 4%; bottom: 30%; }
+.how__label[data-how-label='4'] { left: 50%; bottom: 4%; translate: -50% 0; background: var(--caramel); color: var(--cocoa-2); border-color: transparent; }
+@media (max-width: 900px) {
+  .how { height: 380vh; }
+  .how__sticky { align-items: start; padding-top: 72px; }
+  .how .h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .how__stage { height: 46vh; height: 46svh; }
+  .how__copy .kicker { margin-bottom: 4px; }
+  .how__steps { margin-top: 8px; }
+  .how__film { inset: -4% -6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how { height: auto; }
+  .how__sticky { position: relative; height: auto; padding: 80px 0; }
+  .how__step { opacity: 1; }
+  .how__canvas { display: none; }
+  .how__label[data-how-label='4'] { opacity: 1; transform: none; }
+}
 h1, h2, h3, h4, .nav__brand, .mmenu nav a, .stretch__word, .hero__word span, .ribbon__text, .faq__item summary, .how__n, .final__title, .hero__title { font-weight: 400 !important; font-style: normal !important; font-variation-settings: normal !important; letter-spacing: .005em; }
 h1, h2, .hero__title, .final__title, .stretch__word, .hero__word span { text-transform: uppercase; line-height: .95; }
 h3, h4 { letter-spacing: .01em; }

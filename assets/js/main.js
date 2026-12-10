@@ -195,6 +195,63 @@
     upd();
   }
 
+  /* ---------------- Cold Coco scroll film (canvas frame sequence) ---------------- */
+  const coco = (() => {
+    const film = $('[data-coco-film]');
+    if (!film || reduced) return null;
+    const canvas = $('[data-coco-canvas]', film);
+    const ctx = canvas.getContext('2d');
+    const n = +film.dataset.frames;
+    const set = innerWidth <= 900 ? 'm' : 'd';
+    const url = (i) => `${film.dataset.base}${set}/${String(i + 1).padStart(4, '0')}.webp`;
+    const frames = new Array(n);
+    const st = { target: 0, cur: 0, drawn: -1, raf: 0, pack: $('[data-coco-pack]') };
+    const size = () => {
+      const r = canvas.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); st.drawn = -1;
+    };
+    const nearest = (i) => { for (let k = 0; k < n; k++) { if (frames[i - k] && frames[i - k].ok) return i - k; if (frames[i + k] && frames[i + k].ok) return i + k; } return -1; };
+    const draw = (i) => {
+      const j = nearest(i); if (j < 0 || j === st.drawn) return;
+      const im = frames[j]; const cw = canvas.width; const ch = canvas.height;
+      const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const w = im.naturalWidth * s; const h = im.naturalHeight * s;
+      ctx.drawImage(im, (cw - w) / 2, (ch - h) * 0.62, w, h);
+      st.drawn = j;
+      if (!film.classList.contains('is-ready')) film.classList.add('is-ready');
+    };
+    const tick = () => {
+      st.cur += (st.target - st.cur) * 0.18;
+      if (Math.abs(st.target - st.cur) < 0.0005) st.cur = st.target;
+      draw(Math.round(st.cur * (n - 1)));
+      st.raf = st.cur !== st.target ? requestAnimationFrame(tick) : 0;
+    };
+    st.kick = () => { if (!st.raf) st.raf = requestAnimationFrame(tick); };
+    // load coarse-to-fine so the whole film can be scrubbed early
+    const order = []; const seen = new Set();
+    [16, 8, 4, 2, 1].forEach((step) => { for (let i = 0; i < n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    if (!seen.has(n - 1)) order.splice(1, 0, n - 1);
+    let started = false;
+    const load = () => {
+      if (started) return; started = true;
+      let q = 0; let active = 0;
+      const next = () => {
+        while (active < 6 && q < order.length) {
+          const i = order[q++]; const im = new Image(); active++;
+          im.decoding = 'async';
+          im.onload = () => { im.ok = true; active--; st.drawn = -1; draw(Math.round(st.cur * (n - 1))); next(); };
+          im.onerror = () => { active--; next(); };
+          im.src = url(i); frames[i] = im;
+        }
+      };
+      next();
+    };
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(film);
+    size();
+    addEventListener('resize', () => { size(); draw(Math.round(st.cur * (n - 1))); });
+    return st;
+  })();
+
   /* ---------------- Scroll-driven effects ---------------- */
   const ribbon = $('[data-ribbon]');
   const how = $('[data-how]');
@@ -225,21 +282,33 @@
       f.style.setProperty('--sy', (((vh - r.top) / (vh + r.height) - 0.5) * (i % 2 ? 120 : 200)).toFixed(1));
     });
 
-    if (how && desktop()) {
+    if (how && (coco || desktop())) {
       const r = how.getBoundingClientRect();
       const total = r.height - vh;
       const p = Math.min(1, Math.max(0, -r.top / total));
-      const step = Math.min(2, Math.floor(p * 3));
-      $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
-      $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
       $('[data-how-bar]', how).style.setProperty('--p', p.toFixed(3));
-      const pw = $('[data-how-pouch]', how);
-      pw.style.setProperty('--ry', `${(-24 + p * 48).toFixed(1)}deg`);
-      pw.style.setProperty('--rz', `${(Math.sin(p * Math.PI * 2) * 3).toFixed(2)}deg`);
-      pw.style.setProperty('--ty', `${(Math.sin(p * Math.PI) * -24).toFixed(1)}px`);
-      pw.style.setProperty('--sc', (0.92 + Math.sin(p * Math.PI) * 0.1).toFixed(3));
-      const pouchIdx = Math.min(PRODUCTS.length - 1, Math.floor(p * PRODUCTS.length * 0.999));
-      $$('.how__pouch', how).forEach((im, i) => im.classList.toggle('is-active', i === pouchIdx));
+      if (coco) {
+        coco.target = Math.min(1, p / 0.9); // last 10% of the scroll holds the finished glass
+        const f = coco.target;
+        // film beats: 0-.25 ice, .25-.5 milk, .5-.75 premix, .75-1 blend
+        const step = f < 0.5 ? 0 : f < 0.75 ? 1 : 2;
+        const beat = f >= 0.995 ? 4 : Math.min(3, Math.floor(f * 4));
+        $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
+        $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === beat));
+        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.47 && f < 0.72);
+        coco.kick();
+      } else {
+        const step = Math.min(2, Math.floor(p * 3));
+        $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
+        $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
+        const pw = $('[data-how-pouch]', how);
+        pw.style.setProperty('--ry', `${(-24 + p * 48).toFixed(1)}deg`);
+        pw.style.setProperty('--rz', `${(Math.sin(p * Math.PI * 2) * 3).toFixed(2)}deg`);
+        pw.style.setProperty('--ty', `${(Math.sin(p * Math.PI) * -24).toFixed(1)}px`);
+        pw.style.setProperty('--sc', (0.92 + Math.sin(p * Math.PI) * 0.1).toFixed(3));
+        const pouchIdx = Math.min(PRODUCTS.length - 1, Math.floor(p * PRODUCTS.length * 0.999));
+        $$('.how__pouch', how).forEach((im, i) => im.classList.toggle('is-active', i === pouchIdx));
+      }
     }
   };
   if (!reduced) {
@@ -248,7 +317,7 @@
     onScroll();
   }
   // mobile: cycle pouches in the how-it-works spotlight
-  if (how && !reduced) {
+  if (how && !reduced && !coco) {
     let hi = 0;
     setInterval(() => {
       if (desktop()) return;
