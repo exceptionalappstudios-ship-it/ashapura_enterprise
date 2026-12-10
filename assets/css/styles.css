@@ -723,3 +723,7 @@ p, li, .lead { font-weight: 500; }
 .fcard { position: relative; cursor: pointer; }
 .fcard__name a::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .aud p:not(.kicker):last-child, .biz__copy .lead { margin-bottom: 0; }
+
+/* ---------- Curvy stretch words (v3) ---------- */
+.stretch__word { font-family: 'Shrikhand', var(--f-display) !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: -.01em !important; line-height: 1.1 !important; font-size: clamp(3rem, 8vw, 7.4rem) !important; padding-block: .06em; }
+@media (max-width: 900px) { .stretch__word { font-size: clamp(2.2rem, 11.5vw, 4rem) !important; } }
