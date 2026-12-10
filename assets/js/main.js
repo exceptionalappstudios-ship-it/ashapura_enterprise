@@ -44,7 +44,7 @@
     if (!w) location.href = url;
     return url;
   };
-  if (!waNumber) console.warn('[AE Foods] WHATSAPP_NUMBER is not set in assets/js/config.js — WhatsApp will open without a recipient.');
+  if (!waNumber) console.warn('[AE Foods] WHATSAPP_NUMBER is not set in assets/js/config.js, so WhatsApp will open without a recipient.');
   $$('[data-wa-link]').forEach((a) => {
     a.href = waUrl(a.dataset.waText || 'Hi AE Foods!');
     a.target = '_blank'; a.rel = 'noopener';
@@ -438,7 +438,7 @@
     const fd = new FormData(sampleForm);
     const flavours = fd.getAll('flavours');
     const msg = [
-      '*Free Sample / Order Request — AE Foods*',
+      '*Sample request from the AE Foods website*',
       '',
       `Name: ${fd.get('name')}`,
       `Phone: ${fd.get('phone')}`,
@@ -494,7 +494,7 @@
     const items = $('[data-cart-items]');
     if (items) {
       items.innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i)).join('') : `<div class="empty"><img src="${ROOT}assets/img/products/cold-coco-480.webp" alt="" width="110" height="168"><p>Your cart is empty.</p><a class="btn btn--dark" href="${ROOT}products/">Browse flavours</a></div>`;
-      $('[data-cart-subtotal]').textContent = cart.length ? totalText() : '—';
+      $('[data-cart-subtotal]').textContent = cart.length ? totalText() : '0';
       $('[data-cart-note]').textContent = cart.length && subtotal().unknown ? 'Prices for some items are confirmed with you on WhatsApp before payment.' : '';
       const cb = $('[data-checkout-btn]'); cb.toggleAttribute('aria-disabled', !cart.length); cb.style.pointerEvents = cart.length ? '' : 'none'; cb.style.opacity = cart.length ? '' : '.5';
     }
@@ -562,7 +562,7 @@
     box.classList.toggle('is-empty', !cart.length);
     $('[data-checkout-empty]', box).hidden = !!cart.length;
     $('[data-summary-items]', box).innerHTML = cart.map((l, i) => lineHtml(l, i)).join('');
-    $('[data-summary-total]', box).textContent = cart.length ? totalText() : '—';
+    $('[data-summary-total]', box).textContent = cart.length ? totalText() : '0';
   }
   const coForm = $('[data-checkout-form]');
   if (coForm) {
@@ -575,11 +575,11 @@
       if (!validate(coForm)) return;
       const fd = new FormData(coForm);
       const id = 'AE' + Date.now().toString(36).toUpperCase().slice(-6);
-      const lines = cart.map((l) => { const p = bySlug(l.slug); const pr = priceOf(l.slug, l.size); return `• ${p.name} (${l.size}) × ${l.qty}${pr != null ? ` — ${inr(pr * l.qty)}` : ''}`; });
+      const lines = cart.map((l) => { const p = bySlug(l.slug); const pr = priceOf(l.slug, l.size); return `• ${p.name} (${l.size}) × ${l.qty}${pr != null ? `: ${inr(pr * l.qty)}` : ''}`; });
       const msg = [
-        `*New order ${id} — AE Foods website*`, '', ...lines, '', `Subtotal: ${totalText()}`, '',
+        `*New order ${id} from the AE Foods website*`, '', ...lines, '', `Subtotal: ${totalText()}`, '',
         `Name: ${fd.get('name')}`, `Phone: ${fd.get('phone')}`, fd.get('email') ? `Email: ${fd.get('email')}` : null,
-        `Address: ${fd.get('address')}, ${fd.get('city')}, ${fd.get('state')} - ${fd.get('pincode')}`,
+        `Address: ${fd.get('address')}, ${fd.get('city')}, ${fd.get('state')} ${fd.get('pincode')}`,
         fd.get('notes') ? `Notes: ${fd.get('notes')}` : null,
       ].filter((x) => x != null).join('\n');
       const order = { id, items: cart, msg, at: Date.now() };
@@ -628,7 +628,7 @@
         products: fd.getAll('products').join(', '), message: fd.get('message') || '', page: location.href,
       };
       const msg = [
-        '*Bulk enquiry — AE Foods website*', '',
+        '*Bulk enquiry from the AE Foods website*', '',
         `Name: ${data.name}`, `Business: ${data.business}`, `Type: ${data.businessType}`, `City: ${data.city}`,
         `Phone: ${data.phone}`, `Email: ${data.email}`, `Products: ${data.products}`, `Quantity: ${data.quantity}`,
         data.message ? `Message: ${data.message}` : null,
@@ -646,8 +646,8 @@
         if (!stored) openWa(msg);
         status.hidden = false; status.classList.add('is-ok');
         status.innerHTML = stored
-          ? `Thank you, ${data.name.split(' ')[0]}! Your enquiry has been received — our team will contact you shortly.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Also chat on WhatsApp</a>`
-          : `Thank you, ${data.name.split(' ')[0]}! WhatsApp has opened with your enquiry — tap <strong>Send</strong> to reach our team.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Open WhatsApp again</a>`;
+          ? `Thank you, ${data.name.split(' ')[0]}! We’ve got your enquiry and our team will call you soon.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Also chat on WhatsApp</a>`
+          : `Thank you, ${data.name.split(' ')[0]}! WhatsApp has opened with your enquiry. Tap <strong>Send</strong> to reach our team.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Open WhatsApp again</a>`;
         track('generate_lead', { type: data.businessType, quantity: data.quantity });
         form.reset();
       } catch (err) {
