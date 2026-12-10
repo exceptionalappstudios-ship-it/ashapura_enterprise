@@ -536,7 +536,7 @@ em { font-style: italic; font-weight: 500; }
 .ribbon__text { font-family: var(--f-display); font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 32px; letter-spacing: .01em; fill: var(--cocoa); dominant-baseline: central; }
 
 /* ---------- How it works (pinned) ---------- */
-.how { position: relative; height: 420vh; background: var(--cocoa-2); color: var(--paper); }
+.how { position: relative; height: 640vh; background: var(--cocoa-2); color: var(--paper); }
 .how__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; overflow: hidden; }
 .how__spot { position: absolute; left: 70%; top: -10%; width: 70vmin; height: 120%; transform: translateX(-50%); background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(255, 214, 160, .28) 172deg, rgba(255, 224, 180, .38) 180deg, rgba(255, 214, 160, .28) 188deg, transparent 200deg); filter: blur(10px); mix-blend-mode: screen; }
 .how__sticky::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 45% at 70% 62%, rgba(197, 138, 80, .35), transparent 70%), radial-gradient(70% 50% at 70% 100%, rgba(118, 80, 59, .5), transparent 70%); }
@@ -622,7 +622,7 @@ body { font-weight: 500; }
 .how__label[data-how-label='3'] { right: 4%; bottom: 30%; }
 .how__label[data-how-label='4'] { left: 50%; bottom: 4%; translate: -50% 0; background: var(--caramel); color: var(--cocoa-2); border-color: transparent; }
 @media (max-width: 900px) {
-  .how { height: 380vh; }
+  .how { height: 560vh; }
   .how__sticky { align-items: start; padding-top: 72px; }
   .how .h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
   .how__stage { height: 46vh; height: 46svh; }

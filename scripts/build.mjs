@@ -349,7 +349,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <div class="hf__copy" data-hf-copy>
         <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
         <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
-        <p class="hero__sub">Just add milk, mix and pour. Thick, creamy shakes for everyday cravings, and a simple way for cafés and food businesses to serve them at scale.</p>
+        <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
         <div class="hero__ctas">
           <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
           <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
