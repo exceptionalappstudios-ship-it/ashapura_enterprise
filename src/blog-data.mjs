@@ -13,8 +13,8 @@ export const posts = [
       'A practical guide to starting a cold coco stall, kiosk or counter in Vadodara: picking a location, licences, equipment, menu, costing and getting your first regulars.',
     date: '2026-12-10',
     readMins: 7,
-    poster: 'cold-coco-business-vadodara',
-    posterAlt: 'Evening cold coco stall with glasses of cold coco and an AE Foods Cold Coco Premix pouch on the counter',
+    poster: 'cold-coco-business-vadodara-photo',
+    posterAlt: 'Small roadside cold coco stall at dusk with glasses of cold coco and a blender on the counter',
     tag: 'Start a business',
     excerpt:
       'Where to set up, what paperwork you need, what to buy and how to price your glass so the numbers make sense for you.',
@@ -113,8 +113,8 @@ export const posts = [
       'A guide for café and restaurant owners on adding a shake menu with premixes: building the menu, setting up the station, training staff, pricing and upselling.',
     date: '2026-12-10',
     readMins: 6,
-    poster: 'cafe-shakes-premix',
-    posterAlt: 'Café counter with a cold coco being poured and AE Foods Cold Coco and Coffee Frappe premix pouches beside it',
+    poster: 'cafe-shakes-premix-photo',
+    posterAlt: 'Barista pouring a chocolate shake into a glass next to an iced coffee frappe on a café counter',
     tag: 'For cafés',
     excerpt:
       'How to add a short, reliable shake menu that any staff member can make in the middle of a rush.',
@@ -184,8 +184,8 @@ export const posts = [
       'Five cold coco variations a café, stall or shake counter can add using one cold coco premix: classic, ice cream float, cookies and cream, caramel crunch and mocha.',
     date: '2026-12-10',
     readMins: 5,
-    poster: 'cold-coco-menu-ideas',
-    posterAlt: 'Five cold coco variations in glasses on a wooden table next to an AE Foods Cold Coco Premix pouch',
+    poster: 'cold-coco-menu-ideas-photo',
+    posterAlt: 'Four cold coco variations with chocolate shavings, ice cream, cookies and caramel on a wooden table',
     tag: 'Menu ideas',
     excerpt:
       'Turn one pouch into a full section of your menu with five variations that use the same base.',
