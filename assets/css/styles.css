@@ -866,3 +866,9 @@ body.menu-open .nav { position: fixed; }
 .fix__line { margin: 0; font-weight: 600; }
 @media (max-width: 1080px) { .fixes__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .fixes__grid { grid-template-columns: 1fr; } }
+
+/* home blog strip */
+.hblog { background: var(--cream); }
+.hblog__head { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; }
+.hblog__head .h2 em { color: var(--caramel); }
+.hblog__all { font-weight: 700; }
