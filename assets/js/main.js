@@ -195,6 +195,93 @@
     upd();
   }
 
+  /* ---------------- Hero: scroll-scrubbed Cold Coco film ---------------- */
+  const hf = (() => {
+    const root = $('[data-hero-film]');
+    if (!root || reduced) return null;
+    const film = $('[data-film]', root);
+    const canvas = $('[data-film-canvas]', root);
+    const ctx = canvas.getContext('2d');
+    const n = +film.dataset.frames;
+    const set = innerWidth <= 900 ? 'm' : 'd';
+    const fx = set === 'm' ? 0.5 : 0.6;
+    const url = (i) => `${film.dataset.base}${set}/${String(i + 1).padStart(4, '0')}.webp`;
+    const frames = new Array(n);
+    const pack = $('[data-hf-pack]', root);
+    const copy = $('[data-hf-copy]', root);
+    const word = $('[data-hf-word]', root);
+    const beats = $$('[data-hf-beat]', root);
+    const st = { target: 0, cur: 0, drawn: -1, raf: 0 };
+    // [p, x vw, y vh, scale, rotateY, rotateZ]
+    const KEYS = [
+      [0, 0, 0, 1, 0, -6], [0.1, 0, 0, 1, 0, -6], [0.24, 0, -8, 1.06, -12, 4], [0.38, 0, -4, 1, 22, -3],
+      [0.48, -3, 3, 1.45, 0, 0], [0.6, 3, -1, 1.6, -6, 0], [0.7, 0, -6, 1.05, -25, 10], [0.8, 0, 0, 1, 10, -4],
+      [0.92, 0, 0, 1, 0, -6], [1, 0, 0, 1, 0, -6],
+    ];
+    const BEATS = [[0.13, 0.29], [0.29, 0.45], [0.45, 0.61], [0.61, 0.8], [0.8, 1.01]];
+    const ease = (t) => t * t * (3 - 2 * t);
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const size = () => {
+      const r = canvas.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); st.drawn = -1;
+    };
+    const nearest = (i) => { for (let k = 0; k < n; k++) { if (frames[i - k] && frames[i - k].ok) return i - k; if (frames[i + k] && frames[i + k].ok) return i + k; } return -1; };
+    const draw = (i) => {
+      const j = nearest(i); if (j < 0 || j === st.drawn) return;
+      const im = frames[j]; const cw = canvas.width; const ch = canvas.height;
+      const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const w = im.naturalWidth * s; const h = im.naturalHeight * s;
+      const dx = Math.min(0, Math.max(cw - w, cw / 2 - w * fx));
+      ctx.drawImage(im, dx, (ch - h) / 2, w, h);
+      st.drawn = j;
+      if (!film.classList.contains('is-ready')) film.classList.add('is-ready');
+    };
+    const apply = (p) => {
+      let k = 1; while (k < KEYS.length - 1 && KEYS[k][0] < p) k++;
+      const a = KEYS[k - 1]; const b = KEYS[k];
+      const t = ease(clamp((p - a[0]) / (b[0] - a[0] || 1)));
+      const v = (i) => a[i] + (b[i] - a[i]) * t;
+      const ps = pack.style;
+      ps.setProperty('--px', `${v(1).toFixed(2)}vw`); ps.setProperty('--py', `${v(2).toFixed(2)}vh`);
+      ps.setProperty('--ps', v(3).toFixed(3)); ps.setProperty('--pry', `${v(4).toFixed(1)}deg`); ps.setProperty('--prz', `${v(5).toFixed(1)}deg`);
+      const co = clamp((p - 0.03) / 0.09);
+      root.style.setProperty('--co', co.toFixed(3));
+      copy.style.setProperty('--cv', co >= 1 ? 'hidden' : 'visible');
+      word.style.setProperty('--wo', clamp((p - 0.02) / 0.12).toFixed(3));
+      beats.forEach((el, i) => el.classList.toggle('is-active', p >= BEATS[i][0] && p < BEATS[i][1]));
+    };
+    const tick = () => {
+      st.cur += (st.target - st.cur) * 0.16;
+      if (Math.abs(st.target - st.cur) < 0.0004) st.cur = st.target;
+      apply(st.cur);
+      draw(Math.round(clamp((st.cur - 0.06) / 0.9) * (n - 1)));
+      st.raf = st.cur !== st.target ? requestAnimationFrame(tick) : 0;
+    };
+    st.update = () => {
+      const r = root.getBoundingClientRect();
+      st.target = clamp(-r.top / (r.height - innerHeight));
+      if (!st.raf) st.raf = requestAnimationFrame(tick);
+    };
+    const order = []; const seen = new Set();
+    [16, 8, 4, 2, 1].forEach((step) => { for (let i = 0; i < n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    if (!seen.has(n - 1)) order.splice(1, 0, n - 1);
+    let q = 0; let active = 0;
+    const next = () => {
+      while (active < 6 && q < order.length) {
+        const i = order[q++]; const im = new Image(); active++;
+        im.decoding = 'async';
+        im.onload = () => { im.ok = true; active--; st.drawn = -1; draw(Math.round(clamp((st.cur - 0.06) / 0.9) * (n - 1))); next(); };
+        im.onerror = () => { active--; next(); };
+        im.src = url(i); frames[i] = im;
+      }
+    };
+    size(); next();
+    addEventListener('resize', () => { size(); st.update(); });
+    addEventListener('scroll', st.update, { passive: true });
+    st.update();
+    return st;
+  })();
+
   /* ---------------- Cold Coco scroll film (canvas frame sequence) ---------------- */
   const coco = (() => {
     const film = $('[data-coco-film]');
