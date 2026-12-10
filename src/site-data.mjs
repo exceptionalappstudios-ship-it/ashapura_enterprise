@@ -14,7 +14,7 @@ export const brand = {
     'AE Foods by Ashapura Enterprise makes instant shake premixes: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. For your kitchen at home, and for cafés, restaurants and food businesses.',
   // TODO: replace with real contact details
   email: 'hello@example.com',
-  phoneDisplay: '+91 XXXXX XXXXX',
+  phoneDisplay: '+91 98980 20939',
   address: 'Address to be confirmed',
   social: {
     instagram: '#', // TODO: Instagram URL

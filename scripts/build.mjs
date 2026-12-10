@@ -130,7 +130,7 @@ function footer(r) {
       <ul class="footer__contact">
         <li><a href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li>
         <li><a href="mailto:${brand.email}">${esc(brand.email)}</a></li>
-        <li>${esc(brand.phoneDisplay)}</li>
+        <li><a href="tel:+919898020939">${esc(brand.phoneDisplay)}</a></li>
         <li>${esc(brand.address)}</li>
       </ul>
     </div>
@@ -871,7 +871,7 @@ add('contact/', {
   title: 'Contact AE Foods',
   description: 'Get in touch with AE Foods for orders, trial packs, bulk supply and distribution.',
   body: simple('Contact us', (r) => `<p>Get in touch about orders, trial packs, bulk supply or becoming a distributor.</p>
-  <ul class="contact-list"><li><a class="btn btn--wa" href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li><li>Email: <a href="mailto:${brand.email}">${esc(brand.email)}</a> <span class="tbc">to be confirmed</span></li><li>Phone: ${esc(brand.phoneDisplay)} <span class="tbc">to be confirmed</span></li><li>Address: <span class="tbc">${esc(brand.address)}</span></li></ul>
+  <ul class="contact-list"><li><a class="btn btn--wa" href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li><li>Email: <a href="mailto:${brand.email}">${esc(brand.email)}</a> <span class="tbc">to be confirmed</span></li><li>Phone and WhatsApp: <a href="tel:+919898020939">${esc(brand.phoneDisplay)}</a></li><li>Address: <span class="tbc">${esc(brand.address)}</span></li></ul>
   <p>For bulk orders and distribution, <a class="link" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">message us on WhatsApp</a>.</p>`),
 });
 add('privacy/', {
