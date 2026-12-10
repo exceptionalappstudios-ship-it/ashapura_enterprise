@@ -118,5 +118,10 @@ export const testimonials = [
   { placeholder: true, name: 'Customer name', business: 'Home', location: 'City', quote: 'A real review from a shake lover goes here.', product: 'hot-chocolate' },
 ];
 
-// TODO: replace with real partner logos (put files in docs/assets/img/partners/ and set `logo`).
-export const partners = Array.from({ length: 8 }, (_, i) => ({ name: `Partner ${i + 1}`, logo: null }));
+// Businesses already serving AE Foods premixes (supplied by AE Foods, Dec 2026).
+// To add a logo: put the file in docs/assets/img/partners/ and set `logo: 'assets/img/partners/<file>'`.
+export const partners = [
+  { name: 'Chocoberry Hub', url: 'https://www.instagram.com/chocoberry_hub/', via: 'Instagram', logo: null },
+  { name: 'Choco Fusion Cafe', url: 'https://share.google/CGT4JkMdVyYXVIXFR', via: 'Google', logo: null },
+  { name: 'Suto Cafe', url: 'https://share.google/1ZFdOVI4Q8dHrAdgL', via: 'Google', logo: null },
+];

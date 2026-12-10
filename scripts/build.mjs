@@ -501,10 +501,27 @@ ${testimonials.some((t) => !t.placeholder) ? `
   </div>
 </section>` : ''}
 
-${partners.some((p) => p.logo) ? `
-<section class="partners">
-  <div class="wrap head head--center reveal"><h2 class="h2">Trusted by businesses. Loved by customers.</h2></div>
-  <div class="marquee"><div class="marquee__track">${[0, 1].map((k) => `<div class="marquee__set" ${k ? 'aria-hidden="true"' : ''}>${partners.filter((pt) => pt.logo).map((pt) => `<div class="logo-slot"><img src="${r}${pt.logo}" alt="${esc(pt.name)}" loading="lazy"></div>`).join('')}</div>`).join('')}</div></div>
+
+
+${partners.length ? `
+<section class="section partners" id="partners">
+  <div class="wrap">
+    <div class="head partners__head reveal">
+      <p class="kicker">Our partners</p>
+      <h2 class="h2">On the menu at.</h2>
+      <p class="lead">Cafés and dessert spots already serving shakes made with AE Foods premixes.</p>
+    </div>
+    <ul class="partners__grid">
+      ${partners.map((pt, i) => `<li class="pcafe reveal" style="--i:${i}">
+        <a href="${esc(pt.url)}" target="_blank" rel="noopener">
+          <span class="pcafe__mark" aria-hidden="true">${pt.logo ? `<img src="${r}${pt.logo}" alt="" loading="lazy">` : esc(pt.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2))}</span>
+          <span class="pcafe__name">${esc(pt.name)}</span>
+          <span class="pcafe__via">View on ${esc(pt.via)} ${icon('arrow')}</span>
+        </a>
+      </li>`).join('')}
+    </ul>
+    <p class="partners__cta reveal">Serving AE Foods at your café? <a href="${r}bulk-orders/#enquiry">Join them</a></p>
+  </div>
 </section>` : ''}
 
 <section class="section bulk" id="enquiry">
