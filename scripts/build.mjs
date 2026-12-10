@@ -1,6 +1,6 @@
 // Generates the static site into /docs (served by GitHub Pages).
 // Usage: node scripts/build.mjs
-import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brand, products, faqs, testimonials, partners } from '../src/site-data.mjs';
@@ -9,10 +9,15 @@ import { posts } from '../src/blog-data.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const SITE_URL = (process.env.SITE_URL || 'https://exceptionalappstudios-ship-it.github.io/ashapura_enterprise/').replace(/\/?$/, '/');
 const VERSION = Date.now().toString(36);
+// Inline minified CSS so the first paint needs no extra round trips
+const minCss = (f) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'assets', 'css', f), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+const CSS_MAIN = minCss('styles.css');
+const CSS_BLOG = minCss('blog.css');
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = (r, slug, w = 900) => `${r}assets/img/products/${slug}-${w}.webp`;
-const srcset = (r, slug) => `${img(r, slug, 480)} 480w, ${img(r, slug, 900)} 900w`;
+const srcset = (r, slug) => `${existsSync(join(ROOT, "assets", "img", "products", `${slug}-360.webp`)) ? `${img(r, slug, 360)} 360w, ` : ""}${img(r, slug, 480)} 480w, ${existsSync(join(ROOT, "assets", "img", "products", `${slug}-640.webp`)) ? `${img(r, slug, 640)} 640w, ` : ""}${img(r, slug, 900)} 900w`;
 const pouch = (r, p, { cls = '', sizes = '(max-width: 700px) 70vw, 420px', eager = false, alt } = {}) =>
   `<img class="${cls}" src="${img(r, p.slug)}" srcset="${srcset(r, p.slug)}" sizes="${sizes}" width="900" height="${Math.round(900 * 1511 / 990)}" alt="${esc(alt || `AE Foods Instant ${p.name} pouch`)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
@@ -197,10 +202,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:image" content="${SITE_URL}${ogImage}">
 <link rel="icon" href="${r}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${r}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${r}assets/css/styles.css?v=${VERSION}">
+<link rel="preload" href="${r}assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url(${r}assets/fonts/anton-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url(${r}assets/fonts/anton-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(${r}assets/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(${r}assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url(${r}assets/fonts/shrikhand-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Shrikhand'; font-style: normal; font-weight: 400; font-display: swap; src: url(${r}assets/fonts/shrikhand-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}${CSS_MAIN}</style>
 ${typeof extraHead === 'function' ? extraHead(r) : extraHead}
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
@@ -212,8 +216,8 @@ ${body(r)}
 </main>
 ${footer(r)}
 ${overlays(r)}
-<script src="${r}assets/js/config.js?v=${VERSION}"></script>
-<script src="${r}assets/js/products.js?v=${VERSION}"></script>
+<script src="${r}assets/js/config.js?v=${VERSION}" defer></script>
+<script src="${r}assets/js/products.js?v=${VERSION}" defer></script>
 <script src="${r}assets/js/main.js?v=${VERSION}" defer></script>
 </body>
 </html>`;
@@ -296,11 +300,11 @@ function home(r) {
 ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Coco">
   <div class="hf__sticky">
     <div class="hf__film" data-film data-frames="${HERO_FRAMES}" data-base="${r}assets/img/hero/" aria-hidden="true">
-      <img class="hf__poster" src="${r}assets/img/hero/poster.webp" alt="" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 900px)" srcset="${r}assets/img/hero/m/0001.webp"><img class="hf__poster" src="${r}assets/img/hero/poster.webp" alt="" decoding="async"></picture>
       <canvas class="hf__canvas" data-film-canvas></canvas>
     </div>
     <div class="hf__word" aria-hidden="true" data-hf-word>Coco</div>
-    <div class="hf__pack" data-hf-pack>${pouch(r, p0, { cls: 'hf__pouch', eager: true, sizes: '(max-width: 900px) 52vw, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
+    <div class="hf__pack" data-hf-pack>${pouch(r, p0, { cls: 'hf__pouch', eager: true, sizes: '(max-width: 900px) 220px, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
     <div class="wrap hf__layer">
       <div class="hf__copy" data-hf-copy>
         <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
@@ -429,7 +433,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
 
 <section class="taste" aria-label="Taste">
   <div class="taste__media" aria-hidden="true">
-    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1" ${has('hero-splash-1600.webp') ? `poster="${sc(r, 'hero-splash-1600.webp')}"` : ''}><source src="${sc(r, 'hero-loop.mp4')}" type="video/mp4"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
+    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" ${has('hero-splash-800.webp') ? `data-poster="${sc(r, 'hero-splash-800.webp')}"` : ''} data-src="${sc(r, 'hero-loop.mp4')}"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
   </div>
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
@@ -767,7 +771,7 @@ const bulkPage = (r) => `
 
 
 // ---------- Blog ----------
-const blogCss = (r) => `<link rel="stylesheet" href="${r}assets/css/blog.css?v=${VERSION}">`;
+const blogCss = () => `<style>${CSS_BLOG}</style>`;
 const poster = (r, p, { eager = false, sizes = '(max-width: 900px) 100vw, 1100px' } = {}) =>
   `<img src="${r}assets/img/blog/${p.poster}-1600.webp" srcset="${r}assets/img/blog/${p.poster}-800.webp 800w, ${r}assets/img/blog/${p.poster}-1600.webp 1600w" sizes="${sizes}" width="1600" height="905" alt="${esc(p.posterAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

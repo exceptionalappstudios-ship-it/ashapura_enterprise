@@ -314,7 +314,13 @@
         im.src = url(i); frames[i] = im;
       }
     };
-    size(); next();
+    size();
+    // Frames wait until the page has loaded (or the visitor scrolls), so they never compete with first paint
+    let started = false;
+    const start = () => { if (started) return; started = true; next(); };
+    addEventListener('scroll', start, { passive: true, once: true });
+    addEventListener('touchstart', start, { passive: true, once: true });
+    if (document.readyState === 'complete') setTimeout(start, 1200); else addEventListener('load', () => setTimeout(start, 1200), { once: true });
     addEventListener('resize', () => { size(); st.update(); });
     addEventListener('scroll', st.update, { passive: true });
     st.update();
@@ -792,22 +798,25 @@
   const vids = document.querySelectorAll('video.taste__video');
   if (!vids.length) return;
   const kick = (v) => {
+    if (v.dataset.src) {
+      if (v.dataset.poster) v.poster = v.dataset.poster;
+      v.src = v.dataset.src; v.removeAttribute('data-src'); v.preload = 'auto';
+    }
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.controls = false;
     const p = v.play();
     if (p && p.catch) p.catch(() => {});
   };
   vids.forEach((v) => {
-    kick(v);
     v.addEventListener('pause', () => { if (!document.hidden && v.dataset.visible === '1') kick(v); });
   });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       e.target.dataset.visible = e.isIntersecting ? '1' : '0';
       if (e.isIntersecting) kick(e.target);
-    }), { threshold: 0.1 });
+    }), { rootMargin: '600px 0px' });
     vids.forEach((v) => io.observe(v));
   }
-  const once = () => vids.forEach(kick);
+  const once = () => vids.forEach((v) => { if (v.dataset.visible === '1') kick(v); });
   ['touchstart', 'scroll', 'click'].forEach((ev) => window.addEventListener(ev, once, { passive: true, once: true }));
 })();
