@@ -134,56 +134,58 @@
   const hero = $('[data-hero]');
   if (hero) {
     const data = JSON.parse($('[data-hero-data]', hero).textContent);
-    const words = $$('[data-hero-word]', hero);
-    const pouches = $$('.hero__pouch', hero);
-    const dots = $$('[data-hero-dot]', hero);
-    const nameEl = $('[data-hero-name]', hero);
-    const idxEl = $('[data-hero-index]', hero);
+    const slides = $$('[data-hero-slide]', hero);
+    const tabs = $$('[data-hero-tab]', hero);
     let cur = 0; let timer;
     const go = (n) => {
       n = (n + data.length) % data.length;
       if (n === cur) return;
-      const prev = cur; cur = n;
-      [words, pouches].forEach((set) => {
-        set[prev].classList.remove('is-active'); set[prev].classList.add('is-leaving');
-        setTimeout(() => set[prev].classList.remove('is-leaving'), 900);
-        set[n].classList.add('is-active');
-      });
-      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === n)));
-      const d = data[n];
-      hero.style.setProperty('--hbg', d.bg); hero.style.setProperty('--hglow', d.glow);
-      nameEl.textContent = d.name; nameEl.href = `${ROOT}products/${d.slug}/`;
-      idxEl.textContent = String(n + 1).padStart(2, '0');
+      slides[cur].classList.remove('is-active'); slides[cur].setAttribute('aria-hidden', 'true');
+      slides[n].classList.add('is-active'); slides[n].setAttribute('aria-hidden', 'false');
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === n)));
+      hero.style.setProperty('--fbg', data[n].bg); hero.style.setProperty('--fglow', data[n].glow);
+      const tb = tabs[n];
+      if (tb && tb.parentElement.scrollWidth > tb.parentElement.clientWidth) tb.parentElement.scrollTo({ left: tb.offsetLeft - 24, behavior: reduced ? 'auto' : 'smooth' });
+      cur = n;
     };
-    const auto = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => go(cur + 1), 5200); };
-    $('[data-hero-next]', hero).addEventListener('click', () => { go(cur + 1); auto(); });
-    $('[data-hero-prev]', hero).addEventListener('click', () => { go(cur - 1); auto(); });
-    dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.heroDot); auto(); }));
-    // swipe on mobile
+    const auto = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => go(cur + 1), 4800); };
+    tabs.forEach((t) => t.addEventListener('click', () => { go(+t.dataset.heroTab); auto(); }));
     let sx = null;
-    hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-    hero.addEventListener('touchend', (e) => {
-      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); auto(); }
+    const stage = $('.hero__stage', hero);
+    stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (sx == null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 45) { go(cur + (dx < 0 ? 1 : -1)); auto(); }
     });
-    // pause when off-screen / tab hidden
     new IntersectionObserver(([en]) => (en.isIntersecting ? auto() : clearInterval(timer))).observe(hero);
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : auto()));
-
-    // pointer parallax
     if (finePointer && !reduced) {
-      const stage = $('[data-parallax-root]', hero);
-      const tiltEl = $('[data-tilt-hero]', hero);
-      let raf;
       hero.addEventListener('pointermove', (e) => {
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          const x = e.clientX / innerWidth - 0.5; const y = e.clientY / innerHeight - 0.5;
-          stage.style.setProperty('--px', x.toFixed(3)); stage.style.setProperty('--py', y.toFixed(3));
-          tiltEl.style.setProperty('--ty', `${x * 14}deg`); tiltEl.style.setProperty('--tx', `${-y * 10}deg`);
-        });
+        const x = e.clientX / innerWidth - 0.5; const y = e.clientY / innerHeight - 0.5;
+        slides.forEach((s) => { s.style.setProperty('--ty', `${x * 12}deg`); s.style.setProperty('--tx', `${-y * 8}deg`); });
       });
     }
+  }
+
+  /* ---------------- Stretch words: vowels stretch as you scroll ---------------- */
+  const rows = $$('[data-stretch-row]');
+  if (rows.length && !reduced) {
+    const upd = () => {
+      const vh = innerHeight;
+      rows.forEach((row, i) => {
+        const r = row.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        const v = $('[data-stretch-v]', row);
+        const n = 1 + Math.round(Math.sin(p * Math.PI) * 5);
+        const t = v.dataset.stretchV.repeat(n);
+        if (v.textContent !== t) v.textContent = t;
+        row.style.setProperty('--x', `${((i % 2 ? 1 : -1) * (p - 0.5) * 8).toFixed(2)}vw`);
+      });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    upd();
   }
 
   /* ---------------- Scroll-driven effects ---------------- */

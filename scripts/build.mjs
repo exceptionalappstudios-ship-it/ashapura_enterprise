@@ -1,6 +1,6 @@
 // Generates the static site into /docs (served by GitHub Pages).
 // Usage: node scripts/build.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brand, products, faqs, testimonials, partners } from '../src/site-data.mjs';
@@ -46,7 +46,7 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 // ---------- Layout ----------
 const NAV = [
-  ['Products', 'products/'],
+  ['Flavours', '#flavours'],
   ['How it works', '#how-it-works'],
   ['For business', '#business'],
   ['Bulk orders', 'bulk-orders/'],
@@ -189,7 +189,7 @@ function overlays(r) {
       <h3>Almost there!</h3>
       <p>WhatsApp has opened with your request. Just tap <strong>Send</strong> and our team will confirm your sample.</p>
       <p class="muted tiny">WhatsApp didn’t open? <a href="#" data-wa-retry>Tap here</a>.</p>
-      <button type="button" class="btn btn--dark" data-close-modal>Done</button>
+      <button type="button" class="btn btn--ink" data-close-modal>Done</button>
     </div>
   </form>
 </dialog>
@@ -247,7 +247,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="apple-touch-icon" href="${r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50..100;1,9..144,400..800,50..100&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/css/styles.css?v=${VERSION}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
@@ -267,20 +267,10 @@ ${overlays(r)}
 }
 
 // ---------- Shared blocks ----------
-const floaters = (set) =>
-  set.map(([sym, x, y, s, rot, depth, blur]) =>
-    `<svg class="floater" style="--x:${x}%;--y:${y}%;--s:${s};--r:${rot}deg;--d:${depth};--b:${blur}px" aria-hidden="true"><use href="#d-${sym}"/></svg>`).join('');
-
-const HERO_FLOATERS = [
-  ['chunk', 8, 18, 9, -18, 0.9, 6], ['drop', 82, 14, 6, 22, 0.6, 0], ['bean', 88, 62, 8, 40, 1.2, 4],
-  ['chip', 14, 70, 6, -30, 0.5, 0], ['chunk', 45, 70, 4.5, 25, 0.4, 0], ['cream', 40, 12, 3, 0, 0.3, 2],
-  ['bean', 62, 8, 4, -50, 0.25, 3], ['drop', 70, 88, 3.5, 160, 0.35, 0], ['chip', 92, 36, 4, 15, 0.3, 2],
-];
-
 const productCtas = (p, r) => `
   <div class="pcta">
-    <a class="btn btn--dark" href="${r}products/${p.slug}/">Product details ${icon('arrow')}</a>
-    <button class="btn btn--line" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('cart')} Order now</button>
+    <button class="btn btn--ink" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('cart')} Add to cart</button>
+    <a class="btn btn--text" href="${r}products/${p.slug}/">Details ${icon('arrow')}</a>
   </div>`;
 
 const packLine = (p) => (p.packSizes.length ? p.packSizes.join(' · ') : '<span class="tbc">Pack size to be confirmed</span>');
@@ -318,227 +308,192 @@ const bulkForm = (r) => `
 </form>`;
 
 // ---------- Home ----------
+// ---------- Generated imagery (dropped into docs/assets/img/scenes/) ----------
+const SCENES = join(ROOT, 'assets', 'img', 'scenes');
+const has = (n) => existsSync(join(SCENES, n));
+const sc = (r, n) => `${r}assets/img/scenes/${n}`;
+const glass = (r, p, { cls = '', sizes = '(max-width: 700px) 50vw, 360px', eager = false } = {}) =>
+  has(`glass-${p.slug}-900.webp`)
+    ? `<img class="${cls}" src="${sc(r, `glass-${p.slug}-900.webp`)}" srcset="${sc(r, `glass-${p.slug}-480.webp`)} 480w, ${sc(r, `glass-${p.slug}-900.webp`)} 900w" sizes="${sizes}" width="900" height="1355" alt="${esc(p.short)} made with AE Foods premix" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    : '';
+const duo = (r, p, opts = {}) => {
+  const g = glass(r, p, { cls: 'duo__glass', ...opts });
+  return `<div class="duo ${g ? '' : 'duo--solo'}">${pouch(r, p, { cls: 'duo__pouch', eager: opts.eager, sizes: opts.sizes, alt: `AE Foods ${p.name} pouch` })}${g}</div>`;
+};
+const photo = (r, n, alt, cls = '', sizes = '100vw') =>
+  has(`${n}-1600.webp`)
+    ? `<img class="${cls}" src="${sc(r, `${n}-1600.webp`)}" srcset="${sc(r, `${n}-800.webp`)} 800w, ${sc(r, `${n}-1600.webp`)} 1600w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`
+    : '';
+
+const STRETCH = [
+  ['Ta', 'a', 'sty', 'Rich, indulgent flavour in every sip.'],
+  ['Thi', 'i', 'ck', 'Café-style thick — never watery.'],
+  ['Cre', 'e', 'amy', 'Smooth, velvety, spoon-coating creamy.'],
+  ['Qui', 'i', 'ck', 'Just add milk. Ready in minutes.'],
+];
+
 function home(r) {
   const p0 = products[0];
   return `
-<section class="hero" data-hero style="--hbg:${p0.theme.bg};--hglow:${p0.theme.glow};--hink:${p0.theme.ink}">
-  <div class="hero__bg" aria-hidden="true"><div class="hero__glow"></div><div class="hero__grain"></div></div>
-  <div class="hero__word" aria-hidden="true">${products.map((p, i) => `<span class="${i === 0 ? 'is-active' : ''}" data-hero-word>${p.word.split('').map((c, j) => `<i style="--j:${j}">${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span>`).join('')}</div>
-  <div class="hero__stage" data-parallax-root>
-    <div class="hero__floaters" data-depth="1">${floaters(HERO_FLOATERS)}</div>
-    <div class="hero__pouches" data-tilt-hero>
-      ${products.map((p, i) => pouch(r, p, { cls: `hero__pouch ${i === 0 ? 'is-active' : ''}`, eager: i === 0, sizes: '(max-width: 700px) 62vw, 400px' })).join('')}
-    </div>
-    <div class="hero__shadow" aria-hidden="true"></div>
-  </div>
-  <div class="hero__copy">
-    <p class="eyebrow eyebrow--light"><span class="dot"></span> AE Foods instant premix shakes</p>
-    <h1 class="hero__title"><span class="line"><span>Your favourite shakes.</span></span><span class="line"><span>Ready in <em>minutes.</em></span></span></h1>
-    <p class="hero__sub">Experience delicious, creamy shakes without the hassle. Just prepare, pour and enjoy. Perfect for everyday cravings and growing food businesses.</p>
-    <div class="hero__ctas">
-      <a class="btn btn--caramel btn--lg" href="#products">Explore our products ${icon('arrow')}</a>
-      <a class="btn btn--ghost-light btn--lg" href="#start-business">Start your business</a>
-    </div>
-  </div>
-  <div class="hero__switch">
-    <button class="round-btn" data-hero-prev aria-label="Previous flavour">${icon('arrow')}</button>
-    <div class="hero__meta">
-      <span class="hero__count"><b data-hero-index>01</b> / 0${products.length}</span>
-      <a class="hero__name" data-hero-name href="${r}products/${p0.slug}/">${p0.name}</a>
-    </div>
-    <button class="round-btn" data-hero-next aria-label="Next flavour">${icon('arrow')}</button>
-  </div>
-  <div class="hero__dots" role="tablist" aria-label="Choose flavour">
-    ${products.map((p, i) => `<button role="tab" aria-selected="${i === 0}" aria-label="${p.short}" data-hero-dot="${i}" style="--c:${p.theme.bg}"></button>`).join('')}
-  </div>
-  <script type="application/json" data-hero-data>${JSON.stringify(products.map((p) => ({ slug: p.slug, name: p.name, ...p.theme })))}</script>
-</section>
-
-<section class="ribbon-wrap" aria-label="Highlights">
-  <svg class="ribbon" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
-    <path id="ribbon-path" d="M-200 150 C 100 40, 350 40, 600 120 S 1100 210, 1300 100 S 1650 40, 1900 110" fill="none"/>
-    <use href="#ribbon-path" class="ribbon__band" />
-    <text class="ribbon__text"><textPath href="#ribbon-path" startOffset="0" data-ribbon>READY IN MINUTES ✦ THICK &amp; CREAMY ✦ CAFÉ STYLE ✦ JUST ADD MILK ✦ INSTANT &amp; EASY ✦ READY IN MINUTES ✦ THICK &amp; CREAMY ✦ CAFÉ STYLE ✦ JUST ADD MILK ✦ INSTANT &amp; EASY ✦ READY IN MINUTES ✦ THICK &amp; CREAMY ✦ CAFÉ STYLE ✦</textPath></text>
-  </svg>
-</section>
-
-<section class="section usp" id="why">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Why AE Foods</p>
-      <h2 class="h2">Big taste. <em>Zero fuss.</em></h2>
-      <p class="lead">Instant shake premixes that make café-style drinks simple — at home, at the counter and at scale.</p>
-    </div>
-    <div class="usp__grid">
-      ${[
-        ['bolt', 'Ready in minutes', 'Instant premixes — just add milk and mix or blend.'],
-        ['heart', 'Irresistible taste', 'Thick, creamy shakes in four crowd-favourite flavours.'],
-        ['whisk', 'Easy to prepare', 'No complicated recipes, no special skills, no mess.'],
-        ['party', 'Every occasion', 'Chilled frappes for summer, rich hot chocolate for winter.'],
-        ['store', 'Ideal for businesses', 'Consistent drinks for cafés, restaurants and juice shops.'],
-        ['box', 'Convenient premix', 'Easy to store, easy to serve, easy to scale.'],
-      ].map(([ic, t, d], i) => `<article class="usp__card reveal" style="--i:${i}"><div class="usp__icon">${icon(ic)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="products" id="products" aria-labelledby="products-title">
-  <div class="wrap section-head section-head--center reveal">
-    <p class="eyebrow">Explore our products</p>
-    <h2 class="h2" id="products-title">Four flavours. <em>Endless cravings.</em></h2>
-    <p class="lead">Instant milkshake premixes for home and for business. Pick your favourite — or try them all.</p>
-  </div>
-  ${products.map((p, i) => `
-  <article class="chapter ${i % 2 ? 'chapter--flip' : ''}" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--glow:${p.theme.glow}" data-chapter>
-    <div class="chapter__num" aria-hidden="true">0${i + 1}</div>
-    <div class="chapter__media">
-      <div class="chapter__disc" aria-hidden="true"></div>
-      <a href="${r}products/${p.slug}/" class="chapter__pouch" data-tilt aria-label="${esc(p.name)} details">${pouch(r, p, { sizes: '(max-width: 800px) 70vw, 440px' })}</a>
-      <div class="chapter__floaters" aria-hidden="true">${floaters(p.slug.includes('coffee') ? [['bean', 8, 20, 6, 20, 1, 0], ['bean', 84, 70, 5, -40, 0.6, 2], ['drop', 80, 14, 4, 10, 0.4, 0]] : p.slug.includes('vanilla') ? [['cream', 10, 24, 6, 0, 1, 0], ['cream', 84, 68, 4, 0, 0.5, 2], ['drop', 82, 16, 3.5, 10, 0.4, 0]] : [['chunk', 6, 22, 7, -20, 1, 0], ['chip', 86, 66, 5, 20, 0.6, 2], ['drop', 80, 12, 4, 10, 0.4, 0]])}</div>
-    </div>
-    <div class="chapter__body reveal">
-      <p class="eyebrow">${p.kicker} · ${p.serve}</p>
-      <h3 class="chapter__title">${p.name.replace(' Premix', '')}<span> premix</span></h3>
-      <p class="chapter__tag">${esc(p.tagline)}</p>
-      <p>${esc(p.description)}</p>
-      <ul class="claims">${p.packClaims.slice(0, 3).map((c) => `<li>${icon('check')}${esc(c)}</li>`).join('')}</ul>
-      <dl class="chapter__facts">
-        <div><dt>Pack size</dt><dd>${packLine(p)}</dd></div>
-        <div><dt>Price</dt><dd data-price="${p.slug}">Price on request</dd></div>
-      </dl>
-      ${productCtas(p, r)}
-    </div>
-  </article>`).join('')}
-</section>
-
-<section class="how" id="how-it-works" data-how>
-  <div class="how__sticky">
-    <div class="how__spot" aria-hidden="true"></div>
-    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
-    <div class="wrap how__grid">
-      <div class="how__copy">
-        <p class="eyebrow eyebrow--light">How it works</p>
-        <h2 class="h2 h2--light">Three steps to a <em>perfect shake.</em></h2>
-        <ol class="how__steps">
-          ${[
-            ['Choose your favourite flavour', 'Cold Coco, Coffee Frappe, Vanilla Frappe or Hot Chocolate.'],
-            ['Prepare in just minutes', 'Add chilled milk and blend for frappes, or hot milk and mix for hot chocolate.'],
-            ['Enjoy a delicious shake', 'Pour, top it your way and serve — thick, creamy and café-style.'],
-          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-        </ol>
-        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
+<section class="hero" data-hero style="--fbg:${p0.theme.bg};--fglow:${p0.theme.glow}">
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
+      <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
+      <p class="hero__sub">Just add milk, mix and pour. Thick, creamy shakes for everyday cravings, and a simple way for cafés and food businesses to serve them at scale.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--caramel btn--lg" data-open-sample>${icon('gift')} Get a free sample</button>
+        <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
-      <div class="how__stage" aria-hidden="true">
-        <div class="how__pedestal"></div>
-        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>
-        <div class="how__labels">
-          <span class="how__label" data-how-label="0">${products.length} flavours</span>
-          <span class="how__label" data-how-label="1">Just add milk</span>
-          <span class="how__label" data-how-label="2">Pour &amp; enjoy</span>
+      <ul class="hero__proof">
+        <li>${icon('check')} 4 flavours</li><li>${icon('check')} Just add milk</li><li>${icon('check')} For home &amp; business</li>
+      </ul>
+    </div>
+    <div class="hero__stage">
+      <div class="hero__halo" aria-hidden="true"></div>
+      ${products.map((p, i) => `<div class="hero__slide ${i === 0 ? 'is-active' : ''}" data-hero-slide aria-hidden="${i !== 0}">${duo(r, p, { eager: i === 0, sizes: '(max-width: 900px) 46vw, 300px' })}</div>`).join('')}
+      <div class="hero__tabs" role="tablist" aria-label="Choose a flavour">
+        ${products.map((p, i) => `<button role="tab" aria-selected="${i === 0}" data-hero-tab="${i}" style="--c:${p.theme.bg}"><span class="dot"></span>${p.short}</button>`).join('')}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-hero-data>${JSON.stringify(products.map((p) => ({ slug: p.slug, bg: p.theme.bg, glow: p.theme.glow })))}</script>
+</section>
+
+<section class="stretch" aria-label="Why people love it">
+  ${STRETCH.map(([a, v, b, cap], i) => `
+  <div class="stretch__row ${i % 2 ? 'stretch__row--r' : ''}" data-stretch-row>
+    <p class="stretch__word" aria-label="${a}${v}${b}"><span aria-hidden="true">${a}<span class="stretch__v" data-stretch-v="${v}">${v.repeat(3)}</span>${b}.</span></p>
+    <p class="stretch__cap">${cap}</p>
+  </div>`).join('')}
+</section>
+
+<section class="section flavours" id="flavours">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="h2">Pick your favourite.</h2>
+      <p class="lead">Four instant premixes. One scoop, a glass of milk and you’re done.</p>
+    </div>
+    <div class="fgrid">
+      ${products.map((p, i) => `
+      <article class="fcard reveal" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--i:${i}">
+        <a class="fcard__media" href="${r}products/${p.slug}/" aria-label="${esc(p.name)} details">${duo(r, p, { sizes: '(max-width: 700px) 40vw, 240px' })}</a>
+        <div class="fcard__body">
+          <p class="fcard__serve">${p.serve}</p>
+          <h3 class="fcard__name"><a href="${r}products/${p.slug}/">${p.short}</a></h3>
+          <p class="fcard__tag">${esc(p.tagline)}</p>
+          <p class="fcard__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
+          <div class="pcta">
+            <button class="btn btn--ink" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('cart')} Add to cart</button>
+            <a class="btn btn--text" href="${r}products/${p.slug}/">Details ${icon('arrow')}</a>
+          </div>
         </div>
-      </div>
+      </article>`).join('')}
     </div>
   </div>
 </section>
 
-<section class="section split" id="business">
+<section class="taste" aria-label="Taste">
+  <div class="taste__media" aria-hidden="true">
+    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline preload="metadata" ${has('hero-splash-1600.webp') ? `poster="${sc(r, 'hero-splash-1600.webp')}"` : ''}><source src="${sc(r, 'hero-loop.mp4')}" type="video/mp4"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
+  </div>
+  <div class="wrap taste__copy reveal">
+    <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
+    <p>The café shake you love, made in your kitchen or behind your counter in minutes.</p>
+    <button class="btn btn--caramel btn--lg" data-open-sample>${icon('gift')} Try it free</button>
+  </div>
+</section>
+
+<section class="section steps" id="how-it-works">
   <div class="wrap">
-    <div class="section-head section-head--center reveal">
-      <p class="eyebrow">Made for everyone</p>
-      <h2 class="h2">From your kitchen <em>to your counter.</em></h2>
+    <div class="head reveal">
+      <h2 class="h2">Three steps. Zero fuss.</h2>
+      <p class="lead">No barista, no recipe, no special equipment for most flavours.</p>
     </div>
-    <div class="split__grid">
-      <article class="split__card split__card--b2c reveal">
-        <div class="split__art" aria-hidden="true">${pouch(r, products[2], { alt: '' })}${pouch(r, products[0], { alt: '' })}</div>
-        <p class="eyebrow">For shake lovers</p>
-        <h3>Your favourite shakes, whenever you crave them.</h3>
-        <p>Thick, creamy, café-style shakes at home in minutes. No barista needed.</p>
-        <a class="btn btn--dark btn--lg" href="${r}products/">Shop now ${icon('arrow')}</a>
-      </article>
-      <article class="split__card split__card--b2b reveal" style="--i:1">
-        <div class="split__art" aria-hidden="true">${pouch(r, products[1], { alt: '' })}${pouch(r, products[3], { alt: '' })}</div>
-        <p class="eyebrow eyebrow--light">For business owners</p>
-        <h3>Shakes on your menu, without the complicated prep.</h3>
-        <p>Give your customers delicious shakes without complicated preparation. Our premixes make it easier to expand your menu and serve consistently delicious drinks.</p>
+    <ol class="steps__list">
+      ${[
+        ['step-1', 'Choose your flavour', 'Cold Coco, Coffee Frappe, Vanilla Frappe or Hot Chocolate.'],
+        ['step-2', 'Add milk & mix', 'Chilled milk and a quick blend for frappes. Hot milk and a stir for hot chocolate.'],
+        ['step-3', 'Pour & enjoy', 'Top it your way and serve. Thick, creamy and café-style.'],
+      ].map(([img, t, d], i) => `
+      <li class="step reveal" style="--i:${i}">
+        <div class="step__media">${photo(r, img, t, '', '(max-width: 900px) 90vw, 400px') || `<div class="step__ph">${icon(['heart', 'whisk', 'party'][i])}</div>`}<span class="step__n">${i + 1}</span></div>
+        <h3>${t}</h3><p>${d}</p>
+      </li>`).join('')}
+    </ol>
+  </div>
+</section>
+
+<section class="section audience" id="business">
+  <div class="wrap audience__grid">
+    <article class="aud aud--home reveal">
+      <div class="aud__art" aria-hidden="true">${duo(r, products[2], { sizes: '200px' })}</div>
+      <p class="kicker">For shake lovers</p>
+      <h3>Your favourite shakes, whenever you crave them.</h3>
+      <p>Café-style at home, in minutes. No barista needed.</p>
+      <a class="btn btn--ink btn--lg" href="${r}products/">Shop now ${icon('arrow')}</a>
+    </article>
+    <article class="aud aud--biz reveal" style="--i:1">
+      ${photo(r, 'cafe', 'Café owner serving shakes', 'aud__photo', '(max-width: 900px) 100vw, 640px')}
+      <div class="aud__shade" aria-hidden="true"></div>
+      <div class="aud__content">
+        <p class="kicker kicker--light">For business owners</p>
+        <h3>Put shakes on your menu without the complicated prep.</h3>
+        <p>Give customers delicious, consistent shakes. Our premixes make it easy to expand your menu.</p>
         <a class="btn btn--caramel btn--lg" href="${r}bulk-orders/">Explore bulk orders ${icon('arrow')}</a>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="biz" id="start-business">
+  <div class="biz__bg" aria-hidden="true">${photo(r, 'lineup', '', 'biz__photo')}</div>
   <div class="wrap biz__grid">
     <div class="biz__copy reveal">
-      <p class="eyebrow eyebrow--light">Start your own shake business</p>
-      <h2 class="h2 h2--light">Your shake business <em>could start here.</em></h2>
-      <p class="lead lead--light">Dreaming of starting your own food business? Our easy-to-prepare shake premixes help you serve delicious shakes without complicated preparation.</p>
-      <ul class="biz__list">
-        ${[
-          ['whisk', 'Easy preparation', 'Just add milk — train new staff in minutes.'],
-          ['heart', 'Multiple flavour options', 'Four flavours, hot and cold, for a fuller menu.'],
-          ['bolt', 'Convenient operations', 'Fewer ingredients to manage, consistent taste every cup.'],
-          ['store', 'Made for food outlets', 'Suits cafés, juice shops, kiosks and restaurants.'],
-          ['box', 'Bulk supply options', 'Order in quantities that fit your business.'],
-        ].map(([ic, t, d], i) => `<li class="reveal" style="--i:${i}"><span class="biz__ic">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-      </ul>
+      <h2 class="h2 h2--light">Your shake business<br><em>could start here.</em></h2>
+      <p class="lead lead--light">Dreaming of your own food business? Our easy-to-prepare premixes help you serve delicious shakes without complicated preparation.</p>
       <div class="biz__ctas">
         <a class="btn btn--caramel btn--lg" href="${r}bulk-orders/?type=Starting%20a%20new%20business#enquiry">Start your business today ${icon('arrow')}</a>
         <button class="btn btn--ghost-light btn--lg" data-open-sample>Try a free sample</button>
       </div>
     </div>
-    <div class="biz__fan" data-fan aria-hidden="true">
-      ${products.map((p, i) => `<div class="biz__card" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '260px' })}</div>`).join('')}
-    </div>
+    <ul class="biz__list">
+      ${[
+        ['Easy preparation', 'Just add milk. New staff learn it in minutes.'],
+        ['Four flavours, hot & cold', 'A fuller menu from a single supplier.'],
+        ['Consistent every cup', 'Same taste, every order, every outlet.'],
+        ['Made for food outlets', 'Cafés, juice shops, kiosks and restaurants.'],
+        ['Bulk supply', 'Order in the quantities your business needs.'],
+      ].map(([t, d], i) => `<li class="reveal" style="--i:${i}"><span class="biz__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+    </ul>
   </div>
 </section>
 
+${testimonials.some((t) => !t.placeholder) ? `
 <section class="section stories" id="stories">
   <div class="wrap">
-    <div class="section-head stories__head reveal">
-      <div>
-        <p class="eyebrow">Customer stories</p>
-        <h2 class="h2">Real people. <em>Real shakes.</em></h2>
-      </div>
-      <div class="stories__nav">
-        <button class="round-btn round-btn--dark" data-car-prev aria-label="Previous story">${icon('arrow')}</button>
-        <button class="round-btn round-btn--dark" data-car-next aria-label="Next story">${icon('arrow')}</button>
-      </div>
-    </div>
-    <div class="stories__track" data-carousel tabindex="0" aria-label="Customer stories">
-      ${testimonials.map((t) => {
-        const p = products.find((x) => x.slug === t.product) || products[0];
-        return `<figure class="story ${t.placeholder ? 'story--placeholder' : ''}" style="--bg:${p.theme.bg};--ink:${p.theme.ink}">
-          ${t.placeholder ? '<span class="story__flag">Placeholder — add a real story</span>' : ''}
-          <div class="story__media">${t.photo ? `<img src="${t.photo}" alt="${esc(t.business)}" loading="lazy">` : `<div class="story__ph">${icon('store')}<span>Customer / business photo</span></div>`}</div>
-          <blockquote>“${esc(t.quote)}”</blockquote>
-          <figcaption><strong>${esc(t.name)}</strong><span>${esc(t.business)} · ${esc(t.location)}</span></figcaption>
-        </figure>`;
-      }).join('')}
+    <div class="head stories__head reveal"><h2 class="h2">Loved by customers.</h2>
+      <div class="stories__nav"><button class="round-btn" data-car-prev aria-label="Previous story">${icon('arrow')}</button><button class="round-btn" data-car-next aria-label="Next story">${icon('arrow')}</button></div></div>
+    <div class="stories__track" data-carousel tabindex="0">
+      ${testimonials.filter((t) => !t.placeholder).map((t) => `<figure class="story">${t.photo ? `<img src="${r}${t.photo}" alt="${esc(t.business)}" loading="lazy">` : ''}<blockquote>“${esc(t.quote)}”</blockquote><figcaption><strong>${esc(t.name)}</strong><span>${esc(t.business)} · ${esc(t.location)}</span></figcaption></figure>`).join('')}
     </div>
   </div>
-</section>
+</section>` : ''}
 
-<section class="partners" aria-labelledby="partners-title">
-  <div class="wrap section-head section-head--center reveal">
-    <p class="eyebrow">Our brand partners</p>
-    <h2 class="h2" id="partners-title">Trusted by businesses. <em>Loved by customers.</em></h2>
-  </div>
-  <div class="marquee" data-marquee>
-    <div class="marquee__track">
-      ${[0, 1].map((k) => `<div class="marquee__set" ${k ? 'aria-hidden="true"' : ''}>${partners.map((pt) => `<div class="logo-slot">${pt.logo ? `<img src="${r}${pt.logo}" alt="${esc(pt.name)}" loading="lazy">` : `<span>${esc(pt.name)}<small>logo placeholder</small></span>`}</div>`).join('')}</div>`).join('')}
-    </div>
-  </div>
-</section>
+${partners.some((p) => p.logo) ? `
+<section class="partners">
+  <div class="wrap head head--center reveal"><h2 class="h2">Trusted by businesses. Loved by customers.</h2></div>
+  <div class="marquee"><div class="marquee__track">${[0, 1].map((k) => `<div class="marquee__set" ${k ? 'aria-hidden="true"' : ''}>${partners.filter((pt) => pt.logo).map((pt) => `<div class="logo-slot"><img src="${r}${pt.logo}" alt="${esc(pt.name)}" loading="lazy"></div>`).join('')}</div>`).join('')}</div></div>
+</section>` : ''}
 
 <section class="section bulk" id="enquiry">
   <div class="wrap bulk__grid">
     <div class="bulk__info reveal">
-      <p class="eyebrow eyebrow--light">Bulk orders &amp; business enquiries</p>
-      <h2 class="h2 h2--light">Looking for bulk supply? <em>Let’s talk business.</em></h2>
-      <p class="lead lead--light">Whether you’re running a café, restaurant, juice shop, hotel or distribution business, we can help you find the right premix solutions.</p>
+      <h2 class="h2 h2--light">Looking for bulk supply?<br><em>Let’s talk business.</em></h2>
+      <p class="lead lead--light">Café, restaurant, juice shop, hotel or distributor, we’ll help you find the right premix and quantity.</p>
       <ul class="bulk__points">
         <li>${icon('check')} Wholesale shake premix for cafés &amp; restaurants</li>
-        <li>${icon('check')} All four flavours available for bulk supply</li>
+        <li>${icon('check')} All four flavours available in bulk</li>
         <li>${icon('check')} Distributor enquiries welcome</li>
       </ul>
       <a class="btn btn--wa" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
@@ -549,10 +504,9 @@ function home(r) {
 
 <section class="section faq" id="faq">
   <div class="wrap faq__grid">
-    <div class="section-head reveal">
-      <p class="eyebrow">FAQ</p>
-      <h2 class="h2">Questions? <em>We’ve got answers.</em></h2>
-      <p class="lead">Can’t find what you need? <a href="#" data-wa-link class="link">Message us on WhatsApp</a>.</p>
+    <div class="head reveal">
+      <h2 class="h2">Questions,<br>answered.</h2>
+      <p class="lead">Still curious? <a href="#" data-wa-link class="link">Message us on WhatsApp</a>.</p>
     </div>
     <div class="faq__list">
       ${faqs.map((f, i) => `<details class="faq__item reveal" style="--i:${i}" ${i === 0 ? 'open' : ''}><summary><span>${esc(f.q)}</span><span class="faq__plus" aria-hidden="true">${icon('plus')}</span></summary><div class="faq__a"><p>${esc(f.a).replace(/\[(.+?)\]/g, '<span class="tbc">$1</span>')}</p></div></details>`).join('')}
@@ -561,10 +515,10 @@ function home(r) {
 </section>
 
 <section class="final" aria-labelledby="final-title">
-  <div class="final__pouches" aria-hidden="true">${products.map((p, i) => `<div class="final__p" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '240px' })}</div>`).join('')}</div>
+  ${photo(r, 'lineup', 'All four AE Foods shakes', 'final__photo') || `<div class="final__pouches" aria-hidden="true">${products.map((p) => pouch(r, p, { alt: '', sizes: '200px' })).join('')}</div>`}
   <div class="wrap final__copy reveal">
     <h2 class="final__title" id="final-title">A little mix.<br><em>A lot of happiness.</em></h2>
-    <p class="lead lead--light">Discover your favourite flavours or take the first step towards your next business opportunity.</p>
+    <p class="lead lead--light">Discover your favourite flavour, or take the first step towards your next business.</p>
     <div class="hero__ctas hero__ctas--center">
       <a class="btn btn--caramel btn--lg" href="${r}products/">Shop products ${icon('arrow')}</a>
       <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/">Bulk enquiry</a>
@@ -583,11 +537,10 @@ function productPage(p) {
   const others = products.filter((x) => x.slug !== p.slug);
   return (r) => `
 <section class="pdp" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--glow:${p.theme.glow}">
-  <div class="pdp__word" aria-hidden="true">${esc(p.word)}</div>
   <div class="wrap pdp__grid">
     <div class="pdp__media">
-      <div class="chapter__disc" aria-hidden="true"></div>
-      <div class="pdp__pouch" data-tilt>${pouch(r, p, { eager: true, sizes: '(max-width: 800px) 80vw, 520px' })}</div>
+      <div class="pdp__halo" aria-hidden="true"></div>
+      <div class="pdp__duo" data-tilt>${duo(r, p, { eager: true, sizes: '(max-width: 800px) 50vw, 380px' })}</div>
     </div>
     <div class="pdp__info">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> / <a href="${r}products/">Products</a> / <span aria-current="page">${p.short}</span></nav>
@@ -604,7 +557,7 @@ function productPage(p) {
           <p class="buy__price" data-price="${p.slug}">Price on request</p>
         </div>
         <div class="buy__ctas">
-          <button class="btn btn--dark btn--lg" type="submit">${icon('cart')} Add to cart</button>
+          <button class="btn btn--ink btn--lg" type="submit">${icon('cart')} Add to cart</button>
           <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">${icon('gift')} Free sample</button>
         </div>
         <a class="link buy__bulk" href="${r}bulk-orders/?product=${encodeURIComponent(p.short)}#enquiry">Need it in bulk for your business? Send a bulk enquiry →</a>
@@ -655,7 +608,7 @@ function productPage(p) {
 
 const card = (p, r, i = 0) => `
 <article class="pcard reveal" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--i:${i}">
-  <a class="pcard__media" href="${r}products/${p.slug}/" data-tilt aria-label="${esc(p.name)}">${pouch(r, p, { sizes: '(max-width: 700px) 70vw, 300px' })}</a>
+  <a class="pcard__media" href="${r}products/${p.slug}/" aria-label="${esc(p.name)}">${duo(r, p, { sizes: '(max-width: 700px) 40vw, 220px' })}</a>
   <div class="pcard__body">
     <p class="eyebrow">${p.serve}</p>
     <h3><a href="${r}products/${p.slug}/">${p.name}</a></h3>
@@ -704,7 +657,7 @@ const checkout = (r) => `
       <h2>Place your order</h2>
       <p class="muted" data-pay-note>Your order is sent to our team on WhatsApp. We confirm the total, delivery charges and payment details with you there.</p>
       <button class="btn btn--wa btn--lg btn--block" type="submit">${icon('wa')} Place order via WhatsApp</button>
-      <a class="btn btn--dark btn--lg btn--block" data-pay-online hidden target="_blank" rel="noopener">Pay online</a>
+      <a class="btn btn--ink btn--lg btn--block" data-pay-online hidden target="_blank" rel="noopener">Pay online</a>
     </div>
   </form>
   <aside class="checkout__summary">
@@ -714,7 +667,7 @@ const checkout = (r) => `
     <p class="tiny muted">Delivery charges confirmed with your order.</p>
   </aside>
   <div class="checkout__empty" data-checkout-empty hidden>
-    <p>Your cart is empty.</p><a class="btn btn--dark" href="${r}products/">Browse products</a>
+    <p>Your cart is empty.</p><a class="btn btn--ink" href="${r}products/">Browse products</a>
   </div>
 </div></section>`;
 
@@ -814,7 +767,7 @@ add('terms/', {
   body: simple('Terms &amp; conditions', `<p class="tbc">Placeholder — AE Foods to supply its approved terms and conditions, including pricing, delivery, returns and refund policies.</p>`),
 });
 
-out('404.html', page({ path: '404.html', depth: 0, title: 'Page not found | AE Foods', description: 'Page not found.', noindex: true, body: (r) => `<section class="section confirm"><div class="wrap confirm__card"><h1 class="h2">This shake got spilled.</h1><p class="lead">We couldn’t find that page.</p><a class="btn btn--dark" href="${SITE_URL}">Back to home</a></div></section>` }).replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${SITE_URL}`).replace(/data-root="\.\/"/, `data-root="${SITE_URL}"`));
+out('404.html', page({ path: '404.html', depth: 0, title: 'Page not found | AE Foods', description: 'Page not found.', noindex: true, body: (r) => `<section class="section confirm"><div class="wrap confirm__card"><h1 class="h2">This shake got spilled.</h1><p class="lead">We couldn’t find that page.</p><a class="btn btn--ink" href="${SITE_URL}">Back to home</a></div></section>` }).replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${SITE_URL}`).replace(/data-root="\.\/"/, `data-root="${SITE_URL}"`));
 
 out('assets/js/products.js', `/* generated by scripts/build.mjs — edit src/site-data.mjs */\nwindow.AE_PRODUCTS = ${JSON.stringify(products.map(({ slug, name, short, packSizes, theme }) => ({ slug, name, short, packSizes, theme })), null, 1)};\n`);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !/checkout|order-confirmed/.test(p)).map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
