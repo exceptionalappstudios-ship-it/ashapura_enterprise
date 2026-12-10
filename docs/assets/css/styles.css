@@ -976,3 +976,28 @@ body.menu-open .nav { position: fixed; }
   .hf__beats { padding-bottom: 4svh; }
   .stretch__word { font-size: clamp(3.2rem, 15vw, 5.2rem) !important; }
 }
+
+/* How it works: always fit the pinned screen on phones, then breathe before the next section */
+@media (max-width: 900px) {
+  .how__sticky { display: block; padding: calc(var(--nav-h) - 18px) 0 22px; }
+  .how__sticky > .how__grid { height: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .how__stage { width: 100%; }
+  .how__stage { flex: 1 1 auto; height: auto !important; min-height: 0; }
+  .how__copy { flex: none; }
+  .how .h2 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); margin-bottom: 0; }
+  .how__steps { margin-top: 6px; }
+  .how__step { padding: 7px 12px; gap: 14px; }
+  .how__step h3 { font-size: 1.3rem; margin: 0; }
+  .how__step p { font-size: .92rem; margin: 2px 0 0; line-height: 1.4; }
+  .how__bar { margin-top: 12px; }
+  .how::after { content: ''; display: block; height: 40px; background: var(--cocoa-2); }
+}
+
+/* Bigger pack fan in the bulk section */
+.bulk2__pack { width: clamp(120px, 15vw, 210px); margin-inline: -16px; }
+@media (max-width: 640px) { .bulk2__pack { width: 32vw; margin-inline: -5.5vw; } .bulk2__packs { margin-block: 10px 14px; } }
+@media (max-width: 640px) { .bulk2__pack { width: 42vw; margin-inline: -8vw; } }
+.bulk2__pack { width: clamp(140px, 17vw, 240px); }
+@media (max-width: 640px) { .bulk2__pack { width: 42vw; } }
+.bulk2__inner { grid-template-columns: minmax(0, 1fr); }
+.bulk2__packs { width: 100%; justify-content: center; }
