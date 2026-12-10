@@ -427,7 +427,12 @@
         const beat = f >= 0.995 ? 4 : f < 0.238 ? 0 : f < 0.476 ? 1 : f < 0.714 ? 2 : 3;
         $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
         $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === beat));
-        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.46 && f < 0.7);
+        if (coco.pack) {
+          // Pack enters big over the glass, then zooms out and settles in the corner
+          coco.pack.classList.toggle('is-active', f > 0.44 && f < 0.71);
+          const k = Math.min(1, Math.max(0, (f - 0.44) / 0.14));
+          coco.pack.style.setProperty('--pk', (1 - Math.pow(1 - k, 3)).toFixed(3));
+        }
         $('[data-coco-film]', how)?.classList.toggle('is-done', f >= 0.995);
         coco.kick();
       } else {
