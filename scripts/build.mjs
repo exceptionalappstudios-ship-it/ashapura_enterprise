@@ -329,6 +329,7 @@ const STRETCH = [
   ['Qui', 'i', 'ck', 'Just add milk. Ready in minutes.'],
 ];
 
+const HERO_WORD = { 'cold-coco': 'Coco', 'coffee-frappe': 'Coffee', 'vanilla-frappe': 'Vanilla', 'hot-chocolate': 'Choco' };
 function home(r) {
   const p0 = products[0];
   return `
@@ -348,6 +349,7 @@ function home(r) {
     </div>
     <div class="hero__stage">
       <div class="hero__halo" aria-hidden="true"></div>
+      <div class="hero__word" aria-hidden="true">${products.map((p, i) => `<span class="${i === 0 ? 'is-active' : ''}" data-hero-word style="--c:${p.theme.bg}">${HERO_WORD[p.slug].split('').map((c, j) => `<i style="--j:${j}">${c}</i>`).join('')}</span>`).join('')}</div>
       ${products.map((p, i) => `<div class="hero__slide ${i === 0 ? 'is-active' : ''}" data-hero-slide aria-hidden="${i !== 0}">${duo(r, p, { eager: i === 0, sizes: '(max-width: 900px) 46vw, 300px' })}</div>`).join('')}
       <div class="hero__tabs" role="tablist" aria-label="Choose a flavour">
         ${products.map((p, i) => `<button role="tab" aria-selected="${i === 0}" data-hero-tab="${i}" style="--c:${p.theme.bg}"><span class="dot"></span>${p.short}</button>`).join('')}
@@ -355,6 +357,14 @@ function home(r) {
     </div>
   </div>
   <script type="application/json" data-hero-data>${JSON.stringify(products.map((p) => ({ slug: p.slug, bg: p.theme.bg, glow: p.theme.glow })))}</script>
+</section>
+
+<section class="ribbon-wrap" aria-label="Highlights">
+  <svg class="ribbon" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
+    <path id="ribbon-path" d="M-200 150 C 100 40, 350 40, 600 120 S 1100 210, 1300 100 S 1650 40, 1900 110" fill="none"/>
+    <use href="#ribbon-path" class="ribbon__band" />
+    <text class="ribbon__text"><textPath href="#ribbon-path" startOffset="0" data-ribbon>Taaasty ✦ Thiiick ✦ Creeeamy ✦ Ready in minutes ✦ Just add milk ✦ Taaasty ✦ Thiiick ✦ Creeeamy ✦ Ready in minutes ✦ Just add milk ✦ Taaasty ✦ Thiiick ✦ Creeeamy ✦ Ready in minutes ✦ Just add milk ✦ Taaasty ✦ Thiiick ✦ Creeeamy ✦ Ready in minutes ✦ Just add milk ✦</textPath></text>
+  </svg>
 </section>
 
 <section class="stretch" aria-label="Why people love it">
@@ -401,23 +411,33 @@ function home(r) {
   </div>
 </section>
 
-<section class="section steps" id="how-it-works">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2 class="h2">Three steps. Zero fuss.</h2>
-      <p class="lead">No barista, no recipe, no special equipment for most flavours.</p>
+<section class="how" id="how-it-works" data-how>
+  <div class="how__sticky">
+    <div class="how__spot" aria-hidden="true"></div>
+    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
+    <div class="wrap how__grid">
+      <div class="how__copy">
+        <p class="kicker kicker--light">How it works</p>
+        <h2 class="h2 h2--light">Three steps.<br><em>Zero fuss.</em></h2>
+        <ol class="how__steps">
+          ${[
+            ['Choose your favourite flavour', 'Cold Coco, Coffee Frappe, Vanilla Frappe or Hot Chocolate.'],
+            ['Prepare in just minutes', 'Add chilled milk and blend for frappes, or hot milk and mix for hot chocolate.'],
+            ['Enjoy a delicious shake', 'Pour, top it your way and serve — thick, creamy and café-style.'],
+          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+        </ol>
+        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
+      </div>
+      <div class="how__stage" aria-hidden="true">
+        <div class="how__pedestal"></div>
+        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>
+        <div class="how__labels">
+          <span class="how__label" data-how-label="0">${products.length} flavours</span>
+          <span class="how__label" data-how-label="1">Just add milk</span>
+          <span class="how__label" data-how-label="2">Pour &amp; enjoy</span>
+        </div>
+      </div>
     </div>
-    <ol class="steps__list">
-      ${[
-        ['step-1', 'Choose your flavour', 'Cold Coco, Coffee Frappe, Vanilla Frappe or Hot Chocolate.'],
-        ['step-2', 'Add milk & mix', 'Chilled milk and a quick blend for frappes. Hot milk and a stir for hot chocolate.'],
-        ['step-3', 'Pour & enjoy', 'Top it your way and serve. Thick, creamy and café-style.'],
-      ].map(([img, t, d], i) => `
-      <li class="step reveal" style="--i:${i}">
-        <div class="step__media">${photo(r, img, t, '', '(max-width: 900px) 90vw, 400px') || `<div class="step__ph">${icon(['heart', 'whisk', 'party'][i])}</div>`}<span class="step__n">${i + 1}</span></div>
-        <h3>${t}</h3><p>${d}</p>
-      </li>`).join('')}
-    </ol>
   </div>
 </section>
 
@@ -512,7 +532,7 @@ ${partners.some((p) => p.logo) ? `
 </section>
 
 <section class="final" aria-labelledby="final-title">
-  ${photo(r, 'lineup', 'All four AE Foods shakes', 'final__photo') || `<div class="final__pouches" aria-hidden="true">${products.map((p) => pouch(r, p, { alt: '', sizes: '200px' })).join('')}</div>`}
+  <div class="final__pouches" aria-hidden="true">${products.map((p, i) => `<div class="final__p" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '220px' })}</div>`).join('')}</div>
   <div class="wrap final__copy reveal">
     <h2 class="final__title" id="final-title">A little mix.<br><em>A lot of happiness.</em></h2>
     <p class="lead lead--light">Discover your favourite flavour, or take the first step towards your next business.</p>
