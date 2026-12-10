@@ -4,6 +4,7 @@ import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brand, products, faqs, testimonials, partners } from '../src/site-data.mjs';
+import { posts } from '../src/blog-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const SITE_URL = (process.env.SITE_URL || 'https://exceptionalappstudios-ship-it.github.io/ashapura_enterprise/').replace(/\/?$/, '/');
@@ -51,6 +52,7 @@ const NAV = [
   ['For business', '#business'],
   ['Bulk orders', 'bulk-orders/'],
   ['FAQ', '#faq'],
+  ['Blog', 'blog/'],
 ];
 
 function header(r, isHome) {
@@ -114,6 +116,7 @@ function footer(r) {
         <li><a href="${r}contact/">Contact us</a></li>
         <li><a href="${r}bulk-orders/">Bulk orders</a></li>
         <li><a href="${r}bulk-orders/?type=Distributor#enquiry">Become a distributor</a></li>
+        <li><a href="${r}blog/">Blog</a></li>
         <li><a href="${r}#faq">FAQ</a></li>
       </ul>
     </div>
@@ -209,7 +212,7 @@ function overlays(r) {
 <div class="toast" data-toast role="status" aria-live="polite"></div>`;
 }
 
-function page({ path = '', depth = 0, title, description, body, ogImage = 'assets/img/og-image.jpg', jsonld = [], bodyClass = '', isHome = false, noindex = false }) {
+function page({ path = '', depth = 0, title, description, body, ogImage = 'assets/img/og-image.jpg', jsonld = [], bodyClass = '', isHome = false, noindex = false, extraHead = '' }) {
   const r = depth ? '../'.repeat(depth) : './';
   const url = SITE_URL + path;
   const ld = [
@@ -246,6 +249,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/css/styles.css?v=${VERSION}">
+${typeof extraHead === 'function' ? extraHead(r) : extraHead}
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
 <body class="${bodyClass}" data-root="${r}">
@@ -745,6 +749,55 @@ const bulkPage = (r) => `
   <div class="bulk__card">${bulkForm(r)}</div>
 </div></section>`;
 
+
+// ---------- Blog ----------
+const blogCss = (r) => `<link rel="stylesheet" href="${r}assets/css/blog.css?v=${VERSION}">`;
+const poster = (r, p, { eager = false, sizes = '(max-width: 900px) 100vw, 1100px' } = {}) =>
+  `<img src="${r}assets/img/blog/${p.poster}-1600.webp" srcset="${r}assets/img/blog/${p.poster}-800.webp 800w, ${r}assets/img/blog/${p.poster}-1600.webp 1600w" sizes="${sizes}" width="1600" height="905" alt="${esc(p.posterAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const postCard = (r, p, i = 0) => `
+<article class="bcard reveal" style="--i:${i}">
+  <a class="bcard__media" href="${r}blog/${p.slug}/" tabindex="-1" aria-hidden="true">${poster(r, p, { sizes: '(max-width: 700px) 100vw, 380px' })}</a>
+  <div class="bcard__body">
+    <p class="eyebrow">${esc(p.tag)}</p>
+    <h2><a href="${r}blog/${p.slug}/">${esc(p.title)}</a></h2>
+    <p>${esc(p.excerpt)}</p>
+    <p class="bcard__meta">${fmtDate(p.date)} · ${p.readMins} min read</p>
+  </div>
+</article>`;
+const blogIndex = (r) => `
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow eyebrow--light">The AE Foods blog</p>
+  <h1 class="h1">Shake business <em>notes</em></h1>
+  <p class="lead lead--light">Practical guides for anyone starting a cold coco counter or adding shakes to a café menu.</p>
+</div></section>
+<section class="section blog"><div class="wrap"><div class="bgrid">${posts.map((p, i) => postCard(r, p, i)).join('')}</div></div></section>`;
+const postPage = (p) => (r) => `
+<article class="post">
+  <header class="post__head"><div class="wrap">
+    <nav class="post__crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> / <a href="${r}blog/">Blog</a></nav>
+    <p class="eyebrow eyebrow--light">${esc(p.tag)}</p>
+    <h1 class="post__title">${esc(p.title)}</h1>
+    <p class="post__meta">By AE Foods · <time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.readMins} min read</p>
+  </div></header>
+  <figure class="post__poster wrap">${poster(r, p, { eager: true })}</figure>
+  <div class="wrap post__body prose">${p.body}</div>
+  <aside class="wrap post__cta">
+    <div>
+      <h2>Want to try it with your own milk and blender?</h2>
+      <p>Order a sample of AE Foods premixes, or talk to us about bulk supply.</p>
+    </div>
+    <div class="post__ctas">
+      <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+      <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/#enquiry">Bulk enquiry</a>
+    </div>
+  </aside>
+  <section class="wrap post__more">
+    <h2 class="h2">More <em>reads</em></h2>
+    <div class="bgrid bgrid--2">${posts.filter((o) => o.slug !== p.slug).map((o, i) => postCard(r, o, i)).join('')}</div>
+  </section>
+</article>`;
+
 // ---------- Write ----------
 function out(rel, html) {
   const file = join(ROOT, rel);
@@ -809,6 +862,30 @@ add('terms/', {
   title: 'Terms & Conditions | AE Foods', description: 'AE Foods terms and conditions.',
   body: simple('Terms &amp; conditions', `<p class="tbc">Placeholder: AE Foods to supply its approved terms and conditions, including pricing, delivery, returns and refund policies.</p>`),
 });
+
+add('blog/', {
+  title: 'Blog: Cold Coco and Shake Business Guides | AE Foods',
+  description: 'Guides for starting a cold coco business, adding shakes to a café menu and new cold coco menu ideas, from AE Foods.',
+  ogImage: `assets/img/blog/${posts[0].poster}-og.jpg`,
+  body: blogIndex, extraHead: blogCss,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'AE Foods Blog', url: SITE_URL + 'blog/', blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: SITE_URL + `blog/${p.slug}/`, datePublished: p.date })) }],
+});
+for (const p of posts) {
+  add(`blog/${p.slug}/`, {
+    title: `${p.metaTitle} | AE Foods`,
+    description: p.description,
+    ogImage: `assets/img/blog/${p.poster}-og.jpg`,
+    body: postPage(p), extraHead: blogCss,
+    jsonld: [
+      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, image: SITE_URL + `assets/img/blog/${p.poster}-1600.webp`, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: brand.name }, publisher: { '@type': 'Organization', name: brand.name, logo: { '@type': 'ImageObject', url: SITE_URL + 'assets/img/logo-512.png' } }, mainEntityOfPage: SITE_URL + `blog/${p.slug}/` },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE_URL + 'blog/' },
+        { '@type': 'ListItem', position: 3, name: p.title, item: SITE_URL + `blog/${p.slug}/` },
+      ] },
+    ],
+  });
+}
 
 out('404.html', page({ path: '404.html', depth: 0, title: 'Page not found | AE Foods', description: 'Page not found.', noindex: true, body: (r) => `<section class="section confirm"><div class="wrap confirm__card"><h1 class="h2">This shake got spilled.</h1><p class="lead">We couldn’t find that page.</p><a class="btn btn--ink" href="${SITE_URL}">Back to home</a></div></section>` }).replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${SITE_URL}`).replace(/data-root="\.\/"/, `data-root="${SITE_URL}"`));
 
