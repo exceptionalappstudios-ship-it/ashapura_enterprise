@@ -503,7 +503,7 @@ em { font-style: italic; font-weight: 500; }
   .fgrid, .steps__list, .audience__grid, .biz__grid, .bulk__grid, .faq__grid, .pdp__grid, .checkout, .pdp-details__grid { grid-template-columns: 1fr; }
   .taste { min-height: 620px; align-items: end; padding-bottom: 60px; }
   .taste::before { background: linear-gradient(180deg, rgba(27, 13, 8, .1) 20%, rgba(27, 13, 8, .92) 75%); }
-  .taste__media video, .taste__media img { object-position: 72% 30%; }
+  .taste__media video, .taste__media img { object-position: 74% 0%; }
   .steps__list { gap: 34px; }
   .step__media { aspect-ratio: 4 / 3.4; }
   .aud { min-height: 0; }
@@ -821,3 +821,10 @@ p, li, .lead { font-weight: 500; }
 .bulk__card--wa h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); text-transform: uppercase; line-height: 1; color: var(--ink); }
 .bulk__card--wa p:not(.kicker) { color: var(--muted); margin: 0; }
 .buy__meta { font-weight: 600; margin: 18px 0 4px; }
+
+/* taste banner: show the whole glass */
+@media (min-width: 901px) {
+  .taste__media { left: auto; width: min(66%, calc(min(86vh, 820px) * 1.9)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .taste__media video, .taste__media img { object-position: 88% 12%; }
+  .taste::before { background: linear-gradient(90deg, rgba(27, 13, 8, .9) 0%, rgba(27, 13, 8, .4) 40%, rgba(27, 13, 8, 0) 60%); }
+}
