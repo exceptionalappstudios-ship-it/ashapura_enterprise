@@ -372,8 +372,8 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
         <ol class="how__steps">
           ${[
             ['Ice &amp; chilled milk', 'Drop a few ice cubes into a tall glass and pour in cold milk.'],
-            ['Add the premix', 'Add AE Foods Cold Coco premix straight on top.'],
-            ['Blend &amp; enjoy', 'Blend till it’s thick and frothy. Your Cold Coco is ready.'],
+            ['Add the premix', 'Add AE Foods Coffee Frappe premix straight on top.'],
+            ['Blend &amp; enjoy', 'Blend till it’s thick and frothy. Your cold coffee is ready.'],
           ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
         </ol>
         <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
@@ -383,10 +383,10 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
           <img class="how__poster" src="${r}assets/img/coco/poster.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
           <canvas class="how__canvas" data-coco-canvas></canvas>
         </div>
-        <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'cold-coco') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
+        <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'coffee-frappe') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
         <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>`}
         <div class="how__labels">
-          ${['Add ice', 'Pour milk', 'Add Cold Coco premix', 'Blend'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
+          ${['Add ice', 'Pour milk', 'Add Coffee Frappe premix', 'Blend'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
         </div>
       </div>
     </div>
