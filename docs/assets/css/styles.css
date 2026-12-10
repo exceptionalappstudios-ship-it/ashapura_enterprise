@@ -1,6 +1,6 @@
 /* ==========================================================================
    AE Foods — design system v2
-   Display: Fraunces (soft, edible serif) · Text: Manrope
+   Display: Anton (heavy condensed) · Text: Plus Jakarta Sans
    ========================================================================== */
 :root {
   --cocoa: #2a1610;
@@ -18,8 +18,8 @@
   --muted: #7a6355;
   --line: rgba(42, 22, 16, .12);
 
-  --f-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --f-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-xl: 40px;
   --shadow-1: 0 1px 2px rgba(42, 22, 16, .05), 0 14px 34px -18px rgba(42, 22, 16, .35);
@@ -605,3 +605,17 @@ em { font-style: italic; font-weight: 500; }
   .stretch__row { transform: none; }
   .marquee__track { animation: none; flex-wrap: wrap; }
 }
+
+/* ---------- Heavy type (v3) ---------- */
+body { font-weight: 500; }
+h1, h2, h3, h4, .nav__brand, .mmenu nav a, .stretch__word, .hero__word span, .ribbon__text, .faq__item summary, .how__n, .final__title, .hero__title { font-weight: 400 !important; font-style: normal !important; font-variation-settings: normal !important; letter-spacing: .005em; }
+h1, h2, .hero__title, .final__title, .stretch__word, .hero__word span { text-transform: uppercase; line-height: .95; }
+h3, h4 { letter-spacing: .01em; }
+em { font-style: normal; }
+.hero__title em, .final__title em, h2 em { font-weight: 400; }
+.btn, .nav a, .hero__tabs button, .kicker, .eyebrow, label { font-weight: 700; }
+p, li, .lead { font-weight: 500; }
+.ribbon__text { font-size: 36px; text-transform: uppercase; letter-spacing: .04em; }
+.stretch__word { font-size: clamp(3.4rem, 11vw, 10rem); }
+.hero__word span { font-size: clamp(4.6rem, 11vw, 10.5rem); }
+.hero__title { margin-top: 8px; line-height: 1; }
