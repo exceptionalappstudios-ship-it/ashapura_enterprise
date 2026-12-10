@@ -102,7 +102,7 @@ export const faqs = [
   },
   { q: 'How long does preparation take?', a: 'Not long at all. You just add milk and mix or blend. [Exact preparation time to be confirmed.]' },
   { q: 'What flavours are available?', a: 'Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.' },
-  { q: 'Can individuals order?', a: 'Yes. Add products to your cart and place your order, or order a sample to try them first.' },
+  { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a trial pack to try them first.' },
   { q: 'Do you offer bulk orders?', a: 'Yes. Send us a bulk enquiry with your business details and the quantity you need, and our team will get back to you.' },
   { q: 'Can I use these premixes in my café?', a: 'Yes. They’re made for cafés, restaurants, juice shops and food stalls that want the same shake every time, without a long recipe.' },
   { q: 'How can I become a distributor?', a: 'Fill in the bulk enquiry form and choose “Distributor” as your business type. [Distributor terms to be confirmed.]' },

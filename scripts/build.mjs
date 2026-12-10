@@ -69,7 +69,7 @@ function header(r, isHome) {
       ${NAV.map(([t, h]) => `<a href="${link(h)}">${t}</a>`).join('')}
     </nav>
     <div class="nav__actions">
-      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample><span>Order sample</span></button>
+      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample><span>Trial pack</span></button>
       <button class="nav__cart" data-open-cart aria-label="Open cart">${icon('cart')}<span class="nav__count" data-cart-count hidden>0</span></button>
       <button class="nav__burger" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
     </div>
@@ -85,7 +85,7 @@ function header(r, isHome) {
     <a href="${r}contact/" style="--i:${NAV.length}">Contact</a>
   </nav>
   <div class="mmenu__cta">
-    <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+    <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
     <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/">Bulk enquiry</a>
   </div>
 </div>`;
@@ -307,7 +307,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
         <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
         <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
         <div class="hero__ctas">
-          <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+          <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
           <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
         </div>
       </div>
@@ -325,7 +325,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
       <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
       <div class="hero__ctas">
-        <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+        <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
         <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
       <ul class="hero__proof">
@@ -419,7 +419,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
       <div class="fw__ctas">
         <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>Order now</button>
-        <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
+        <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Trial pack</button>
       </div>
     </div>`).join('')}
     <div class="fw__dots" role="tablist" aria-label="Flavours">${products.map((p, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(p.short)}" data-fw-go="${i}" style="--c:${p.theme.bg}"></button>`).join('')}</div>
@@ -537,6 +537,16 @@ ${partners.length ? `
   </div>
 </section>` : ''}
 
+<section class="section hblog" id="blog">
+  <div class="wrap">
+    <div class="head hblog__head reveal">
+      <h2 class="h2">From the <em>blog.</em></h2>
+      <a class="link hblog__all" href="${r}blog/">All posts</a>
+    </div>
+    <div class="bgrid">${posts.map((p, i) => postCard(r, p, i)).join('')}</div>
+  </div>
+</section>
+
 <section class="bulk2" id="enquiry">
   <div class="wrap bulk2__inner reveal">
     <div class="bulk2__packs" aria-hidden="true">${products.map((p, i) => `<div class="bulk2__pack" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '140px' })}</div>`).join('')}</div>
@@ -595,7 +605,7 @@ function productPage(p) {
         <p class="buy__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
         <div class="buy__ctas">
           <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('wa')} Order now</button>
-          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
+          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Trial pack</button>
         </div>
         <a class="link buy__bulk" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like ${esc(p.short)} in bulk for my business.">Need it in bulk for your business? Message us on WhatsApp</a>
       </div>
@@ -664,7 +674,7 @@ const listing = (r) => `
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow eyebrow--light">Shop</p>
   <h1 class="h1">Instant shake premixes</h1>
-  <p class="lead lead--light">Four flavours, made for home cravings and busy counters. Order online, order a sample, or send a bulk enquiry.</p>
+  <p class="lead lead--light">Four flavours, made for home cravings and busy counters. Order on WhatsApp, start with a trial pack, or ask about bulk supply.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="cards cards--4">${products.map((p, i) => card(p, r, i)).join('')}</div></div></section>
 <section class="section split"><div class="wrap"><article class="split__card split__card--b2b reveal">
@@ -779,10 +789,10 @@ const postPage = (p) => (r) => `
   <aside class="wrap post__cta">
     <div>
       <h2>Want to try it with your own milk and blender?</h2>
-      <p>Order a sample of AE Foods premixes, or talk to us about bulk supply.</p>
+      <p>Start with a trial pack of AE Foods premixes, or talk to us about bulk supply.</p>
     </div>
     <div class="post__ctas">
-      <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+      <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
       <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/#enquiry">Bulk enquiry</a>
     </div>
   </aside>
@@ -806,7 +816,7 @@ add('', {
   isHome: true, bodyClass: 'home',
   title: 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate',
   description: 'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.',
-  body: home, jsonld: [faqLd],
+  body: home, jsonld: [faqLd], extraHead: blogCss,
 });
 add('products/', {
   title: 'Shop Instant Shake Premixes | AE Foods',
@@ -843,8 +853,8 @@ add('about/', {
 });
 add('contact/', {
   title: 'Contact AE Foods',
-  description: 'Get in touch with AE Foods for orders, samples, bulk supply and distribution.',
-  body: simple('Contact us', (r) => `<p>Get in touch about orders, samples, bulk supply or becoming a distributor.</p>
+  description: 'Get in touch with AE Foods for orders, trial packs, bulk supply and distribution.',
+  body: simple('Contact us', (r) => `<p>Get in touch about orders, trial packs, bulk supply or becoming a distributor.</p>
   <ul class="contact-list"><li><a class="btn btn--wa" href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li><li>Email: <a href="mailto:${brand.email}">${esc(brand.email)}</a> <span class="tbc">to be confirmed</span></li><li>Phone: ${esc(brand.phoneDisplay)} <span class="tbc">to be confirmed</span></li><li>Address: <span class="tbc">${esc(brand.address)}</span></li></ul>
   <p>For bulk orders and distribution, <a class="link" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">message us on WhatsApp</a>.</p>`),
 });
