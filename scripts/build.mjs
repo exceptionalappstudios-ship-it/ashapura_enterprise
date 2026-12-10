@@ -310,6 +310,8 @@ const SCENES = join(ROOT, 'assets', 'img', 'scenes');
 const has = (n) => existsSync(join(SCENES, n));
 const sc = (r, n) => `${r}assets/img/scenes/${n}`;
 const COCO_DIR = join(ROOT, 'assets', 'img', 'coco');
+const HERO_DIR = join(ROOT, 'assets', 'img', 'hero');
+const HERO_FRAMES = existsSync(join(HERO_DIR, 'd')) ? readdirSync(join(HERO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const COCO_FRAMES = existsSync(join(COCO_DIR, 'd')) ? readdirSync(join(COCO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const glass = (r, p, { cls = '', sizes = '(max-width: 700px) 50vw, 360px', eager = false } = {}) =>
   has(`glass-${p.slug}-900.webp`)
@@ -335,7 +337,32 @@ const HERO_WORD = { 'cold-coco': 'Coco', 'coffee-frappe': 'Coffee', 'vanilla-fra
 function home(r) {
   const p0 = products[0];
   return `
-<section class="hero" data-hero style="--fbg:${p0.theme.bg};--fglow:${p0.theme.glow}">
+${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Coco">
+  <div class="hf__sticky">
+    <div class="hf__film" data-film data-frames="${HERO_FRAMES}" data-base="${r}assets/img/hero/" aria-hidden="true">
+      <img class="hf__poster" src="${r}assets/img/hero/poster.webp" alt="" fetchpriority="high" decoding="async">
+      <canvas class="hf__canvas" data-film-canvas></canvas>
+    </div>
+    <div class="hf__word" aria-hidden="true" data-hf-word>Coco</div>
+    <div class="hf__pack" data-hf-pack>${pouch(r, p0, { cls: 'hf__pouch', eager: true, sizes: '(max-width: 900px) 52vw, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
+    <div class="wrap hf__layer">
+      <div class="hf__copy" data-hf-copy>
+        <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
+        <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
+        <p class="hero__sub">Just add milk, mix and pour. Thick, creamy shakes for everyday cravings, and a simple way for cafés and food businesses to serve them at scale.</p>
+        <div class="hero__ctas">
+          <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
+          <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
+        </div>
+      </div>
+      <div class="hf__beats" aria-hidden="true">
+        ${[['Taaasty.', ''], ['Thiiick.', ''], ['Creeeamy.', ''], ['Just add milk.', 'Ready in minutes.'], ['Choose your', 'flavour.']].map(([a, b], i) => `<p class="hf__beat" data-hf-beat="${i}">${a}${b ? `<br><em>${b}</em>` : ''}</p>`).join('')}
+      </div>
+    </div>
+    <div class="hf__hint" data-hf-hint aria-hidden="true"><span></span>Scroll</div>
+  </div>
+</section>
+` : `<section class="hero" data-hero style="--fbg:${p0.theme.bg};--fglow:${p0.theme.glow}">
   <div class="hero__inner wrap">
     <div class="hero__copy">
       <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
@@ -361,6 +388,7 @@ function home(r) {
   <script type="application/json" data-hero-data>${JSON.stringify(products.map((p) => ({ slug: p.slug, bg: p.theme.bg, glow: p.theme.glow })))}</script>
 </section>
 
+`}
 <section class="ribbon-wrap" aria-label="Highlights">
   <svg class="ribbon" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
     <path id="ribbon-path" d="M-200 150 C 100 40, 350 40, 600 120 S 1100 210, 1300 100 S 1650 40, 1900 110" fill="none"/>
