@@ -836,3 +836,12 @@ p, li, .lead { font-weight: 500; }
 @keyframes glassSheen { from { background-position: 120% 0; } to { background-position: -40% 0; } }
 @keyframes glassBreathe { from { transform: scale(1) translateY(0); } to { transform: scale(1.025) translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .how__film.is-done::after, .how__film.is-done .how__canvas { animation: none; } }
+
+/* ---------- Bulk v2: simple and centred ---------- */
+.bulk2 { background: var(--cocoa-2); color: var(--paper); padding-block: clamp(80px, 10vw, 140px); text-align: center; overflow: hidden; }
+.bulk2__inner { display: grid; justify-items: center; gap: 30px; }
+.bulk2 .h2 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .95; margin: 0; }
+.bulk2 .h2 em { color: var(--caramel-2); }
+.bulk2__packs { display: flex; justify-content: center; margin-bottom: 6px; }
+.bulk2__pack { width: clamp(70px, 9vw, 120px); margin-inline: -10px; transform: rotate(calc((var(--i) - 1.5) * 9deg)) translateY(calc(var(--i) * (3 - var(--i)) * -6px)); filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .45)); transition: transform .6s var(--ease); }
+.bulk2__inner:hover .bulk2__pack { transform: rotate(calc((var(--i) - 1.5) * 13deg)) translateY(calc(var(--i) * (3 - var(--i)) * -10px)); }
