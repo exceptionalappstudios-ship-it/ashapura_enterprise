@@ -786,3 +786,28 @@
 
   render();
 })();
+
+/* Autoplay background videos on iOS (Low Power Mode or strict autoplay may block it) */
+(() => {
+  const vids = document.querySelectorAll('video.taste__video');
+  if (!vids.length) return;
+  const kick = (v) => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.controls = false;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  vids.forEach((v) => {
+    kick(v);
+    v.addEventListener('pause', () => { if (!document.hidden && v.dataset.visible === '1') kick(v); });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.dataset.visible = e.isIntersecting ? '1' : '0';
+      if (e.isIntersecting) kick(e.target);
+    }), { threshold: 0.1 });
+    vids.forEach((v) => io.observe(v));
+  }
+  const once = () => vids.forEach(kick);
+  ['touchstart', 'scroll', 'click'].forEach((ev) => window.addEventListener(ev, once, { passive: true, once: true }));
+})();
