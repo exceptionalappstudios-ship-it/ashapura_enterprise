@@ -482,6 +482,28 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
   </div>
 </section>
 
+<section class="section fixes" id="why-ae-foods">
+  <div class="wrap">
+    <div class="head fixes__head reveal">
+      <p class="kicker">Why cafés switch to AE Foods</p>
+      <h2 class="h2">The problems<br><em>we fixed.</em></h2>
+    </div>
+    <ol class="fixes__grid">
+      ${[
+        ['Thin, watery coffee shakes', 'Thick, every time.', 'It blends into a proper café-style thick shake.'],
+        ['Milk, ice and coffee splitting into layers', 'Stays mixed.', 'Smooth from the first sip to the last.'],
+        ['An extra scoop of ice cream to make it creamy', 'No ice cream needed.', 'The premix makes it creamy on its own.'],
+        ['Shakes loaded with sugar', 'Sweetened naturally.', 'Made with jaggery powder or monk fruit instead of sugar.'],
+      ].map(([before, title, line], i) => `<li class="fix reveal" style="--i:${i}">
+        <span class="fix__n">0${i + 1}</span>
+        <p class="fix__before"><span>Before</span><s>${before}</s></p>
+        <h3>${title}</h3>
+        <p class="fix__line">${line}</p>
+      </li>`).join('')}
+    </ol>
+  </div>
+</section>
+
 ${testimonials.some((t) => !t.placeholder) ? `
 <section class="section stories" id="stories">
   <div class="wrap">
