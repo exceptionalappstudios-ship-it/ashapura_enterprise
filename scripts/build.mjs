@@ -429,7 +429,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
 
 <section class="taste" aria-label="Taste">
   <div class="taste__media" aria-hidden="true">
-    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline preload="metadata" ${has('hero-splash-1600.webp') ? `poster="${sc(r, 'hero-splash-1600.webp')}"` : ''}><source src="${sc(r, 'hero-loop.mp4')}" type="video/mp4"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
+    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1" ${has('hero-splash-1600.webp') ? `poster="${sc(r, 'hero-splash-1600.webp')}"` : ''}><source src="${sc(r, 'hero-loop.mp4')}" type="video/mp4"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
   </div>
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
@@ -483,24 +483,36 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
 </section>
 
 <section class="section fixes" id="why-ae-foods">
-  <div class="wrap">
-    <div class="head fixes__head reveal">
-      <p class="kicker">Why cafés switch to AE Foods</p>
-      <h2 class="h2">The problems<br><em>we fixed.</em></h2>
+  <div class="wrap fixes__in">
+    <div class="fixes__visual reveal" aria-hidden="true">
+      <span class="fixes__glow"></span>
+      ${pouch(r, products.find((p) => p.slug === 'coffee-frappe'), { cls: 'fixes__pouch', sizes: '(max-width: 700px) 40vw, 260px', alt: '' })}
+      ${glass(r, products.find((p) => p.slug === 'coffee-frappe'), { cls: 'fixes__glass', sizes: '(max-width: 700px) 45vw, 340px' })}
+      <span class="fixes__tag fixes__tag--a">Thick</span>
+      <span class="fixes__tag fixes__tag--b">Smooth</span>
     </div>
-    <ol class="fixes__grid">
-      ${[
-        ['Thin, watery coffee shakes', 'Thick, every time.', 'It blends into a proper café-style thick shake.'],
-        ['Milk, ice and coffee splitting into layers', 'Stays mixed.', 'Smooth from the first sip to the last.'],
-        ['An extra scoop of ice cream to make it creamy', 'No ice cream needed.', 'The premix makes it creamy on its own.'],
-        ['Shakes loaded with sugar', 'Sweetened naturally.', 'Made with jaggery powder or monk fruit instead of sugar.'],
-      ].map(([before, title, line], i) => `<li class="fix reveal" style="--i:${i}">
-        <span class="fix__n">0${i + 1}</span>
-        <p class="fix__before"><span>Before</span><s>${before}</s></p>
-        <h3>${title}</h3>
-        <p class="fix__line">${line}</p>
-      </li>`).join('')}
-    </ol>
+    <div class="fixes__body">
+      <div class="head fixes__head reveal">
+        <p class="kicker">Why cafés switch to AE Foods</p>
+        <h2 class="h2">The problems<br><em>we fixed.</em></h2>
+      </div>
+      <ol class="fixes__list">
+        ${[
+          ['Thin, watery coffee shakes', 'Thick, every time.', 'A proper café style thick shake.'],
+          ['Milk, ice and coffee splitting', 'Stays mixed.', 'Smooth from the first sip to the last.'],
+          ['An extra scoop of ice cream', 'No ice cream needed.', 'Creamy on its own.'],
+          ['Shakes loaded with sugar', 'Sweetened naturally.', 'Jaggery powder or monk fruit instead of sugar.'],
+        ].map(([before, title, line], i) => `<li class="fix reveal" style="--i:${i}">
+          <span class="fix__n">0${i + 1}</span>
+          <div class="fix__txt">
+            <p class="fix__before"><s>${before}</s></p>
+            <h3>${title}</h3>
+            <p class="fix__line">${line}</p>
+          </div>
+          <span class="fix__ok">${icon('check')}</span>
+        </li>`).join('')}
+      </ol>
+    </div>
   </div>
 </section>
 
