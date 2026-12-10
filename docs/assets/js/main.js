@@ -161,7 +161,6 @@
       }
       if (e.target.closest('[data-fw-prev]')) { go(cur - 1); restart(); }
       if (e.target.closest('[data-fw-next]')) { go(cur + 1); restart(); }
-      if (e.target.closest('[data-order-now]')) setTimeout(() => { location.href = `${document.body.dataset.root || '/'}checkout/`; }, 150);
     });
     let sx = null;
     fw.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
@@ -235,6 +234,93 @@
     upd();
   }
 
+  /* ---------------- Hero: scroll-scrubbed Cold Coco film ---------------- */
+  const hf = (() => {
+    const root = $('[data-hero-film]');
+    if (!root || reduced) return null;
+    const film = $('[data-film]', root);
+    const canvas = $('[data-film-canvas]', root);
+    const ctx = canvas.getContext('2d');
+    const n = +film.dataset.frames;
+    const set = innerWidth <= 900 ? 'm' : 'd';
+    const fx = set === 'm' ? 0.5 : 0.6;
+    const url = (i) => `${film.dataset.base}${set}/${String(i + 1).padStart(4, '0')}.webp`;
+    const frames = new Array(n);
+    const pack = $('[data-hf-pack]', root);
+    const copy = $('[data-hf-copy]', root);
+    const word = $('[data-hf-word]', root);
+    const beats = $$('[data-hf-beat]', root);
+    const st = { target: 0, cur: 0, drawn: -1, raf: 0 };
+    // [p, x vw, y vh, scale, rotateY, rotateZ]
+    const KEYS = [
+      [0, 0, 0, 1, 0, -6], [0.1, 0, 0, 1, 0, -6], [0.24, 0, -8, 1.06, -12, 4], [0.38, 0, -4, 1, 22, -3],
+      [0.48, -3, 3, 1.45, 0, 0], [0.6, 3, -1, 1.6, -6, 0], [0.7, 0, -6, 1.05, -25, 10], [0.8, 0, 0, 1, 10, -4],
+      [0.92, 0, 0, 1, 0, -6], [1, 0, 0, 1, 0, -6],
+    ];
+    const BEATS = [[0.13, 0.29], [0.29, 0.45], [0.45, 0.61], [0.61, 0.8], [0.8, 1.01]];
+    const ease = (t) => t * t * (3 - 2 * t);
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const size = () => {
+      const r = canvas.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); st.drawn = -1;
+    };
+    const nearest = (i) => { for (let k = 0; k < n; k++) { if (frames[i - k] && frames[i - k].ok) return i - k; if (frames[i + k] && frames[i + k].ok) return i + k; } return -1; };
+    const draw = (i) => {
+      const j = nearest(i); if (j < 0 || j === st.drawn) return;
+      const im = frames[j]; const cw = canvas.width; const ch = canvas.height;
+      const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const w = im.naturalWidth * s; const h = im.naturalHeight * s;
+      const dx = Math.min(0, Math.max(cw - w, cw / 2 - w * fx));
+      ctx.drawImage(im, dx, (ch - h) / 2, w, h);
+      st.drawn = j;
+      if (!film.classList.contains('is-ready')) film.classList.add('is-ready');
+    };
+    const apply = (p) => {
+      let k = 1; while (k < KEYS.length - 1 && KEYS[k][0] < p) k++;
+      const a = KEYS[k - 1]; const b = KEYS[k];
+      const t = ease(clamp((p - a[0]) / (b[0] - a[0] || 1)));
+      const v = (i) => a[i] + (b[i] - a[i]) * t;
+      const ps = pack.style;
+      ps.setProperty('--px', `${v(1).toFixed(2)}vw`); ps.setProperty('--py', `${v(2).toFixed(2)}vh`);
+      ps.setProperty('--ps', v(3).toFixed(3)); ps.setProperty('--pry', `${v(4).toFixed(1)}deg`); ps.setProperty('--prz', `${v(5).toFixed(1)}deg`);
+      const co = clamp((p - 0.03) / 0.09);
+      root.style.setProperty('--co', co.toFixed(3));
+      copy.style.setProperty('--cv', co >= 1 ? 'hidden' : 'visible');
+      word.style.setProperty('--wo', clamp((p - 0.02) / 0.12).toFixed(3));
+      beats.forEach((el, i) => el.classList.toggle('is-active', p >= BEATS[i][0] && p < BEATS[i][1]));
+    };
+    const tick = () => {
+      st.cur += (st.target - st.cur) * 0.1;
+      if (Math.abs(st.target - st.cur) < 0.0004) st.cur = st.target;
+      apply(st.cur);
+      draw(Math.round(clamp((st.cur - 0.06) / 0.9) * (n - 1)));
+      st.raf = st.cur !== st.target ? requestAnimationFrame(tick) : 0;
+    };
+    st.update = () => {
+      const r = root.getBoundingClientRect();
+      st.target = clamp(-r.top / (r.height - innerHeight));
+      if (!st.raf) st.raf = requestAnimationFrame(tick);
+    };
+    const order = []; const seen = new Set();
+    [16, 8, 4, 2, 1].forEach((step) => { for (let i = 0; i < n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    if (!seen.has(n - 1)) order.splice(1, 0, n - 1);
+    let q = 0; let active = 0;
+    const next = () => {
+      while (active < 6 && q < order.length) {
+        const i = order[q++]; const im = new Image(); active++;
+        im.decoding = 'async';
+        im.onload = () => { im.ok = true; active--; st.drawn = -1; draw(Math.round(clamp((st.cur - 0.06) / 0.9) * (n - 1))); next(); };
+        im.onerror = () => { active--; next(); };
+        im.src = url(i); frames[i] = im;
+      }
+    };
+    size(); next();
+    addEventListener('resize', () => { size(); st.update(); });
+    addEventListener('scroll', st.update, { passive: true });
+    st.update();
+    return st;
+  })();
+
   /* ---------------- Cold Coco scroll film (canvas frame sequence) ---------------- */
   const coco = (() => {
     const film = $('[data-coco-film]');
@@ -261,7 +347,7 @@
       if (!film.classList.contains('is-ready')) film.classList.add('is-ready');
     };
     const tick = () => {
-      st.cur += (st.target - st.cur) * 0.18;
+      st.cur += (st.target - st.cur) * 0.1;
       if (Math.abs(st.target - st.cur) < 0.0005) st.cur = st.target;
       draw(Math.round(st.cur * (n - 1)));
       st.raf = st.cur !== st.target ? requestAnimationFrame(tick) : 0;
@@ -330,12 +416,12 @@
       if (coco) {
         coco.target = Math.min(1, p / 0.9); // last 10% of the scroll holds the finished glass
         const f = coco.target;
-        // film beats: 0-.25 ice, .25-.5 milk, .5-.75 premix, .75-1 blend
-        const step = f < 0.5 ? 0 : f < 0.75 ? 1 : 2;
-        const beat = f >= 0.995 ? 4 : Math.min(3, Math.floor(f * 4));
+        // film beats (clips 5s, 5s, 5s, 6s): ice, milk, premix, blend
+        const step = f < 0.476 ? 0 : f < 0.714 ? 1 : 2;
+        const beat = f >= 0.995 ? 4 : f < 0.238 ? 0 : f < 0.476 ? 1 : f < 0.714 ? 2 : 3;
         $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
         $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === beat));
-        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.47 && f < 0.72);
+        if (coco.pack) coco.pack.classList.toggle('is-active', f > 0.46 && f < 0.7);
         coco.kick();
       } else {
         const step = Math.min(2, Math.floor(p * 3));
@@ -456,18 +542,15 @@
   const sampleForm = $('[data-sample-form]');
   let lastSampleUrl = '';
   const openSample = (flavour) => {
-    if (!modal) return;
-    $('[data-form-body]', modal).hidden = false; $('[data-form-done]', modal).hidden = true;
-    if (flavour) $$('input[name=flavours]', modal).forEach((c) => { c.checked = c.value === flavour; });
-    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => $('#s-name')?.focus(), 50);
-    track('sample_form_open');
+    openWa(`Hi AE Foods, I'd like to order a sample${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
+    track('sample_whatsapp', { flavour: flavour || 'any' });
   };
-  const closeSample = () => { modal.close ? modal.close() : modal.removeAttribute('open'); };
+  const closeSample = () => { if (modal) modal.close ? modal.close() : modal.removeAttribute('open'); };
   modal?.addEventListener('close', () => { document.body.style.overflow = ''; });
   modal?.addEventListener('click', (e) => { if (e.target === modal) closeSample(); });
   document.addEventListener('click', (e) => {
+    const ow = e.target.closest('[data-order-wa]');
+    if (ow) { e.preventDefault(); openWa(`Hi AE Foods, I'd like to order ${ow.dataset.orderWa}${ow.dataset.size ? ` (${ow.dataset.size})` : ''}. Please share the price and delivery details.`); track('order_whatsapp', { item: ow.dataset.orderWa }); }
     const b = e.target.closest('[data-open-sample]');
     if (b) { e.preventDefault(); openSample(b.dataset.sampleFlavour); }
     if (e.target.closest('[data-close-modal]')) closeSample();
