@@ -409,25 +409,38 @@ function home(r) {
   </div>
 </section>
 
-<section class="section flavours" id="flavours">
-  <div class="wrap">
-    <div class="head reveal">
-      <h2 class="h2">Pick your favourite.</h2>
-      <p class="lead">Four instant premixes. One scoop, a glass of milk and you’re done.</p>
-    </div>
-    <div class="fgrid">
-      ${products.map((p, i) => `
-      <article class="fcard reveal" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--i:${i}">
-        <a class="fcard__media" href="${r}products/${p.slug}/" aria-label="${esc(p.name)} details">${duo(r, p, { sizes: '(max-width: 700px) 40vw, 240px' })}</a>
-        <div class="fcard__body">
-          <p class="fcard__serve">${p.serve}</p>
-          <h3 class="fcard__name"><a href="${r}products/${p.slug}/">${p.short}</a></h3>
-          <p class="fcard__tag">${esc(p.tagline)}</p>
-          <p class="fcard__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
-        </div>
-      </article>`).join('')}
-    </div>
+<section class="fw" id="flavours" data-fw style="--fbg:${products[0].theme.bg};--fink:${products[0].theme.ink};--facc:${products[0].theme.accent}">
+  <div class="fw__head wrap reveal">
+    <h2 class="h2">Pick your favourite.</h2>
+    <p class="lead">Four instant premixes. One scoop, a glass of milk and you’re done.</p>
   </div>
+  <div class="fw__stage">
+    <div class="fw__disc" aria-hidden="true">
+      <svg viewBox="0 0 600 600"><defs><path id="fw-ring" d="M300,300 m-252,0 a252,252 0 1,1 504,0 a252,252 0 1,1 -504,0"/></defs>
+        <text class="fw__ringtext"><textPath href="#fw-ring" data-fw-ring textLength="1570" lengthAdjust="spacing">${(products[0].name + ' ✦ ').repeat(3)}</textPath></text></svg>
+    </div>
+    <ul class="fw__wheel" aria-live="polite">
+      ${products.map((p, i) => `<li class="fw__item${i === 0 ? ' is-active' : ''}" data-fw-item="${i}" style="--d:${i === 0 ? 0 : i <= products.length / 2 ? i : i - products.length}">
+        <button type="button" class="fw__pick" data-fw-go="${i}" aria-label="Show ${esc(p.name)}">${duo(r, p, { sizes: '(max-width: 700px) 70vw, 420px' })}</button>
+      </li>`).join('')}
+    </ul>
+    <button type="button" class="fw__arrow fw__arrow--prev" data-fw-prev aria-label="Previous flavour">${icon('arrow')}</button>
+    <button type="button" class="fw__arrow fw__arrow--next" data-fw-next aria-label="Next flavour">${icon('arrow')}</button>
+  </div>
+  <div class="fw__info wrap">
+    ${products.map((p, i) => `<div class="fw__card${i === 0 ? ' is-active' : ''}" data-fw-card="${i}" ${i ? 'aria-hidden="true"' : ''}>
+      <p class="fw__serve">${p.serve}</p>
+      <h3 class="fw__name"><a href="${r}products/${p.slug}/">${p.name}</a></h3>
+      <p class="fw__tag">${esc(p.tagline)}</p>
+      <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
+      <div class="fw__ctas">
+        <button class="btn btn--ink btn--lg" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''} data-order-now>Order now</button>
+        <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
+      </div>
+    </div>`).join('')}
+    <div class="fw__dots" role="tablist" aria-label="Flavours">${products.map((p, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(p.short)}" data-fw-go="${i}" style="--c:${p.theme.bg}"></button>`).join('')}</div>
+  </div>
+  <script type="application/json" data-fw-data>${JSON.stringify(products.map((p) => ({ name: p.name, bg: p.theme.bg, ink: p.theme.ink, acc: p.theme.accent })))}</script>
 </section>
 
 <section class="taste" aria-label="Taste">
