@@ -434,6 +434,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
     <p>The shake you’d order at a café, made at home or at your counter in a few minutes.</p>
+    <a class="btn btn--caramel btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to place an order." target="_blank" rel="noopener">${icon('wa')} Order now</a>
   </div>
 </section>
 
