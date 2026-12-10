@@ -124,4 +124,5 @@ export const partners = [
   { name: 'Chocoberry Hub', url: 'https://www.instagram.com/chocoberry_hub/', via: 'Instagram', logo: null },
   { name: 'Choco Fusion Cafe', url: 'https://share.google/CGT4JkMdVyYXVIXFR', via: 'Google', logo: null },
   { name: 'Suto Cafe', url: 'https://share.google/1ZFdOVI4Q8dHrAdgL', via: 'Google', logo: null },
+  { name: 'Sip and Smile', url: 'https://g.page/r/CWW2QSauO0nfEAE/review', via: 'Google', logo: null },
 ];

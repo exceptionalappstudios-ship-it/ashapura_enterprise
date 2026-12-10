@@ -453,22 +453,27 @@ function home(r) {
   </div>
 </section>
 
-<section class="section audience" id="business">
-  <div class="wrap audience__grid">
-    <article class="aud aud--home reveal">
-      <div class="aud__art" aria-hidden="true">${duo(r, products[2], { sizes: '200px' })}</div>
+<section class="section aud2" id="business">
+  <div class="wrap aud2__grid">
+    <article class="aud2__panel aud2__panel--home reveal">
       <p class="kicker">For shake lovers</p>
       <h3>Your favourite shakes, whenever you crave them.</h3>
-      <p>Café-style at home, in minutes. No barista needed.</p>
+      <ul class="aud2__list">
+        <li>${icon('check')} Just add milk and blend</li>
+        <li>${icon('check')} Ready in a few minutes</li>
+        <li>${icon('check')} Four flavours, hot and cold</li>
+      </ul>
+      <div class="aud2__packs" aria-hidden="true">${products.slice(0, 3).map((p, i) => `<div class="aud2__pack" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '200px' })}</div>`).join('')}</div>
     </article>
-    <article class="aud aud--biz reveal" style="--i:1">
-      ${photo(r, 'cafe', 'Café owner serving shakes', 'aud__photo', '(max-width: 900px) 100vw, 640px')}
-      <div class="aud__shade" aria-hidden="true"></div>
-      <div class="aud__content">
-        <p class="kicker kicker--light">For business owners</p>
-        <h3>Put shakes on your menu without the complicated prep.</h3>
-        <p>The same shake every time, whoever makes it. Four new drinks for your menu, no complicated recipes.</p>
-      </div>
+    <article class="aud2__panel aud2__panel--biz reveal" style="--i:1">
+      <p class="kicker kicker--light">For business owners</p>
+      <h3>Put shakes on your menu without the complicated prep.</h3>
+      <ul class="aud2__list">
+        <li>${icon('check')} The same shake every time, whoever makes it</li>
+        <li>${icon('check')} New staff learn it in minutes</li>
+        <li>${icon('check')} Bulk supply for cafés and distributors</li>
+      </ul>
+      ${partners.length ? `<div class="aud2__served"><p>Already served at</p><ul>${partners.map((pt) => `<li><a href="${esc(pt.url)}" target="_blank" rel="noopener">${esc(pt.name)}</a></li>`).join('')}</ul></div>` : ''}
     </article>
   </div>
 </section>
