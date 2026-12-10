@@ -936,3 +936,43 @@ body.menu-open .nav { position: fixed; }
 .taste__video::-webkit-media-controls-start-playback-button,
 .taste__video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
 @media (max-width: 900px) { .fixes__tag--b { top: 2%; left: 4%; } .fixes__tag--a { top: 6%; right: 4%; } }
+
+/* ---------- Mobile polish (Dec 10, round 2) ---------- */
+.ribbon-wrap { background: linear-gradient(180deg, var(--cocoa-2) 0 50%, var(--paper) 50% 100%); }
+@media (max-width: 900px) {
+  /* Hero start: no peeking word, bigger pack, less empty space */
+  .hf__word { display: none; }
+  .hf__pack { top: calc(var(--nav-h) + 1svh); height: 46svh; max-height: 440px; }
+  .hf__film::after { background: linear-gradient(0deg, var(--cocoa-2) 0%, var(--cocoa-2) 28%, rgba(27, 13, 8, .6) 40%, transparent 52%); }
+  .hf__layer { padding-bottom: 34px; }
+  .hf__copy .hero__title { font-size: clamp(2.7rem, 12.5vw, 3.6rem); margin-bottom: 4px; }
+  .hf__beats { padding-bottom: 14svh; }
+  .hf__beat { font-size: clamp(3.2rem, 16vw, 4.8rem); }
+
+  /* Ribbon: clean split between the dark hero and the cream section */
+  .ribbon-wrap { margin-top: 0; margin-bottom: 0; padding-block: 6px; }
+  .ribbon { height: 120px; }
+
+  /* Stretch words: extra large */
+  .stretch { padding-block: 34px 44px; }
+  .stretch__row, .stretch__row--r { padding: 6px 16px; }
+  .stretch__word { font-size: clamp(3.4rem, 17.5vw, 5.6rem) !important; line-height: 1.12 !important; }
+
+  /* Bigger, friendlier text */
+  body { font-size: 17.5px; }
+  .h2 { font-size: clamp(2.9rem, 13vw, 3.8rem); }
+  .kicker { font-size: .86rem; }
+  .lead { font-size: 1.12rem; }
+
+  /* FAQ */
+  .faq__grid .head { position: static !important; top: auto; }
+  .faq__item summary { padding: 20px 0; font-size: 1.4rem; line-height: 1.15; align-items: center; }
+  .faq__item summary > span:first-child { flex: 1; min-width: 0; }
+  .faq__plus { width: 40px; height: 40px; }
+  .faq__a { padding: 0 0 22px; font-size: 1.05rem; }
+}
+@media (max-width: 900px) {
+  .hf__copy .hero__title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+  .hf__beats { padding-bottom: 4svh; }
+  .stretch__word { font-size: clamp(3.2rem, 15vw, 5.2rem) !important; }
+}
