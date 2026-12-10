@@ -224,7 +224,7 @@
         if (r.bottom < -100 || r.top > vh + 100) return;
         const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
         const v = $('[data-stretch-v]', row);
-        const n = 1 + Math.round(Math.sin(p * Math.PI) * 5);
+        const n = 1 + Math.round(Math.sin(p * Math.PI) * (innerWidth < 700 ? 2 : 5));
         const t = v.dataset.stretchV.repeat(n);
         if (v.textContent !== t) v.textContent = t;
         row.style.setProperty('--x', `${((i % 2 ? 1 : -1) * (p - 0.5) * 8).toFixed(2)}vw`);
@@ -543,7 +543,7 @@
   const sampleForm = $('[data-sample-form]');
   let lastSampleUrl = '';
   const openSample = (flavour) => {
-    openWa(`Hi AE Foods, I'd like to order the ₹79 trial pack${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
+    openWa(`Hi AE Foods, I'd like to order the 100 gm trial pack (₹79)${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
     track('sample_whatsapp', { flavour: flavour || 'any' });
   };
   const closeSample = () => { if (modal) modal.close ? modal.close() : modal.removeAttribute('open'); };

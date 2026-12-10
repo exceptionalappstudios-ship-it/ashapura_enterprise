@@ -98,15 +98,15 @@ export const products = [
 export const faqs = [
   {
     q: 'How do I prepare the premix shakes?',
-    a: 'Coffee Frappe and Vanilla Frappe: add chilled milk, blend and enjoy. Hot Chocolate: add hot milk, mix and enjoy. Exact quantities are printed on each pack. [Cold Coco method and exact ratios to be confirmed.]',
+    a: 'Coffee Frappe and Vanilla Frappe: add chilled milk, blend and enjoy. Hot Chocolate: add hot milk, mix and enjoy. Cold Coco: add ice and chilled milk, add the premix and blend. Exact quantities are printed on each pack.',
   },
-  { q: 'How long does preparation take?', a: 'Not long at all. You just add milk and mix or blend. [Exact preparation time to be confirmed.]' },
+  { q: 'How long does preparation take?', a: 'Not long at all. You just add milk and mix or blend.' },
   { q: 'What flavours are available?', a: 'Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.' },
-  { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a trial pack to try them first.' },
+  { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a 100 gm trial pack for ₹79 to try them first.' },
   { q: 'Do you offer bulk orders?', a: 'Yes. Send us a bulk enquiry with your business details and the quantity you need, and our team will get back to you.' },
   { q: 'Can I use these premixes in my café?', a: 'Yes. They’re made for cafés, restaurants, juice shops and food stalls that want the same shake every time, without a long recipe.' },
-  { q: 'How can I become a distributor?', a: 'Fill in the bulk enquiry form and choose “Distributor” as your business type. [Distributor terms to be confirmed.]' },
-  { q: 'How do I get in touch for business enquiries?', a: 'Use the bulk enquiry form on this site or message us on WhatsApp. [Phone and email to be confirmed.]' },
+  { q: 'How can I become a distributor?', a: 'Message us on WhatsApp and tell us you would like to become a distributor. We will share the details.' },
+  { q: 'How do I get in touch for business enquiries?', a: 'Message us on WhatsApp and we will get back to you.' },
 ];
 
 // TODO: replace with REAL testimonials supplied by AE Foods. Leave `placeholder: true`

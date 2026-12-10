@@ -416,7 +416,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <p class="fw__serve">${p.serve}</p>
       <h3 class="fw__name"><a href="${r}products/${p.slug}/">${p.name}</a></h3>
       <p class="fw__tag">${esc(p.tagline)}</p>
-      <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
+      <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span> · Trial pack 100 gm, ₹79</p>
       <div class="fw__ctas">
         <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>Order now</button>
         <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order trial pack at just ₹79</button>
@@ -614,7 +614,7 @@ function productPage(p) {
       <p class="pdp__tag">${esc(p.tagline)}</p>
       <p>${esc(p.description)}</p>
       <div class="buy">
-        <p class="buy__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
+        <p class="buy__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span> · Trial pack 100 gm, ₹79</p>
         <div class="buy__ctas">
           <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('wa')} Order now</button>
           <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order trial pack at just ₹79</button>
@@ -801,7 +801,7 @@ const postPage = (p) => (r) => `
   <aside class="wrap post__cta">
     <div>
       <h2>Want to try it with your own milk and blender?</h2>
-      <p>Start with a trial pack of AE Foods premixes, or talk to us about bulk supply.</p>
+      <p>Start with a 100 gm trial pack for ₹79, or talk to us about bulk supply.</p>
     </div>
     <div class="post__ctas">
       <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
