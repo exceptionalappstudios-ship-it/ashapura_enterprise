@@ -69,7 +69,7 @@ function header(r, isHome) {
       ${NAV.map(([t, h]) => `<a href="${link(h)}">${t}</a>`).join('')}
     </nav>
     <div class="nav__actions">
-      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample><span>Trial pack</span></button>
+      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample><span>Trial pack ₹79</span></button>
       <button class="nav__cart" data-open-cart aria-label="Open cart">${icon('cart')}<span class="nav__count" data-cart-count hidden>0</span></button>
       <button class="nav__burger" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
     </div>
@@ -85,7 +85,7 @@ function header(r, isHome) {
     <a href="${r}contact/" style="--i:${NAV.length}">Contact</a>
   </nav>
   <div class="mmenu__cta">
-    <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
+    <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
     <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/">Bulk enquiry</a>
   </div>
 </div>`;
@@ -307,7 +307,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
         <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
         <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
         <div class="hero__ctas">
-          <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
+          <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
           <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
         </div>
       </div>
@@ -325,7 +325,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
       <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
       <div class="hero__ctas">
-        <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
+        <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
         <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
       <ul class="hero__proof">
@@ -419,7 +419,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
       <div class="fw__ctas">
         <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>Order now</button>
-        <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Trial pack</button>
+        <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order trial pack at just ₹79</button>
       </div>
     </div>`).join('')}
     <div class="fw__dots" role="tablist" aria-label="Flavours">${products.map((p, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(p.short)}" data-fw-go="${i}" style="--c:${p.theme.bg}"></button>`).join('')}</div>
@@ -605,7 +605,7 @@ function productPage(p) {
         <p class="buy__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
         <div class="buy__ctas">
           <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('wa')} Order now</button>
-          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Trial pack</button>
+          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order trial pack at just ₹79</button>
         </div>
         <a class="link buy__bulk" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like ${esc(p.short)} in bulk for my business.">Need it in bulk for your business? Message us on WhatsApp</a>
       </div>
@@ -792,7 +792,7 @@ const postPage = (p) => (r) => `
       <p>Start with a trial pack of AE Foods premixes, or talk to us about bulk supply.</p>
     </div>
     <div class="post__ctas">
-      <button class="btn btn--caramel btn--lg" data-open-sample>Trial pack</button>
+      <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
       <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/#enquiry">Bulk enquiry</a>
     </div>
   </aside>
