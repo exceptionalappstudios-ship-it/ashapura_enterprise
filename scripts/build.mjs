@@ -1,6 +1,6 @@
 // Generates the static site into /docs (served by GitHub Pages).
 // Usage: node scripts/build.mjs
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brand, products, faqs, testimonials, partners } from '../src/site-data.mjs';
@@ -309,6 +309,8 @@ const bulkForm = (r) => `
 const SCENES = join(ROOT, 'assets', 'img', 'scenes');
 const has = (n) => existsSync(join(SCENES, n));
 const sc = (r, n) => `${r}assets/img/scenes/${n}`;
+const COCO_DIR = join(ROOT, 'assets', 'img', 'coco');
+const COCO_FRAMES = existsSync(join(COCO_DIR, 'd')) ? readdirSync(join(COCO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const glass = (r, p, { cls = '', sizes = '(max-width: 700px) 50vw, 360px', eager = false } = {}) =>
   has(`glass-${p.slug}-900.webp`)
     ? `<img class="${cls}" src="${sc(r, `glass-${p.slug}-900.webp`)}" srcset="${sc(r, `glass-${p.slug}-480.webp`)} 480w, ${sc(r, `glass-${p.slug}-900.webp`)} 900w" sizes="${sizes}" width="900" height="1355" alt="${esc(p.short)} made with AE Foods premix" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
@@ -375,6 +377,38 @@ function home(r) {
   </div>`).join('')}
 </section>
 
+<section class="how" id="how-it-works" data-how>
+  <div class="how__sticky">
+    <div class="how__spot" aria-hidden="true"></div>
+    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
+    <div class="wrap how__grid">
+      <div class="how__copy">
+        <p class="kicker kicker--light">How it works</p>
+        <h2 class="h2 h2--light">Three steps.<br><em>Zero fuss.</em></h2>
+        <ol class="how__steps">
+          ${[
+            ['Ice &amp; chilled milk', 'Drop a few ice cubes into a tall glass and pour in cold milk.'],
+            ['Add the premix', 'Add AE Foods Cold Coco premix straight on top.'],
+            ['Blend &amp; enjoy', 'Blend until thick and frothy. Perfectly chocolatey Cold Coco, ready.'],
+          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+        </ol>
+        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
+      </div>
+      <div class="how__stage" aria-hidden="true">
+        ${COCO_FRAMES ? `<div class="how__film" data-coco-film data-frames="${COCO_FRAMES}" data-base="${r}assets/img/coco/">
+          <img class="how__poster" src="${r}assets/img/coco/poster.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+          <canvas class="how__canvas" data-coco-canvas></canvas>
+        </div>
+        <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'cold-coco') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
+        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>`}
+        <div class="how__labels">
+          ${['Add ice', 'Pour milk', 'Add Cold Coco premix', 'Blend', 'Perfect Cold Coco'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section flavours" id="flavours">
   <div class="wrap">
     <div class="head reveal">
@@ -408,36 +442,6 @@ function home(r) {
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
     <p>The café shake you love, made in your kitchen or behind your counter in minutes.</p>
     <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
-  </div>
-</section>
-
-<section class="how" id="how-it-works" data-how>
-  <div class="how__sticky">
-    <div class="how__spot" aria-hidden="true"></div>
-    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
-    <div class="wrap how__grid">
-      <div class="how__copy">
-        <p class="kicker kicker--light">How it works</p>
-        <h2 class="h2 h2--light">Three steps.<br><em>Zero fuss.</em></h2>
-        <ol class="how__steps">
-          ${[
-            ['Choose your favourite flavour', 'Cold Coco, Coffee Frappe, Vanilla Frappe or Hot Chocolate.'],
-            ['Prepare in just minutes', 'Add chilled milk and blend for frappes, or hot milk and mix for hot chocolate.'],
-            ['Enjoy a delicious shake', 'Pour, top it your way and serve — thick, creamy and café-style.'],
-          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-        </ol>
-        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
-      </div>
-      <div class="how__stage" aria-hidden="true">
-        <div class="how__pedestal"></div>
-        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>
-        <div class="how__labels">
-          <span class="how__label" data-how-label="0">${products.length} flavours</span>
-          <span class="how__label" data-how-label="1">Just add milk</span>
-          <span class="how__label" data-how-label="2">Pour &amp; enjoy</span>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
