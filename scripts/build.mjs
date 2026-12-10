@@ -200,7 +200,7 @@ function overlays(r) {
     </div>
     <div class="drawer__items" data-cart-items></div>
     <div class="drawer__foot">
-      <div class="drawer__total"><span>Subtotal</span><strong data-cart-subtotal>—</strong></div>
+      <div class="drawer__total"><span>Subtotal</span><strong data-cart-subtotal>0</strong></div>
       <p class="tiny muted" data-cart-note></p>
       <a class="btn btn--caramel btn--lg btn--block" href="${r}checkout/" data-checkout-btn>Checkout ${icon('arrow')}</a>
     </div>
@@ -244,7 +244,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="apple-touch-icon" href="${r}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/css/styles.css?v=${VERSION}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
@@ -325,9 +325,9 @@ const photo = (r, n, alt, cls = '', sizes = '100vw') =>
     : '';
 
 const STRETCH = [
-  ['Ta', 'a', 'sty', 'Rich, indulgent flavour in every sip.'],
-  ['Thi', 'i', 'ck', 'Café-style thick — never watery.'],
-  ['Cre', 'e', 'amy', 'Smooth, velvety, spoon-coating creamy.'],
+  ['Ta', 'a', 'sty', 'Big flavour in every sip.'],
+  ['Thi', 'i', 'ck', 'Thick like the café makes it. Never watery.'],
+  ['Cre', 'e', 'amy', 'So smooth it coats the spoon.'],
   ['Qui', 'i', 'ck', 'Just add milk. Ready in minutes.'],
 ];
 
@@ -340,7 +340,7 @@ function home(r) {
     <div class="hero__copy">
       <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
       <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
-      <p class="hero__sub">Just add milk, mix and pour. Thick, creamy shakes for everyday cravings, and a simple way for cafés and food businesses to serve them at scale.</p>
+      <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
       <div class="hero__ctas">
         <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
         <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
@@ -389,7 +389,7 @@ function home(r) {
           ${[
             ['Ice &amp; chilled milk', 'Drop a few ice cubes into a tall glass and pour in cold milk.'],
             ['Add the premix', 'Add AE Foods Cold Coco premix straight on top.'],
-            ['Blend &amp; enjoy', 'Blend until thick and frothy. Perfectly chocolatey Cold Coco, ready.'],
+            ['Blend &amp; enjoy', 'Blend till it’s thick and frothy. Your Cold Coco is ready.'],
           ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
         </ol>
         <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
@@ -436,7 +436,7 @@ function home(r) {
   </div>
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
-    <p>The café shake you love, made in your kitchen or behind your counter in minutes.</p>
+    <p>The shake you’d order at a café, made at home or at your counter in a few minutes.</p>
   </div>
 </section>
 
@@ -454,7 +454,7 @@ function home(r) {
       <div class="aud__content">
         <p class="kicker kicker--light">For business owners</p>
         <h3>Put shakes on your menu without the complicated prep.</h3>
-        <p>Give customers delicious, consistent shakes. Our premixes make it easy to expand your menu.</p>
+        <p>The same shake every time, whoever makes it. Four new drinks for your menu, no complicated recipes.</p>
       </div>
     </article>
   </div>
@@ -465,7 +465,7 @@ function home(r) {
   <div class="wrap biz__grid">
     <div class="biz__copy reveal">
       <h2 class="h2 h2--light">Your shake business<br><em>could start here.</em></h2>
-      <p class="lead lead--light">Dreaming of your own food business? Our easy-to-prepare premixes help you serve delicious shakes without complicated preparation.</p>
+      <p class="lead lead--light">Thinking of starting a shake counter or a small café? Our premixes keep the menu simple, so you can focus on your customers.</p>
     </div>
     <ul class="biz__list">
       ${[
@@ -543,7 +543,7 @@ ${partners.length ? `
   <div class="final__pouches" aria-hidden="true">${products.map((p, i) => `<div class="final__p" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '220px' })}</div>`).join('')}</div>
   <div class="wrap final__copy reveal">
     <h2 class="final__title" id="final-title">A little mix.<br><em>A lot of happiness.</em></h2>
-    <p class="lead lead--light">Discover your favourite flavour, or take the first step towards your next business.</p>
+    <p class="lead lead--light">Pick a flavour for home, or talk to us about stocking your café.</p>
     <div class="hero__ctas hero__ctas--center">
       <a class="btn btn--caramel btn--lg" href="${r}products/">Shop products ${icon('arrow')}</a>
       <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/">Bulk enquiry</a>
@@ -688,7 +688,7 @@ const checkout = (r) => `
   <aside class="checkout__summary">
     <h2>Order summary</h2>
     <div data-summary-items></div>
-    <div class="drawer__total"><span>Subtotal</span><strong data-summary-total>—</strong></div>
+    <div class="drawer__total"><span>Subtotal</span><strong data-summary-total>0</strong></div>
     <p class="tiny muted">Delivery charges confirmed with your order.</p>
   </aside>
   <div class="checkout__empty" data-checkout-empty hidden>
@@ -699,7 +699,7 @@ const checkout = (r) => `
 const confirmed = (r) => `
 <section class="section confirm"><div class="wrap confirm__card">
   <div class="done-badge">${icon('check')}</div>
-  <p class="eyebrow">Order <span data-order-id>—</span></p>
+  <p class="eyebrow">Order <span data-order-id></span></p>
   <h1 class="h2">Thank you! Your order is on its way to us.</h1>
   <p class="lead">WhatsApp has opened with your order details. Tap <strong>Send</strong> so our team can confirm availability, total and delivery.</p>
   <div data-order-items class="confirm__items"></div>
@@ -739,18 +739,18 @@ const add = (path, opts) => { pages.push(path); out(path ? `${path}index.html` :
 
 add('', {
   isHome: true, bodyClass: 'home',
-  title: 'AE Foods — Instant Shake Premixes | Cold Coco, Frappe & Hot Chocolate',
-  description: 'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready in minutes at home — and bulk shake premix supply for cafés, restaurants and distributors.',
+  title: 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate',
+  description: 'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.',
   body: home, jsonld: [faqLd],
 });
 add('products/', {
   title: 'Shop Instant Shake Premixes | AE Foods',
-  description: 'Shop AE Foods instant shake premixes — Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready-to-make shakes for home and business.',
+  description: 'Shop AE Foods instant shake premixes: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready-to-make shakes for home and business.',
   body: listing,
 });
 for (const p of products) {
   add(`products/${p.slug}/`, {
-    title: `${p.name} — Instant ${p.short} Mix | AE Foods`,
+    title: `${p.name}: Instant ${p.short} Mix | AE Foods`,
     description: `${p.description} ${p.packSizes.length ? `Available in ${p.packSizes.join(', ')}.` : ''} Order online or enquire for bulk supply.`.trim(),
     ogImage: `assets/img/products/${p.slug}-og.jpg`,
     body: productPage(p),
@@ -779,17 +779,17 @@ add('about/', {
 add('contact/', {
   title: 'Contact AE Foods',
   description: 'Get in touch with AE Foods for orders, samples, bulk supply and distribution.',
-  body: simple('Contact us', (r) => `<p>We’d love to hear from you — for orders, free samples, bulk supply or distribution.</p>
+  body: simple('Contact us', (r) => `<p>Get in touch about orders, samples, bulk supply or becoming a distributor.</p>
   <ul class="contact-list"><li><a class="btn btn--wa" href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li><li>Email: <a href="mailto:${brand.email}">${esc(brand.email)}</a> <span class="tbc">to be confirmed</span></li><li>Phone: ${esc(brand.phoneDisplay)} <span class="tbc">to be confirmed</span></li><li>Address: <span class="tbc">${esc(brand.address)}</span></li></ul>
   <p>For business enquiries, use our <a class="link" href="${r}bulk-orders/#enquiry">bulk enquiry form</a>.</p>`),
 });
 add('privacy/', {
   title: 'Privacy Policy | AE Foods', description: 'AE Foods privacy policy.',
-  body: simple('Privacy policy', `<p class="tbc">Placeholder — AE Foods to supply its approved privacy policy.</p><p>Information you enter in our sample, order and enquiry forms (name, phone, address, email and business details) is used only to respond to your request. Forms open WhatsApp with your message ready to send; nothing is sent until you press Send in WhatsApp.</p>`),
+  body: simple('Privacy policy', `<p class="tbc">Placeholder: AE Foods to supply its approved privacy policy.</p><p>Information you enter in our sample, order and enquiry forms (name, phone, address, email and business details) is used only to respond to your request. Forms open WhatsApp with your message ready to send; nothing is sent until you press Send in WhatsApp.</p>`),
 });
 add('terms/', {
   title: 'Terms & Conditions | AE Foods', description: 'AE Foods terms and conditions.',
-  body: simple('Terms &amp; conditions', `<p class="tbc">Placeholder — AE Foods to supply its approved terms and conditions, including pricing, delivery, returns and refund policies.</p>`),
+  body: simple('Terms &amp; conditions', `<p class="tbc">Placeholder: AE Foods to supply its approved terms and conditions, including pricing, delivery, returns and refund policies.</p>`),
 });
 
 out('404.html', page({ path: '404.html', depth: 0, title: 'Page not found | AE Foods', description: 'Page not found.', noindex: true, body: (r) => `<section class="section confirm"><div class="wrap confirm__card"><h1 class="h2">This shake got spilled.</h1><p class="lead">We couldn’t find that page.</p><a class="btn btn--ink" href="${SITE_URL}">Back to home</a></div></section>` }).replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${SITE_URL}`).replace(/data-root="\.\/"/, `data-root="${SITE_URL}"`));
