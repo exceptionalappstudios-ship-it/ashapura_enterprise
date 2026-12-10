@@ -38,3 +38,15 @@ Anything shown with a dashed "to be confirmed" tag on the site, plus:
 - Email, phone, address, social links, privacy policy and terms
 
 Only facts printed on the pack fronts are used; nothing about price, ingredients, nutrition or certifications has been invented.
+
+## Publishing
+
+The live site is served by GitHub Pages from the `gh-pages` branch, which holds the contents of `docs/`. After changing anything, publish with:
+
+```sh
+node scripts/build.mjs            # only if you edited src/ or scripts/
+git subtree split --prefix docs -b gh-pages-tmp
+git push -f origin gh-pages-tmp:gh-pages && git branch -D gh-pages-tmp
+```
+
+Live URL: https://exceptionalappstudios-ship-it.github.io/ashapura_enterprise/
