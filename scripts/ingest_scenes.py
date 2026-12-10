@@ -1,5 +1,10 @@
 """Convert generated brand imagery into web-ready files in docs/assets/img/scenes/.
 
+
+Higgsfield sources (Dec 10): glass-cold-coco 2efad791, glass-coffee-frappe 42b3abe2,
+glass-vanilla-frappe 8dd41390, glass-hot-chocolate 0aba0f33, chocolate-pieces 8d9a088e,
+hero-splash 5e203034, step-1 a1ef15d6, step-2 ea4ef8c8, step-3 a2a95f0a, cafe 9c6dc969,
+macro d06c5617, lineup dcf62aee, hero-loop bfd6c9f5 (Seedance 2.5).
 Usage: python3 scripts/ingest_scenes.py <name>=<path> [<name>=<path> ...]
 
 Names:
