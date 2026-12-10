@@ -113,7 +113,7 @@ function footer(r) {
         <li><a href="${r}about/">About us</a></li>
         <li><a href="${r}contact/">Contact us</a></li>
         <li><a href="${r}bulk-orders/">Bulk orders</a></li>
-        <li><a href="${r}bulk-orders/?type=Distributor#enquiry">Become a distributor</a></li>
+        <li><a href="${r}bulk-orders/">Become a distributor</a></li>
         <li><a href="${r}#faq">FAQ</a></li>
       </ul>
     </div>
@@ -141,55 +141,7 @@ function overlays(r) {
   return `
 
 
-<dialog class="modal" data-sample-modal aria-labelledby="sample-title">
-  <form class="modal__card" data-sample-form novalidate>
-    <button type="button" class="icon-btn modal__close" data-close-modal aria-label="Close">${icon('close')}</button>
-    <div class="modal__head">
-      <div class="modal__pouches" aria-hidden="true">${products.map((p, i) => `<img src="${img(r, p.slug, 480)}" alt="" style="--i:${i}" loading="lazy">`).join('')}</div>
-      <p class="eyebrow">Try before you buy</p>
-      <h2 id="sample-title">Order your sample</h2>
-      <p class="muted">Tell us where to send it. Your request opens in WhatsApp, ready to send.</p>
-    </div>
-    <div class="modal__body" data-form-body>
-      <div class="field">
-        <label for="s-name">Full name</label>
-        <input id="s-name" name="name" autocomplete="name" required minlength="2" placeholder="Your name">
-        <p class="field__err" aria-live="polite"></p>
-      </div>
-      <div class="field">
-        <label for="s-phone">Phone number</label>
-        <input id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number" pattern="^(\\+?91[\\s-]?)?[6-9]\\d{4}[\\s-]?\\d{5}$">
-        <p class="field__err" aria-live="polite"></p>
-      </div>
-      <div class="field">
-        <label for="s-address">Delivery address</label>
-        <textarea id="s-address" name="address" autocomplete="street-address" rows="3" required minlength="10" placeholder="House / shop no., street, area, city, PIN code"></textarea>
-        <p class="field__err" aria-live="polite"></p>
-      </div>
-      <fieldset class="field">
-        <legend>Required quantity</legend>
-        <div class="chips" role="radiogroup">
-          ${qtyOptions.map((q, i) => `<label class="chip"><input type="radio" name="quantity" value="${q}" ${i === 0 ? 'checked' : ''} required><span>${q}${q !== 'Free sample' ? ' packs' : ''}</span></label>`).join('')}
-        </div>
-      </fieldset>
-      <fieldset class="field">
-        <legend>Flavours you want to try <span class="muted">(optional)</span></legend>
-        <div class="chips">
-          ${products.map((p) => `<label class="chip chip--flavour" style="--c:${p.theme.bg}"><input type="checkbox" name="flavours" value="${p.short}"><span>${p.short}</span></label>`).join('')}
-        </div>
-      </fieldset>
-      <button class="btn btn--wa btn--lg btn--block" type="submit">${icon('wa')} Send request on WhatsApp</button>
-      <p class="tiny muted">By submitting you agree to be contacted about your request on WhatsApp or phone.</p>
-    </div>
-    <div class="modal__done" data-form-done hidden>
-      <div class="done-badge">${icon('check')}</div>
-      <h3>Almost there!</h3>
-      <p>WhatsApp has opened with your request. Just tap <strong>Send</strong> and our team will confirm your sample.</p>
-      <p class="muted tiny">WhatsApp didn’t open? <a href="#" data-wa-retry>Tap here</a>.</p>
-      <button type="button" class="btn btn--ink" data-close-modal>Done</button>
-    </div>
-  </form>
-</dialog>
+
 
 <aside class="drawer" data-cart-drawer aria-label="Shopping cart" hidden>
   <div class="drawer__scrim" data-close-cart></div>
@@ -462,7 +414,7 @@ ${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Co
       <p class="fw__tag">${esc(p.tagline)}</p>
       <p class="fw__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
       <div class="fw__ctas">
-        <button class="btn btn--ink btn--lg" data-add-to-cart="${p.slug}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''} data-order-now>Order now</button>
+        <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>Order now</button>
         <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
       </div>
     </div>`).join('')}
@@ -569,7 +521,12 @@ ${partners.length ? `
         <li>${icon('check')} Distributor enquiries welcome</li>
       </ul>
     </div>
-    <div class="bulk__card reveal" style="--i:1">${bulkForm(r)}</div>
+    <div class="bulk__card bulk__card--wa reveal" style="--i:1">
+      <p class="kicker">Talk to us directly</p>
+      <h3>Send us a message on WhatsApp.</h3>
+      <p>Tell us your business name, city, the flavours you want and roughly how many packs. We’ll reply with prices and delivery details.</p>
+      <a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
+    </div>
   </div>
 </section>
 
@@ -619,20 +576,14 @@ function productPage(p) {
       <h1 class="pdp__title">${p.name}</h1>
       <p class="pdp__tag">${esc(p.tagline)}</p>
       <p>${esc(p.description)}</p>
-      <form class="buy" data-buy="${p.slug}">
-        <fieldset class="field"><legend>Pack size</legend>
-          <div class="chips">${p.packSizes.length ? p.packSizes.map((s, i) => `<label class="chip"><input type="radio" name="size" value="${esc(s)}" ${i ? '' : 'checked'}><span>${esc(s)}</span></label>`).join('') : `<label class="chip"><input type="radio" name="size" value="Standard pack" checked><span>Standard pack</span></label><span class="tbc">Pack size to be confirmed</span>`}</div>
-        </fieldset>
-        <div class="buy__row">
-          <div class="stepper" data-stepper><button type="button" data-step="-1" aria-label="Decrease quantity">${icon('minus')}</button><input name="qty" type="number" min="1" max="999" value="1" aria-label="Quantity" inputmode="numeric"><button type="button" data-step="1" aria-label="Increase quantity">${icon('plus')}</button></div>
-          <p class="buy__price" data-price="${p.slug}">Price on request</p>
-        </div>
+      <div class="buy">
+        <p class="buy__meta">${packLine(p)} · <span data-price="${p.slug}">Price on request</span></p>
         <div class="buy__ctas">
-          <button class="btn btn--ink btn--lg" type="submit">${icon('cart')} Add to cart</button>
+          <button class="btn btn--ink btn--lg" type="button" data-order-wa="${esc(p.name)}" ${p.packSizes[0] ? `data-size="${esc(p.packSizes[0])}"` : ''}>${icon('wa')} Order now</button>
           <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
         </div>
-        <a class="link buy__bulk" href="${r}bulk-orders/?product=${encodeURIComponent(p.short)}#enquiry">Need it in bulk for your business? Send a bulk enquiry →</a>
-      </form>
+        <a class="link buy__bulk" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like ${esc(p.short)} in bulk for my business.">Need it in bulk for your business? Message us on WhatsApp</a>
+      </div>
       <ul class="claims claims--row">${p.packClaims.map((c) => `<li>${icon('check')}${esc(c)}</li>`).join('')}</ul>
     </div>
   </div>
@@ -759,18 +710,22 @@ const bulkPage = (r) => `
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow eyebrow--light">Wholesale shake premix</p>
   <h1 class="h1">Bulk orders &amp; distribution</h1>
-  <p class="lead lead--light">Bulk shake premix supply for cafés, restaurants, juice shops, hotels and distributors. Tell us what you need and we’ll get back to you.</p>
+  <p class="lead lead--light">Bulk shake premix supply for cafés, restaurants, juice shops, hotels and distributors. Message us on WhatsApp and we’ll get back to you.</p>
 </div></section>
 <section class="section usp"><div class="wrap"><div class="usp__grid usp__grid--3">
-  ${[['store', 'For cafés & restaurants', 'Add thick, café-style shakes to your menu without complicated prep.'], ['box', 'Bulk supply', 'All four flavours available for bulk orders.'], ['party', 'Distributors', 'Want to stock AE Foods in your area? Choose “Distributor” below.']].map(([ic, t, d], i) => `<article class="usp__card reveal" style="--i:${i}"><div class="usp__icon">${icon(ic)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}
+  ${[['store', 'For cafés & restaurants', 'Add thick, café-style shakes to your menu without complicated prep.'], ['box', 'Bulk supply', 'All four flavours available for bulk orders.'], ['party', 'Distributors', 'Want to stock AE Foods in your area? Message us on WhatsApp.']].map(([ic, t, d], i) => `<article class="usp__card reveal" style="--i:${i}"><div class="usp__icon">${icon(ic)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}
 </div></div></section>
 <section class="section bulk" id="enquiry"><div class="wrap bulk__grid">
   <div class="bulk__info">
     <h2 class="h2 h2--light">Let’s talk <em>business.</em></h2>
-    <p class="lead lead--light">Share a few details. Prefer to chat? Message us directly on WhatsApp.</p>
-    <a class="btn btn--wa" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
+    <p class="lead lead--light">Café, restaurant, juice shop, hotel or distributor, we’ll help you find the right premix and quantity.</p>
   </div>
-  <div class="bulk__card">${bulkForm(r)}</div>
+  <div class="bulk__card bulk__card--wa reveal" style="--i:1">
+      <p class="kicker">Talk to us directly</p>
+      <h3>Send us a message on WhatsApp.</h3>
+      <p>Tell us your business name, city, the flavours you want and roughly how many packs. We’ll reply with prices and delivery details.</p>
+      <a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
+    </div>
 </div></section>`;
 
 // ---------- Write ----------
@@ -815,7 +770,7 @@ add('bulk-orders/', {
   description: 'Wholesale shake premix from AE Foods. Bulk supply of Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix for cafés, restaurants, hotels and distributors.',
   body: bulkPage,
 });
-add('checkout/', { title: 'Checkout | AE Foods', description: 'Complete your AE Foods order.', body: checkout, noindex: true, bodyClass: 'no-sticky' });
+add('checkout/', { title: 'Order on WhatsApp | AE Foods', description: 'Place your AE Foods order on WhatsApp.', noindex: true, body: simple('Order on WhatsApp', `<p>We take all orders on WhatsApp. Tap below, tell us the flavours and number of packs you need, and we’ll reply with the price and delivery details.</p><p><a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to place an order.">${icon('wa')} Order on WhatsApp</a></p>`) });
 add('order-confirmed/', { title: 'Order received | AE Foods', description: 'Thank you for your order.', body: confirmed, noindex: true });
 add('about/', {
   title: 'About AE Foods | Ashapura Enterprise',
@@ -827,11 +782,11 @@ add('contact/', {
   description: 'Get in touch with AE Foods for orders, samples, bulk supply and distribution.',
   body: simple('Contact us', (r) => `<p>Get in touch about orders, samples, bulk supply or becoming a distributor.</p>
   <ul class="contact-list"><li><a class="btn btn--wa" href="#" data-wa-link>${icon('wa')} WhatsApp us</a></li><li>Email: <a href="mailto:${brand.email}">${esc(brand.email)}</a> <span class="tbc">to be confirmed</span></li><li>Phone: ${esc(brand.phoneDisplay)} <span class="tbc">to be confirmed</span></li><li>Address: <span class="tbc">${esc(brand.address)}</span></li></ul>
-  <p>For business enquiries, use our <a class="link" href="${r}bulk-orders/#enquiry">bulk enquiry form</a>.</p>`),
+  <p>For bulk orders and distribution, <a class="link" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">message us on WhatsApp</a>.</p>`),
 });
 add('privacy/', {
   title: 'Privacy Policy | AE Foods', description: 'AE Foods privacy policy.',
-  body: simple('Privacy policy', `<p class="tbc">Placeholder: AE Foods to supply its approved privacy policy.</p><p>Information you enter in our sample, order and enquiry forms (name, phone, address, email and business details) is used only to respond to your request. Forms open WhatsApp with your message ready to send; nothing is sent until you press Send in WhatsApp.</p>`),
+  body: simple('Privacy policy', `<p class="tbc">Placeholder: AE Foods to supply its approved privacy policy.</p><p>Ordering and enquiry buttons on this site open WhatsApp with a message ready to send. Nothing is sent until you press Send in WhatsApp, and the details you share there are used only to respond to your request.</p>`),
 });
 add('terms/', {
   title: 'Terms & Conditions | AE Foods', description: 'AE Foods terms and conditions.',

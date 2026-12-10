@@ -161,7 +161,6 @@
       }
       if (e.target.closest('[data-fw-prev]')) { go(cur - 1); restart(); }
       if (e.target.closest('[data-fw-next]')) { go(cur + 1); restart(); }
-      if (e.target.closest('[data-order-now]')) setTimeout(() => { location.href = `${document.body.dataset.root || '/'}checkout/`; }, 150);
     });
     let sx = null;
     fw.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
@@ -543,18 +542,15 @@
   const sampleForm = $('[data-sample-form]');
   let lastSampleUrl = '';
   const openSample = (flavour) => {
-    if (!modal) return;
-    $('[data-form-body]', modal).hidden = false; $('[data-form-done]', modal).hidden = true;
-    if (flavour) $$('input[name=flavours]', modal).forEach((c) => { c.checked = c.value === flavour; });
-    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => $('#s-name')?.focus(), 50);
-    track('sample_form_open');
+    openWa(`Hi AE Foods, I'd like to order a sample${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
+    track('sample_whatsapp', { flavour: flavour || 'any' });
   };
-  const closeSample = () => { modal.close ? modal.close() : modal.removeAttribute('open'); };
+  const closeSample = () => { if (modal) modal.close ? modal.close() : modal.removeAttribute('open'); };
   modal?.addEventListener('close', () => { document.body.style.overflow = ''; });
   modal?.addEventListener('click', (e) => { if (e.target === modal) closeSample(); });
   document.addEventListener('click', (e) => {
+    const ow = e.target.closest('[data-order-wa]');
+    if (ow) { e.preventDefault(); openWa(`Hi AE Foods, I'd like to order ${ow.dataset.orderWa}${ow.dataset.size ? ` (${ow.dataset.size})` : ''}. Please share the price and delivery details.`); track('order_whatsapp', { item: ow.dataset.orderWa }); }
     const b = e.target.closest('[data-open-sample]');
     if (b) { e.preventDefault(); openSample(b.dataset.sampleFlavour); }
     if (e.target.closest('[data-close-modal]')) closeSample();

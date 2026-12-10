@@ -814,3 +814,10 @@ p, li, .lead { font-weight: 500; }
 }
 .aud2__panel--biz h3 { max-width: 19ch; }
 .aud2__panel--biz .aud2__list { margin-bottom: 34px; }
+
+/* ---------- No forms: WhatsApp only ---------- */
+.nav__cart { display: none !important; }
+.bulk__card--wa { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.bulk__card--wa h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); text-transform: uppercase; line-height: 1; color: var(--ink); }
+.bulk__card--wa p:not(.kicker) { color: var(--muted); margin: 0; }
+.buy__meta { font-weight: 600; margin: 18px 0 4px; }
