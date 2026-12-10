@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /checkout/
+Disallow: /order-confirmed/
+Sitemap: https://exceptionalappstudios-ship-it.github.io/ashapura_enterprise/sitemap.xml

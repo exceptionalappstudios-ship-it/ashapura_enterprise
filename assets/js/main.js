@@ -1,0 +1,586 @@
+/* ==========================================================================
+   AE Foods — interactions
+   ========================================================================== */
+(() => {
+  'use strict';
+  const CFG = window.AE_CONFIG || {};
+  const PRODUCTS = window.AE_PRODUCTS || [];
+  const ROOT = document.body.dataset.root || './';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const bySlug = (s) => PRODUCTS.find((p) => p.slug === s);
+  const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+
+  /* ---------------- Analytics (only if IDs configured) ---------------- */
+  const track = (event, params = {}) => {
+    try {
+      if (window.gtag) window.gtag('event', event, params);
+      if (window.fbq) window.fbq('trackCustom', event, params);
+    } catch (_) { /* noop */ }
+  };
+  if (CFG.GA_MEASUREMENT_ID) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.GA_MEASUREMENT_ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', CFG.GA_MEASUREMENT_ID);
+  }
+  if (CFG.META_PIXEL_ID) {
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', CFG.META_PIXEL_ID); window.fbq('track', 'PageView');
+  }
+
+  /* ---------------- WhatsApp ---------------- */
+  const waNumber = String(CFG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  const waUrl = (text) => (waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`);
+  const openWa = (text) => {
+    const url = waUrl(text);
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
+    return url;
+  };
+  if (!waNumber) console.warn('[AE Foods] WHATSAPP_NUMBER is not set in assets/js/config.js — WhatsApp will open without a recipient.');
+  $$('[data-wa-link]').forEach((a) => {
+    a.href = waUrl(a.dataset.waText || 'Hi AE Foods!');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  /* ---------------- Prices ---------------- */
+  const priceOf = (slug, size) => {
+    const p = (CFG.PRICES || {})[slug] || {};
+    const v = size ? p[size] : Object.values(p).find((x) => x != null);
+    return typeof v === 'number' ? v : null;
+  };
+  $$('[data-price]').forEach((el) => {
+    const v = priceOf(el.dataset.price);
+    if (v != null) el.textContent = inr(v);
+  });
+
+  /* ---------------- Toast ---------------- */
+  const toastEl = $('[data-toast]');
+  let toastT;
+  const toast = (html) => {
+    if (!toastEl) return;
+    toastEl.innerHTML = html; toastEl.classList.add('is-on');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 3200);
+  };
+
+  /* ---------------- Nav ---------------- */
+  const nav = $('[data-nav]');
+  let lastY = scrollY;
+  const onScrollNav = () => {
+    const y = scrollY;
+    nav.classList.toggle('is-scrolled', y > 40);
+    nav.classList.toggle('is-hidden', y > 500 && y > lastY + 4 && !document.body.classList.contains('menu-open'));
+    if (y < lastY - 4) nav.classList.remove('is-hidden');
+    lastY = y;
+    const sc = $('[data-sticky-cta]');
+    if (sc) sc.classList.toggle('is-on', y > innerHeight * 0.6);
+  };
+  addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
+
+  const menu = $('[data-menu]');
+  const burger = $('[data-open-menu]');
+  const setMenu = (open) => {
+    if (!menu) return;
+    menu.hidden = !open; burger.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) $('a', menu)?.focus();
+  };
+  burger?.addEventListener('click', () => setMenu(true));
+  $$('[data-close-menu]').forEach((b) => b.addEventListener('click', () => setMenu(false)));
+  menu?.addEventListener('click', (e) => { if (e.target.closest('a') || e.target.closest('[data-open-sample]')) setMenu(false); });
+
+  $$('[data-year]').forEach((e) => (e.textContent = new Date().getFullYear()));
+
+  /* ---------------- Button glow follows pointer ---------------- */
+  if (finePointer) {
+    document.addEventListener('pointermove', (e) => {
+      const b = e.target.closest?.('.btn');
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      b.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  /* ---------------- Reveal on scroll ---------------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  $$('.reveal, [data-fan]').forEach((el) => io.observe(el));
+
+  /* ---------------- 3D tilt ---------------- */
+  if (finePointer && !reduced) {
+    $$('[data-tilt]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ty', `${x * 16}deg`);
+        el.style.setProperty('--tx', `${-y * 12}deg`);
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--ty', '0deg'); el.style.setProperty('--tx', '0deg'); });
+    });
+  }
+
+  /* ---------------- Hero flavour switcher ---------------- */
+  const hero = $('[data-hero]');
+  if (hero) {
+    const data = JSON.parse($('[data-hero-data]', hero).textContent);
+    const words = $$('[data-hero-word]', hero);
+    const pouches = $$('.hero__pouch', hero);
+    const dots = $$('[data-hero-dot]', hero);
+    const nameEl = $('[data-hero-name]', hero);
+    const idxEl = $('[data-hero-index]', hero);
+    let cur = 0; let timer;
+    const go = (n) => {
+      n = (n + data.length) % data.length;
+      if (n === cur) return;
+      const prev = cur; cur = n;
+      [words, pouches].forEach((set) => {
+        set[prev].classList.remove('is-active'); set[prev].classList.add('is-leaving');
+        setTimeout(() => set[prev].classList.remove('is-leaving'), 900);
+        set[n].classList.add('is-active');
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === n)));
+      const d = data[n];
+      hero.style.setProperty('--hbg', d.bg); hero.style.setProperty('--hglow', d.glow);
+      nameEl.textContent = d.name; nameEl.href = `${ROOT}products/${d.slug}/`;
+      idxEl.textContent = String(n + 1).padStart(2, '0');
+    };
+    const auto = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => go(cur + 1), 5200); };
+    $('[data-hero-next]', hero).addEventListener('click', () => { go(cur + 1); auto(); });
+    $('[data-hero-prev]', hero).addEventListener('click', () => { go(cur - 1); auto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.heroDot); auto(); }));
+    // swipe on mobile
+    let sx = null;
+    hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); auto(); }
+    });
+    // pause when off-screen / tab hidden
+    new IntersectionObserver(([en]) => (en.isIntersecting ? auto() : clearInterval(timer))).observe(hero);
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : auto()));
+
+    // pointer parallax
+    if (finePointer && !reduced) {
+      const stage = $('[data-parallax-root]', hero);
+      const tiltEl = $('[data-tilt-hero]', hero);
+      let raf;
+      hero.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const x = e.clientX / innerWidth - 0.5; const y = e.clientY / innerHeight - 0.5;
+          stage.style.setProperty('--px', x.toFixed(3)); stage.style.setProperty('--py', y.toFixed(3));
+          tiltEl.style.setProperty('--ty', `${x * 14}deg`); tiltEl.style.setProperty('--tx', `${-y * 10}deg`);
+        });
+      });
+    }
+  }
+
+  /* ---------------- Scroll-driven effects ---------------- */
+  const ribbon = $('[data-ribbon]');
+  const how = $('[data-how]');
+  const chapters = $$('[data-chapter]');
+  const finals = $$('.final__p');
+  const heroStage = $('[data-parallax-root]');
+  let ticking = false;
+  let ribbonOffset = 0;
+  const desktop = () => innerWidth > 900;
+
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY; const vh = innerHeight;
+    if (heroStage && y < vh * 1.2) heroStage.style.setProperty('--sy', (y * 0.35).toFixed(1));
+
+    chapters.forEach((c) => {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (vh - r.top) / (vh + r.height); // 0..1
+      c.querySelector('.chapter__floaters')?.style.setProperty('--sy', ((p - 0.5) * 160).toFixed(1));
+      const num = c.querySelector('.chapter__num');
+      if (num) num.style.transform = `translateY(${((0.5 - p) * 80).toFixed(1)}px)`;
+    });
+
+    finals.forEach((f, i) => {
+      const r = f.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      f.style.setProperty('--sy', (((vh - r.top) / (vh + r.height) - 0.5) * (i % 2 ? 120 : 200)).toFixed(1));
+    });
+
+    if (how && desktop()) {
+      const r = how.getBoundingClientRect();
+      const total = r.height - vh;
+      const p = Math.min(1, Math.max(0, -r.top / total));
+      const step = Math.min(2, Math.floor(p * 3));
+      $$('[data-how-step]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
+      $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === step));
+      $('[data-how-bar]', how).style.setProperty('--p', p.toFixed(3));
+      const pw = $('[data-how-pouch]', how);
+      pw.style.setProperty('--ry', `${(-24 + p * 48).toFixed(1)}deg`);
+      pw.style.setProperty('--rz', `${(Math.sin(p * Math.PI * 2) * 3).toFixed(2)}deg`);
+      pw.style.setProperty('--ty', `${(Math.sin(p * Math.PI) * -24).toFixed(1)}px`);
+      pw.style.setProperty('--sc', (0.92 + Math.sin(p * Math.PI) * 0.1).toFixed(3));
+      const pouchIdx = Math.min(PRODUCTS.length - 1, Math.floor(p * PRODUCTS.length * 0.999));
+      $$('.how__pouch', how).forEach((im, i) => im.classList.toggle('is-active', i === pouchIdx));
+    }
+  };
+  if (!reduced) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+  // mobile: cycle pouches in the how-it-works spotlight
+  if (how && !reduced) {
+    let hi = 0;
+    setInterval(() => {
+      if (desktop()) return;
+      hi = (hi + 1) % PRODUCTS.length;
+      $$('.how__pouch', how).forEach((im, i) => im.classList.toggle('is-active', i === hi));
+      $$('[data-how-label]', how).forEach((el, i) => el.classList.toggle('is-active', i === hi % 3));
+    }, 2600);
+  }
+
+  // ribbon text flows continuously
+  if (ribbon && !reduced) {
+    let last = performance.now(); let visible = true;
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(ribbon.closest('svg'));
+    const loop = (t) => {
+      const dt = t - last; last = t;
+      if (visible) {
+        ribbonOffset = (ribbonOffset - dt * 0.004) % 50;
+        ribbon.setAttribute('startOffset', `${ribbonOffset}%`);
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- FAQ accordion (animated) ---------------- */
+  $$('.faq__item').forEach((d) => {
+    const sum = $('summary', d); const body = $('.faq__a', d);
+    sum.addEventListener('click', (e) => {
+      if (reduced) return;
+      e.preventDefault();
+      const opening = !d.open;
+      if (opening) {
+        $$('.faq__item[open]').forEach((o) => { if (o !== d) o.querySelector('summary').click(); });
+        d.open = true;
+        const h = body.scrollHeight;
+        body.style.height = '0px'; body.classList.add('is-animating');
+        requestAnimationFrame(() => { body.style.height = h + 'px'; });
+      } else {
+        body.style.height = body.scrollHeight + 'px'; body.classList.add('is-animating');
+        requestAnimationFrame(() => { body.style.height = '0px'; });
+      }
+      body.addEventListener('transitionend', function done() {
+        body.removeEventListener('transitionend', done);
+        body.classList.remove('is-animating'); body.style.height = '';
+        if (!opening) d.open = false;
+      });
+    });
+  });
+
+  /* ---------------- Carousel ---------------- */
+  const track_ = $('[data-carousel]');
+  if (track_) {
+    const step = () => (track_.firstElementChild?.getBoundingClientRect().width || 300) + 20;
+    $('[data-car-next]')?.addEventListener('click', () => track_.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
+    $('[data-car-prev]')?.addEventListener('click', () => track_.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
+  }
+
+  /* ---------------- Form validation ---------------- */
+  const MSG = {
+    valueMissing: 'This field is required.',
+    typeMismatch: 'Please enter a valid value.',
+    patternMismatch: 'Please check the format.',
+    tooShort: 'Please enter a little more detail.',
+  };
+  const fieldMsg = (el) => {
+    if (el.name === 'phone' && (el.validity.patternMismatch || el.validity.valueMissing)) return el.validity.valueMissing ? 'Please enter your phone number.' : 'Please enter a valid 10-digit Indian mobile number.';
+    if (el.name === 'pincode' && el.validity.patternMismatch) return 'Please enter a 6-digit PIN code.';
+    if (el.type === 'email' && el.validity.typeMismatch) return 'Please enter a valid email address.';
+    for (const k in MSG) if (el.validity[k]) return MSG[k];
+    return '';
+  };
+  const setErr = (el, msg) => {
+    const f = el.closest('.field'); if (!f) return;
+    f.classList.toggle('is-invalid', !!msg);
+    const p = $('.field__err', f); if (p) p.textContent = msg;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+  const validate = (form, extra) => {
+    let first = null;
+    $$('input, select, textarea', form).forEach((el) => {
+      if (el.type === 'radio' || el.type === 'checkbox' || el.classList.contains('hp')) return;
+      el.value = el.value.trim() === el.value ? el.value : el.value.trim();
+      const m = fieldMsg(el); setErr(el, m); if (m && !first) first = el;
+    });
+    if (extra) { const bad = extra(); if (bad && !first) first = bad; }
+    if (first) first.focus();
+    return !first;
+  };
+  $$('form[novalidate]').forEach((form) => {
+    form.addEventListener('input', (e) => { const el = e.target; if (el.closest('.field.is-invalid') && el.type !== 'checkbox') setErr(el, fieldMsg(el)); });
+    form.addEventListener('blur', (e) => { const el = e.target; if (el.matches?.('input:not([type=radio]):not([type=checkbox]), textarea, select') && el.value) setErr(el, fieldMsg(el)); }, true);
+  });
+
+  /* ---------------- Free sample modal ---------------- */
+  const modal = $('[data-sample-modal]');
+  const sampleForm = $('[data-sample-form]');
+  let lastSampleUrl = '';
+  const openSample = (flavour) => {
+    if (!modal) return;
+    $('[data-form-body]', modal).hidden = false; $('[data-form-done]', modal).hidden = true;
+    if (flavour) $$('input[name=flavours]', modal).forEach((c) => { c.checked = c.value === flavour; });
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#s-name')?.focus(), 50);
+    track('sample_form_open');
+  };
+  const closeSample = () => { modal.close ? modal.close() : modal.removeAttribute('open'); };
+  modal?.addEventListener('close', () => { document.body.style.overflow = ''; });
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeSample(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open-sample]');
+    if (b) { e.preventDefault(); openSample(b.dataset.sampleFlavour); }
+    if (e.target.closest('[data-close-modal]')) closeSample();
+  });
+  sampleForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate(sampleForm)) return;
+    const fd = new FormData(sampleForm);
+    const flavours = fd.getAll('flavours');
+    const msg = [
+      '*Free Sample / Order Request — AE Foods*',
+      '',
+      `Name: ${fd.get('name')}`,
+      `Phone: ${fd.get('phone')}`,
+      `Address: ${fd.get('address')}`,
+      `Quantity: ${fd.get('quantity') === 'Free sample' ? 'Free sample' : fd.get('quantity') + ' packs'}`,
+      `Flavours: ${flavours.length ? flavours.join(', ') : 'Any / not sure'}`,
+      '',
+      `Sent from ${location.hostname || 'website'}`,
+    ].join('\n');
+    lastSampleUrl = openWa(msg);
+    track('sample_request', { quantity: fd.get('quantity') });
+    $('[data-form-body]', modal).hidden = true; $('[data-form-done]', modal).hidden = false;
+    sampleForm.reset();
+  });
+  $('[data-wa-retry]')?.addEventListener('click', (e) => { e.preventDefault(); if (lastSampleUrl) window.open(lastSampleUrl, '_blank', 'noopener'); });
+
+  /* ---------------- Cart ---------------- */
+  const KEY = 'ae_cart_v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } };
+  let cart = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (_) { /* private mode */ } render(); };
+  const count = () => cart.reduce((n, l) => n + l.qty, 0);
+  const subtotal = () => {
+    let sum = 0; let unknown = false;
+    cart.forEach((l) => { const p = priceOf(l.slug, l.size); if (p == null) unknown = true; else sum += p * l.qty; });
+    return { sum, unknown };
+  };
+  const add = (slug, size, qty = 1) => {
+    const p = bySlug(slug); if (!p) return;
+    size = size || p.packSizes[0] || 'Standard pack';
+    const ex = cart.find((l) => l.slug === slug && l.size === size);
+    if (ex) ex.qty = Math.min(999, ex.qty + qty); else cart.push({ slug, size, qty });
+    save();
+    const c = $('[data-cart-count]'); c?.classList.remove('bump'); void c?.offsetWidth; c?.classList.add('bump');
+    toast(`Added ${p.short} to cart · <a href="#" data-open-cart>View cart</a>`);
+    track('add_to_cart', { item: slug, size, qty });
+  };
+  const lineHtml = (l, i, editable = true) => {
+    const p = bySlug(l.slug); if (!p) return '';
+    const price = priceOf(l.slug, l.size);
+    return `<div class="cline" style="--bg:${p.theme.bg}">
+      <div class="cline__img"><img src="${ROOT}assets/img/products/${p.slug}-480.webp" alt="" width="60" height="92"></div>
+      <div><h3>${p.name}</h3><p>${l.size}${editable ? '' : ` · Qty ${l.qty}`}</p>
+      ${editable ? `<div class="stepper stepper--sm"><button type="button" data-line-step="-1" data-i="${i}" aria-label="Decrease">−</button><input value="${l.qty}" data-line-qty="${i}" inputmode="numeric" aria-label="Quantity of ${p.name}"><button type="button" data-line-step="1" data-i="${i}" aria-label="Increase">+</button></div>
+      <button class="cline__remove" data-line-remove="${i}">Remove</button>` : ''}</div>
+      <div class="cline__price">${price != null ? inr(price * l.qty) : '<span class="muted tiny">Price on<br>request</span>'}</div>
+    </div>`;
+  };
+  const totalText = () => { const { sum, unknown } = subtotal(); return unknown ? (sum ? `${inr(sum)} + TBC` : 'To be confirmed') : inr(sum); };
+  const render = () => {
+    const n = count();
+    $$('[data-cart-count]').forEach((c) => { c.textContent = n; c.hidden = !n; });
+    const items = $('[data-cart-items]');
+    if (items) {
+      items.innerHTML = cart.length ? cart.map((l, i) => lineHtml(l, i)).join('') : `<div class="empty"><img src="${ROOT}assets/img/products/cold-coco-480.webp" alt="" width="110" height="168"><p>Your cart is empty.</p><a class="btn btn--dark" href="${ROOT}products/">Browse flavours</a></div>`;
+      $('[data-cart-subtotal]').textContent = cart.length ? totalText() : '—';
+      $('[data-cart-note]').textContent = cart.length && subtotal().unknown ? 'Prices for some items are confirmed with you on WhatsApp before payment.' : '';
+      const cb = $('[data-checkout-btn]'); cb.toggleAttribute('aria-disabled', !cart.length); cb.style.pointerEvents = cart.length ? '' : 'none'; cb.style.opacity = cart.length ? '' : '.5';
+    }
+    renderCheckout();
+  };
+  const drawer = $('[data-cart-drawer]');
+  let lastFocus;
+  const openCart = () => {
+    lastFocus = document.activeElement;
+    drawer.hidden = false; drawer.classList.remove('is-closing');
+    toastEl?.classList.remove('is-on');
+    document.body.style.overflow = 'hidden';
+    $('.drawer__panel', drawer).focus();
+  };
+  const closeCart = () => {
+    drawer.classList.add('is-closing');
+    setTimeout(() => { drawer.hidden = true; drawer.classList.remove('is-closing'); document.body.style.overflow = ''; lastFocus?.focus?.(); }, 330);
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('[data-open-cart]')) { e.preventDefault(); openCart(); }
+    if (t.closest('[data-close-cart]')) closeCart();
+    const a = t.closest('[data-add-to-cart]');
+    if (a) { e.preventDefault(); add(a.dataset.addToCart, a.dataset.size); }
+    const st = t.closest('[data-line-step]');
+    if (st) { const l = cart[+st.dataset.i]; l.qty = Math.max(1, Math.min(999, l.qty + +st.dataset.lineStep)); save(); }
+    const rm = t.closest('[data-line-remove]');
+    if (rm) { cart.splice(+rm.dataset.lineRemove, 1); save(); }
+  });
+  document.addEventListener('change', (e) => {
+    const q = e.target.closest('[data-line-qty]');
+    if (q) { const n = parseInt(q.value, 10); const l = cart[+q.dataset.lineQty]; if (n > 0) l.qty = Math.min(999, n); else cart.splice(+q.dataset.lineQty, 1); save(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (drawer && !drawer.hidden) closeCart();
+    if (menu && !menu.hidden) setMenu(false);
+  });
+  // focus trap for the drawer
+  drawer?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('a[href], button, input', $('.drawer__panel', drawer)).filter((x) => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  // product page buy box
+  $$('[data-buy]').forEach((form) => {
+    const qty = $('input[name=qty]', form);
+    const priceEl = $('[data-price]', form);
+    const upd = () => { const v = priceOf(form.dataset.buy, $('input[name=size]:checked', form)?.value); priceEl.textContent = v != null ? inr(v) : 'Price on request'; };
+    form.addEventListener('change', upd); upd();
+    $$('[data-step]', form).forEach((b) => b.addEventListener('click', () => { qty.value = Math.max(1, Math.min(999, (parseInt(qty.value, 10) || 1) + +b.dataset.step)); }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      add(form.dataset.buy, $('input[name=size]:checked', form)?.value, Math.max(1, parseInt(qty.value, 10) || 1));
+      openCart();
+    });
+  });
+
+  /* ---------------- Checkout ---------------- */
+  function renderCheckout() {
+    const box = $('[data-checkout]'); if (!box) return;
+    box.classList.toggle('is-empty', !cart.length);
+    $('[data-checkout-empty]', box).hidden = !!cart.length;
+    $('[data-summary-items]', box).innerHTML = cart.map((l, i) => lineHtml(l, i)).join('');
+    $('[data-summary-total]', box).textContent = cart.length ? totalText() : '—';
+  }
+  const coForm = $('[data-checkout-form]');
+  if (coForm) {
+    track('begin_checkout', { items: count() });
+    const pay = $('[data-pay-online]');
+    if (CFG.PAYMENT_URL) { pay.hidden = false; pay.href = CFG.PAYMENT_URL; }
+    coForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!cart.length) return;
+      if (!validate(coForm)) return;
+      const fd = new FormData(coForm);
+      const id = 'AE' + Date.now().toString(36).toUpperCase().slice(-6);
+      const lines = cart.map((l) => { const p = bySlug(l.slug); const pr = priceOf(l.slug, l.size); return `• ${p.name} (${l.size}) × ${l.qty}${pr != null ? ` — ${inr(pr * l.qty)}` : ''}`; });
+      const msg = [
+        `*New order ${id} — AE Foods website*`, '', ...lines, '', `Subtotal: ${totalText()}`, '',
+        `Name: ${fd.get('name')}`, `Phone: ${fd.get('phone')}`, fd.get('email') ? `Email: ${fd.get('email')}` : null,
+        `Address: ${fd.get('address')}, ${fd.get('city')}, ${fd.get('state')} - ${fd.get('pincode')}`,
+        fd.get('notes') ? `Notes: ${fd.get('notes')}` : null,
+      ].filter((x) => x != null).join('\n');
+      const order = { id, items: cart, msg, at: Date.now() };
+      try { sessionStorage.setItem('ae_last_order', JSON.stringify(order)); } catch (_) { /* noop */ }
+      openWa(msg);
+      track('purchase_request', { id, items: count() });
+      cart = []; save();
+      location.href = `${ROOT}order-confirmed/`;
+    });
+  }
+  const conf = $('[data-order-id]');
+  if (conf) {
+    let o = null; try { o = JSON.parse(sessionStorage.getItem('ae_last_order')); } catch (_) { /* noop */ }
+    if (o) {
+      conf.textContent = '#' + o.id;
+      $('[data-order-items]').innerHTML = o.items.map((l, i) => lineHtml(l, i, false)).join('');
+      $('[data-order-resend]').href = waUrl(o.msg);
+      $('[data-order-resend]').target = '_blank';
+    } else {
+      $('[data-order-resend]').href = waUrl('Hi AE Foods!');
+    }
+  }
+
+  /* ---------------- Bulk enquiry ---------------- */
+  const params = new URLSearchParams(location.search);
+  $$('[data-bulk-form]').forEach((form) => {
+    if (params.get('type')) { const s = $('select[name=businessType]', form); [...s.options].forEach((o) => { if (o.value === params.get('type')) s.value = o.value; }); }
+    if (params.get('product')) $$('input[name=products]', form).forEach((c) => { if (c.value === params.get('product')) c.checked = true; });
+    const status = $('[data-form-status]', form);
+    const btn = $('[data-submit]', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if ($('.hp', form).value) return; // bot
+      const prodField = $('input[name=products]', form).closest('.field');
+      const ok = validate(form, () => {
+        const any = $$('input[name=products]:checked', form).length;
+        prodField.classList.toggle('is-invalid', !any);
+        $('.field__err', prodField).textContent = any ? '' : 'Please choose at least one product.';
+        return any ? null : $('input[name=products]', form);
+      });
+      if (!ok) return;
+      const fd = new FormData(form);
+      const data = {
+        name: fd.get('name'), business: fd.get('business'), phone: fd.get('phone'), email: fd.get('email'),
+        city: fd.get('city'), businessType: fd.get('businessType'), quantity: fd.get('quantity'),
+        products: fd.getAll('products').join(', '), message: fd.get('message') || '', page: location.href,
+      };
+      const msg = [
+        '*Bulk enquiry — AE Foods website*', '',
+        `Name: ${data.name}`, `Business: ${data.business}`, `Type: ${data.businessType}`, `City: ${data.city}`,
+        `Phone: ${data.phone}`, `Email: ${data.email}`, `Products: ${data.products}`, `Quantity: ${data.quantity}`,
+        data.message ? `Message: ${data.message}` : null,
+      ].filter((x) => x !== null).join('\n');
+      status.hidden = true; status.className = 'form-status';
+      btn.classList.add('is-loading');
+      let stored = false;
+      try {
+        if (CFG.ENQUIRY_ENDPOINT) {
+          const res = await fetch(CFG.ENQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          stored = true;
+        }
+        const url = waUrl(msg);
+        if (!stored) openWa(msg);
+        status.hidden = false; status.classList.add('is-ok');
+        status.innerHTML = stored
+          ? `Thank you, ${data.name.split(' ')[0]}! Your enquiry has been received — our team will contact you shortly.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Also chat on WhatsApp</a>`
+          : `Thank you, ${data.name.split(' ')[0]}! WhatsApp has opened with your enquiry — tap <strong>Send</strong> to reach our team.<br><a class="btn btn--wa btn--sm" href="${url}" target="_blank" rel="noopener">Open WhatsApp again</a>`;
+        track('generate_lead', { type: data.businessType, quantity: data.quantity });
+        form.reset();
+      } catch (err) {
+        status.hidden = false; status.classList.add('is-err');
+        status.innerHTML = `Sorry, we couldn’t submit your enquiry right now. Please try again, or <a class="link" href="${waUrl(msg)}" target="_blank" rel="noopener">send it on WhatsApp</a>.`;
+      } finally {
+        btn.classList.remove('is-loading');
+        status.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    });
+  });
+
+  render();
+})();
