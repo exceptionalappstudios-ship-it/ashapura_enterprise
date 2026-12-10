@@ -136,6 +136,7 @@
     const data = JSON.parse($('[data-hero-data]', hero).textContent);
     const slides = $$('[data-hero-slide]', hero);
     const tabs = $$('[data-hero-tab]', hero);
+    const words = $$('[data-hero-word]', hero);
     let cur = 0; let timer;
     const go = (n) => {
       n = (n + data.length) % data.length;
@@ -143,6 +144,12 @@
       slides[cur].classList.remove('is-active'); slides[cur].setAttribute('aria-hidden', 'true');
       slides[n].classList.add('is-active'); slides[n].setAttribute('aria-hidden', 'false');
       tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === n)));
+      if (words.length) {
+        const w = words[cur];
+        w.classList.remove('is-active'); w.classList.add('is-leaving');
+        setTimeout(() => w.classList.remove('is-leaving'), 700);
+        words[n].classList.remove('is-leaving'); words[n].classList.add('is-active');
+      }
       hero.style.setProperty('--fbg', data[n].bg); hero.style.setProperty('--fglow', data[n].glow);
       const tb = tabs[n];
       if (tb && tb.parentElement.scrollWidth > tb.parentElement.clientWidth) tb.parentElement.scrollTo({ left: tb.offsetLeft - 24, behavior: reduced ? 'auto' : 'smooth' });
