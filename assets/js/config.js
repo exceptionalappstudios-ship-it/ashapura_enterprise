@@ -6,7 +6,7 @@ window.AE_CONFIG = {
   // Country code + number, digits only, e.g. '919876543210'.
   // TODO: set the verified business WhatsApp number. While empty, WhatsApp
   // opens with the message ready and the visitor picks the contact.
-  WHATSAPP_NUMBER: '',
+  WHATSAPP_NUMBER: '919898020939',
 
   // Prices in INR per pack, keyed by product slug then pack size.
   // Leave null to show "Price on request" (totals are then confirmed on WhatsApp).
