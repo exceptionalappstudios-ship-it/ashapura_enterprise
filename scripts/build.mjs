@@ -67,7 +67,7 @@ function header(r, isHome) {
       ${NAV.map(([t, h]) => `<a href="${link(h)}">${t}</a>`).join('')}
     </nav>
     <div class="nav__actions">
-      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample>${icon('gift')}<span>Free sample</span></button>
+      <button class="btn btn--caramel btn--sm nav__sample" data-open-sample><span>Order sample</span></button>
       <button class="nav__cart" data-open-cart aria-label="Open cart">${icon('cart')}<span class="nav__count" data-cart-count hidden>0</span></button>
       <button class="nav__burger" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">${icon('menu')}</button>
     </div>
@@ -83,7 +83,7 @@ function header(r, isHome) {
     <a href="${r}contact/" style="--i:${NAV.length}">Contact</a>
   </nav>
   <div class="mmenu__cta">
-    <button class="btn btn--caramel btn--lg" data-open-sample>${icon('gift')} Order free sample</button>
+    <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
     <a class="btn btn--ghost-light btn--lg" href="${r}bulk-orders/">Bulk enquiry</a>
   </div>
 </div>`;
@@ -139,10 +139,7 @@ const qtyOptions = ['Free sample', '10+', '50+', '100+'];
 
 function overlays(r) {
   return `
-<div class="sticky-cta" data-sticky-cta>
-  <button class="btn btn--caramel" data-open-sample>${icon('gift')} Free sample</button>
-  <a class="btn btn--cream" href="${r}products/">${icon('cart')} Shop</a>
-</div>
+
 
 <dialog class="modal" data-sample-modal aria-labelledby="sample-title">
   <form class="modal__card" data-sample-form novalidate>
@@ -150,7 +147,7 @@ function overlays(r) {
     <div class="modal__head">
       <div class="modal__pouches" aria-hidden="true">${products.map((p, i) => `<img src="${img(r, p.slug, 480)}" alt="" style="--i:${i}" loading="lazy">`).join('')}</div>
       <p class="eyebrow">Try before you buy</p>
-      <h2 id="sample-title">Order your free sample</h2>
+      <h2 id="sample-title">Order your sample</h2>
       <p class="muted">Tell us where to send it. Your request opens in WhatsApp, ready to send.</p>
     </div>
     <div class="modal__body" data-form-body>
@@ -172,7 +169,7 @@ function overlays(r) {
       <fieldset class="field">
         <legend>Required quantity</legend>
         <div class="chips" role="radiogroup">
-          ${qtyOptions.map((q, i) => `<label class="chip"><input type="radio" name="quantity" value="${q}" ${i === 0 ? 'checked' : ''} required><span>${q === 'Free sample' ? icon('gift') : ''}${q}${q !== 'Free sample' ? ' packs' : ''}</span></label>`).join('')}
+          ${qtyOptions.map((q, i) => `<label class="chip"><input type="radio" name="quantity" value="${q}" ${i === 0 ? 'checked' : ''} required><span>${q}${q !== 'Free sample' ? ' packs' : ''}</span></label>`).join('')}
         </div>
       </fieldset>
       <fieldset class="field">
@@ -342,7 +339,7 @@ function home(r) {
       <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
       <p class="hero__sub">Just add milk, mix and pour. Thick, creamy shakes for everyday cravings, and a simple way for cafés and food businesses to serve them at scale.</p>
       <div class="hero__ctas">
-        <button class="btn btn--caramel btn--lg" data-open-sample>${icon('gift')} Get a free sample</button>
+        <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
         <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
       <ul class="hero__proof">
@@ -400,7 +397,7 @@ function home(r) {
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>
     <p>The café shake you love, made in your kitchen or behind your counter in minutes.</p>
-    <button class="btn btn--caramel btn--lg" data-open-sample>${icon('gift')} Try it free</button>
+    <button class="btn btn--caramel btn--lg" data-open-sample>Order a sample</button>
   </div>
 </section>
 
@@ -454,7 +451,7 @@ function home(r) {
       <p class="lead lead--light">Dreaming of your own food business? Our easy-to-prepare premixes help you serve delicious shakes without complicated preparation.</p>
       <div class="biz__ctas">
         <a class="btn btn--caramel btn--lg" href="${r}bulk-orders/?type=Starting%20a%20new%20business#enquiry">Start your business today ${icon('arrow')}</a>
-        <button class="btn btn--ghost-light btn--lg" data-open-sample>Try a free sample</button>
+        <button class="btn btn--ghost-light btn--lg" data-open-sample>Order a sample</button>
       </div>
     </div>
     <ul class="biz__list">
@@ -558,7 +555,7 @@ function productPage(p) {
         </div>
         <div class="buy__ctas">
           <button class="btn btn--ink btn--lg" type="submit">${icon('cart')} Add to cart</button>
-          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">${icon('gift')} Free sample</button>
+          <button class="btn btn--line btn--lg" type="button" data-open-sample data-sample-flavour="${p.short}">Order a sample</button>
         </div>
         <a class="link buy__bulk" href="${r}bulk-orders/?product=${encodeURIComponent(p.short)}#enquiry">Need it in bulk for your business? Send a bulk enquiry →</a>
       </form>
@@ -627,7 +624,7 @@ const listing = (r) => `
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow eyebrow--light">Shop</p>
   <h1 class="h1">Instant shake premixes</h1>
-  <p class="lead lead--light">Four flavours, made for home cravings and busy counters. Order online, try a free sample, or send a bulk enquiry.</p>
+  <p class="lead lead--light">Four flavours, made for home cravings and busy counters. Order online, order a sample, or send a bulk enquiry.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="cards cards--4">${products.map((p, i) => card(p, r, i)).join('')}</div></div></section>
 <section class="section split"><div class="wrap"><article class="split__card split__card--b2b reveal">

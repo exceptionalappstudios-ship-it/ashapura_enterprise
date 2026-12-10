@@ -516,8 +516,7 @@ em { font-style: italic; font-weight: 500; }
   .pdp__duo { width: min(84%, 400px); }
   .sticky-cta { display: flex; }
   body.no-sticky .sticky-cta { display: none; }
-  .footer { padding-bottom: 80px; }
-  .toast { bottom: 96px; }
+  .toast { bottom: 24px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
