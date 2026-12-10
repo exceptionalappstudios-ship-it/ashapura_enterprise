@@ -515,23 +515,11 @@ ${partners.length ? `
   </div>
 </section>` : ''}
 
-<section class="section bulk" id="enquiry">
-  <div class="wrap bulk__grid">
-    <div class="bulk__info reveal">
-      <h2 class="h2 h2--light">Looking for bulk supply?<br><em>Let’s talk business.</em></h2>
-      <p class="lead lead--light">Café, restaurant, juice shop, hotel or distributor, we’ll help you find the right premix and quantity.</p>
-      <ul class="bulk__points">
-        <li>${icon('check')} Wholesale shake premix for cafés &amp; restaurants</li>
-        <li>${icon('check')} All four flavours available in bulk</li>
-        <li>${icon('check')} Distributor enquiries welcome</li>
-      </ul>
-    </div>
-    <div class="bulk__card bulk__card--wa reveal" style="--i:1">
-      <p class="kicker">Talk to us directly</p>
-      <h3>Send us a message on WhatsApp.</h3>
-      <p>Tell us your business name, city, the flavours you want and roughly how many packs. We’ll reply with prices and delivery details.</p>
-      <a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order.">${icon('wa')} Chat on WhatsApp</a>
-    </div>
+<section class="bulk2" id="enquiry">
+  <div class="wrap bulk2__inner reveal">
+    <div class="bulk2__packs" aria-hidden="true">${products.map((p, i) => `<div class="bulk2__pack" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '140px' })}</div>`).join('')}</div>
+    <h2 class="h2 h2--light">Need it in bulk?<br><em>Let’s talk.</em></h2>
+    <a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to discuss a bulk order." target="_blank" rel="noopener">${icon('wa')} Chat on WhatsApp</a>
   </div>
 </section>
 
