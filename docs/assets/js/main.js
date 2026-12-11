@@ -815,6 +815,7 @@
     if (p && p.catch) p.catch(() => {});
   };
   vids.forEach((v) => {
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
     v.addEventListener('pause', () => { if (!document.hidden && v.dataset.visible === '1') kick(v); });
   });
   if ('IntersectionObserver' in window) {

@@ -359,38 +359,6 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   </div>`).join('')}
 </section>
 
-<section class="how" id="how-it-works" data-how>
-  <div class="how__sticky">
-    <div class="how__spot" aria-hidden="true"></div>
-    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
-    <div class="wrap how__grid">
-      <div class="how__copy">
-        <p class="kicker kicker--light">How it works</p>
-        <h2 class="h2 h2--light">Three steps.<br><em>Zero fuss.</em></h2>
-        <ol class="how__steps">
-          ${[
-            ['Ice &amp; chilled milk', 'Drop a few ice cubes into a tall glass and pour in cold milk.'],
-            ['Add the premix', 'Add AE Foods Coffee Frappe premix straight on top.'],
-            ['Blend &amp; enjoy', 'Blend till it’s thick and frothy. Your cold coffee is ready.'],
-          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-        </ol>
-        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
-      </div>
-      <div class="how__stage" aria-hidden="true">
-        ${COCO_FRAMES ? `<div class="how__film" data-coco-film data-frames="${COCO_FRAMES}" data-base="${r}assets/img/coco/">
-          <img class="how__poster" src="${r}assets/img/coco/poster.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
-          <canvas class="how__canvas" data-coco-canvas></canvas>
-        </div>
-        <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'coffee-frappe') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
-        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>`}
-        <div class="how__labels">
-          ${['Add ice', 'Pour milk', 'Add Coffee Frappe premix', 'Blend'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="fw" id="flavours" data-fw style="--fbg:${products[0].theme.bg};--fink:${products[0].theme.ink};--facc:${products[0].theme.accent}">
   <div class="fw__head wrap reveal">
     <h2 class="h2">Pick your favourite.</h2>
@@ -425,9 +393,41 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   <script type="application/json" data-fw-data>${JSON.stringify(products.map((p) => ({ name: p.name, bg: p.theme.bg, ink: p.theme.ink, acc: p.theme.accent })))}</script>
 </section>
 
+<section class="how" id="how-it-works" data-how>
+  <div class="how__sticky">
+    <div class="how__spot" aria-hidden="true"></div>
+    <div class="how__dust" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<span style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--t:${6 + (i % 5) * 2}s;--dl:${-(i % 7)}s;--sz:${2 + (i % 4)}px"></span>`).join('')}</div>
+    <div class="wrap how__grid">
+      <div class="how__copy">
+        <p class="kicker kicker--light">How it works</p>
+        <h2 class="h2 h2--light">Three steps.<br><em>Zero fuss.</em></h2>
+        <ol class="how__steps">
+          ${[
+            ['Ice &amp; chilled milk', 'Drop a few ice cubes into a tall glass and pour in cold milk.'],
+            ['Add the premix', 'Add AE Foods Coffee Frappe premix straight on top.'],
+            ['Blend &amp; enjoy', 'Blend till it’s thick and frothy. Your cold coffee is ready.'],
+          ].map(([t, d], i) => `<li class="how__step ${i === 0 ? 'is-active' : ''}" data-how-step="${i}"><span class="how__n">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+        </ol>
+        <div class="how__bar" aria-hidden="true"><span data-how-bar></span></div>
+      </div>
+      <div class="how__stage" aria-hidden="true">
+        ${COCO_FRAMES ? `<div class="how__film" data-coco-film data-frames="${COCO_FRAMES}" data-base="${r}assets/img/coco/">
+          <img class="how__poster" src="${r}assets/img/coco/poster.webp" alt="" width="720" height="960" loading="lazy" decoding="async">
+          <canvas class="how__canvas" data-coco-canvas></canvas>
+        </div>
+        <div class="how__packwrap" data-coco-pack>${pouch(r, products.find((p) => p.slug === 'coffee-frappe') || products[0], { cls: 'how__pack', sizes: '160px', alt: '' })}</div>` : `<div class="how__pedestal"></div>
+        <div class="how__pouchwrap" data-how-pouch>${products.map((p, i) => pouch(r, p, { cls: `how__pouch ${i === 0 ? 'is-active' : ''}`, alt: '' })).join('')}</div>`}
+        <div class="how__labels">
+          ${['Add ice', 'Pour milk', 'Add Coffee Frappe premix', 'Blend'].map((t, i) => `<span class="how__label" data-how-label="${i}">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="taste" aria-label="Taste">
   <div class="taste__media" aria-hidden="true">
-    ${has('hero-loop.mp4') ? `<video class="taste__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" ${has('hero-splash-800.webp') ? `data-poster="${sc(r, 'hero-splash-800.webp')}"` : ''} data-src="${sc(r, 'hero-loop.mp4')}"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
+    ${has('hero-loop.mp4') ? `${photo(r, 'hero-splash', '', 'taste__still')}<video class="taste__video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${sc(r, 'hero-loop.mp4')}"></video>` : photo(r, 'hero-splash', '', 'taste__img') || photo(r, 'macro', '', 'taste__img')}
   </div>
   <div class="wrap taste__copy reveal">
     <h2 class="taste__title">Thick. Creamy.<br><em>Seriously good.</em></h2>

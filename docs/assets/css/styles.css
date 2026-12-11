@@ -1047,3 +1047,8 @@ body.menu-open .nav { position: fixed; }
 }
 @media (prefers-reduced-motion: reduce) { .hb__pack, .hb.is-burst .hb__pack, .btn--pop, .btn--pop::after { animation: none; } .hb__burst { display: none; } }
 @media (max-width: 900px) { .hb { min-height: 0; } .hb__in { padding-bottom: 44px; } .hb__stage { height: 52svh; max-height: 470px; } }
+
+/* Taste banner: still photo first, video fades in only once it is actually playing (Low Power Mode keeps the still) */
+.taste__media .taste__still, .taste__media .taste__video { position: absolute; inset: 0; }
+.taste__media .taste__video { opacity: 0; transition: opacity .5s ease; }
+.taste__media .taste__video.is-playing { opacity: 1; }
