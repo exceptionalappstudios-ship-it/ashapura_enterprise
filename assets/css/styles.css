@@ -1052,3 +1052,9 @@ body.menu-open .nav { position: fixed; }
 .taste__media .taste__still, .taste__media .taste__video { position: absolute; inset: 0; }
 .taste__media .taste__video { opacity: 0; transition: opacity .5s ease; }
 .taste__media .taste__video.is-playing { opacity: 1; }
+
+/* Breathing room between the Pick your favourite title and the wheel */
+.fw__head .lead { margin-top: 14px; }
+.fw__stage { margin-top: clamp(60px, 7vw, 100px); }
+@media (max-width: 900px) { .fw__stage { margin-top: 56px; } }
+.fw__stage { margin-top: clamp(50px, 5vw, 72px); } @media (max-width: 900px) { .fw__stage { margin-top: 56px; } }
