@@ -378,7 +378,9 @@
       };
       next();
     };
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(film);
+    const watch = () => new IntersectionObserver(([en]) => { if (en.isIntersecting) load(); }, { rootMargin: '60% 0px' }).observe(film);
+    // wait for the page to finish loading so these frames never slow the first screen
+    if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
     size();
     addEventListener('resize', () => { size(); draw(Math.round(st.cur * (n - 1))); });
     return st;
@@ -824,4 +826,19 @@
   }
   const once = () => vids.forEach((v) => { if (v.dataset.visible === '1') kick(v); });
   ['touchstart', 'scroll', 'click'].forEach((ev) => window.addEventListener(ev, once, { passive: true, once: true }));
+})();
+
+/* Hero: short chocolate burst plays once behind the pack, then holds */
+(() => {
+  const hb = document.querySelector('[data-hb]');
+  const v = hb && hb.querySelector('.hb__burst');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const go = () => {
+    v.muted = true; v.playsInline = true; v.src = v.dataset.src; v.preload = 'auto';
+    v.addEventListener('playing', () => { v.classList.add('is-on'); hb.classList.add('is-burst'); }, { once: true });
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  };
+  // start right after first paint so the pack and text appear first
+  if (document.readyState === 'complete') setTimeout(go, 150); else addEventListener('load', () => setTimeout(go, 150), { once: true });
+  ['touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { if (v.paused && !v.ended && v.src) v.play().catch(() => {}); }, { passive: true, once: true }));
 })();
