@@ -271,6 +271,7 @@ const has = (n) => existsSync(join(SCENES, n));
 const sc = (r, n) => `${r}assets/img/scenes/${n}`;
 const COCO_DIR = join(ROOT, 'assets', 'img', 'coco');
 const HERO_DIR = join(ROOT, 'assets', 'img', 'hero');
+const BURST = existsSync(join(HERO_DIR, 'burst.mp4'));
 const HERO_FRAMES = existsSync(join(HERO_DIR, 'd')) ? readdirSync(join(HERO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const COCO_FRAMES = existsSync(join(COCO_DIR, 'd')) ? readdirSync(join(COCO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const glass = (r, p, { cls = '', sizes = '(max-width: 700px) 50vw, 360px', eager = false } = {}) =>
@@ -297,29 +298,22 @@ const HERO_WORD = { 'cold-coco': 'Coco', 'coffee-frappe': 'Coffee', 'vanilla-fra
 function home(r) {
   const p0 = products[0];
   return `
-${HERO_FRAMES ? `<section class="hf" data-hero-film aria-label="AE Foods Cold Coco">
-  <div class="hf__sticky">
-    <div class="hf__film" data-film data-frames="${HERO_FRAMES}" data-base="${r}assets/img/hero/" aria-hidden="true">
-      <picture><source media="(max-width: 900px)" srcset="${r}assets/img/hero/m/0001.webp"><img class="hf__poster" src="${r}assets/img/hero/poster.webp" alt="" decoding="async"></picture>
-      <canvas class="hf__canvas" data-film-canvas></canvas>
+${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
+  <div class="hb__glow" aria-hidden="true"></div>
+  <div class="wrap hb__in">
+    <div class="hb__stage">
+      <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${r}assets/img/hero/burst.mp4"></video>
+      <div class="hb__pack">${pouch(r, p0, { cls: 'hb__pouch', eager: true, sizes: '(max-width: 900px) 220px, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
     </div>
-    <div class="hf__word" aria-hidden="true" data-hf-word>Coco</div>
-    <div class="hf__pack" data-hf-pack>${pouch(r, p0, { cls: 'hf__pouch', eager: true, sizes: '(max-width: 900px) 220px, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
-    <div class="wrap hf__layer">
-      <div class="hf__copy" data-hf-copy>
-        <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
-        <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
-        <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
-        <div class="hero__ctas">
-          <button class="btn btn--caramel btn--lg" data-open-sample>Order trial pack at just ₹79</button>
-          <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
-        </div>
-      </div>
-      <div class="hf__beats" aria-hidden="true">
-        ${[['Taaasty.', ''], ['Thiiick.', ''], ['Creeeamy.', ''], ['Just add milk.', 'Ready in minutes.'], ['Choose your', 'flavour.']].map(([a, b], i) => `<p class="hf__beat" data-hf-beat="${i}">${a}${b ? `<br><em>${b}</em>` : ''}</p>`).join('')}
+    <div class="hb__copy">
+      <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
+      <h1 class="hero__title">Café-style shakes,<br><em>ready in minutes.</em></h1>
+      <p class="hero__sub">Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--pop btn--lg" data-open-sample><span>Order trial pack at just ₹79</span>${icon('arrow')}</button>
+        <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
     </div>
-    <div class="hf__hint" data-hf-hint aria-hidden="true"><span></span>Scroll</div>
   </div>
 </section>
 ` : `<section class="hero" data-hero style="--fbg:${p0.theme.bg};--fglow:${p0.theme.glow}">
