@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/helpers';
-import { kickerLight } from '../ui';
+import { kickerLight } from '../brand';
 import { onPageLoad, prefersReduced, useScrollFrame } from '../hooks';
 
 const STEPS: [string, string][] = [

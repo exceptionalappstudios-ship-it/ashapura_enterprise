@@ -6,7 +6,7 @@ import { SITE_URL } from './layout';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Glass, Photo, Pouch, countFrames, hasScene } from '@/components/Pouch';
-import { Arrow, ButtonLink, Icon, h2, h2Light, head, kicker, kickerLight, lead, leadLight, link, section } from '@/components/ui';
+import { Arrow, ButtonLink, Icon, h2, h2Light, head, kicker, kickerLight, lead, leadLight, link, section } from '@/components/brand';
 import BurstVideo from '@/components/home/BurstVideo';
 import Ribbon from '@/components/home/Ribbon';
 import Stretch from '@/components/home/Stretch';
@@ -293,9 +293,9 @@ export default function Home() {
                     />
                   </a>
                   <div className="flex flex-1 flex-col gap-2 px-6 pt-[22px] pb-[26px] [&_p]:m-0">
-                    <p className="text-[.98rem] font-bold tracking-[.14em] text-muted uppercase">{p.tag}</p>
+                    <p className="text-[.98rem] font-bold tracking-[.14em] text-muted-foreground uppercase">{p.tag}</p>
                     <h2 className="text-[clamp(1.4rem,2vw,1.7rem)] leading-[1.08] text-cocoa"><a className="hover:text-mocha" href={url(`blog/${p.slug}/`)}>{p.title}</a></h2>
-                    <p className="text-[.98rem] text-muted">{p.excerpt}</p>
+                    <p className="text-[.98rem] text-muted-foreground">{p.excerpt}</p>
                     <p className="mt-auto! pt-2.5 text-[.84rem] font-bold text-mocha">{fmtDate(p.date)} · {p.readMins} min read</p>
                   </div>
                 </article>

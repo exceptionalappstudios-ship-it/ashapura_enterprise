@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* ==========================================================================
    AE Foods design tokens (same values as the original styles.css)
@@ -24,7 +28,6 @@
   --color-wa: #25d366;
   --color-pop: #f6c431;
   --color-ink: #2a1610;
-  --color-muted: #7a6355;
   --color-line: rgba(42, 22, 16, 0.12);
 
   --font-display: var(--font-anton), var(--font-anton-ext), 'Impact', 'Arial Narrow Bold', sans-serif;
@@ -119,6 +122,7 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    @apply bg-background text-foreground;
   }
   @media (width < 901px) {
     body { font-size: 17.5px; }
@@ -148,6 +152,9 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
+  }
+  * {
+    @apply border-border outline-ring/50;
   }
 }
 
@@ -228,4 +235,86 @@ summary::-webkit-details-marker { display: none; }
   font-family: var(--font-body);
   font-style: normal;
   font-weight: 600;
+}
+
+/* ==========================================================================
+   shadcn/ui tokens, mapped to the AE Foods palette so any shadcn component
+   (Button, Dialog, Sheet, Accordion...) matches the site out of the box.
+   ========================================================================== */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* radii stay the AE Foods ones defined in @theme above (sm 12, md 20, lg 28, xl 40) */
+}
+
+:root {
+  --radius: 20px;
+  --background: #f7efe6; /* cream */
+  --foreground: #2a1610; /* cocoa */
+  --card: #fffaf4; /* paper */
+  --card-foreground: #2a1610;
+  --popover: #fffaf4;
+  --popover-foreground: #2a1610;
+  --primary: #2a1610; /* cocoa */
+  --primary-foreground: #fffaf4;
+  --secondary: #ecdcc8; /* beige */
+  --secondary-foreground: #2a1610;
+  --muted: #ecdcc8;
+  --muted-foreground: #7a6355;
+  --accent: #c98b4e; /* caramel */
+  --accent-foreground: #1b0d08;
+  --destructive: #c41f30;
+  --border: rgba(42, 22, 16, 0.12);
+  --input: rgba(118, 80, 59, 0.22);
+  --ring: #c98b4e;
+  --chart-1: #c98b4e;
+  --chart-2: #6e4a37;
+  --chart-3: #f6c431;
+  --chart-4: #e3a86c;
+  --chart-5: #2a1610;
+}
+
+/* Dark sections (hero, how it works, footer) can opt in with className="dark" */
+.dark {
+  --background: #1b0d08;
+  --foreground: #fffaf4;
+  --card: #2a1610;
+  --card-foreground: #fffaf4;
+  --popover: #2a1610;
+  --popover-foreground: #fffaf4;
+  --primary: #e3a86c;
+  --primary-foreground: #1b0d08;
+  --secondary: #3d2219;
+  --secondary-foreground: #fffaf4;
+  --muted: #3d2219;
+  --muted-foreground: rgba(255, 250, 244, 0.7);
+  --accent: #e3a86c;
+  --accent-foreground: #1b0d08;
+  --destructive: #e5484d;
+  --border: rgba(255, 250, 244, 0.12);
+  --input: rgba(255, 250, 244, 0.2);
+  --ring: #e3a86c;
 }

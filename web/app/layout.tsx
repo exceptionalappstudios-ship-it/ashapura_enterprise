@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 import { fontVars } from './fonts';
 import { brand } from '@/lib/site';
-import { Sprite } from '@/components/ui';
+import { Sprite } from '@/components/brand';
 import Effects from '@/components/Effects';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://exceptionalappstudios-ship-it.github.io/ashapura_enterprise/').replace(/\/?$/, '/');

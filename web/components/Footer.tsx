@@ -1,6 +1,6 @@
 import { brand, products } from '@/lib/site';
 import { url, waUrl } from '@/lib/helpers';
-import { Icon } from './ui';
+import { Icon } from './brand';
 
 const h3 = 'mb-4 font-body text-[.76rem] tracking-[.16em] text-caramel-2 uppercase';
 const ul = 'grid gap-2.5 text-[.95rem] [&_a:hover]:text-paper';

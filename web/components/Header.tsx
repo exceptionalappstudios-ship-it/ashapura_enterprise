@@ -1,5 +1,5 @@
 import { url, waUrl, trialText } from '@/lib/helpers';
-import { btn } from './ui';
+import { btn } from './brand';
 import MobileMenu from './MobileMenu';
 import { NAV, navHref } from './nav';
 

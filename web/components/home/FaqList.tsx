@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import { prefersReduced } from '../hooks';
-import { Icon } from '../ui';
+import { Icon } from '../brand';
 
 /** FAQ accordion: one open at a time, with a smooth height animation */
 export default function FaqList({ items }: { items: { q: string; a: ReactNode }[] }) {
@@ -46,7 +46,7 @@ export default function FaqList({ items }: { items: { q: string; a: ReactNode }[
               <Icon name="plus" />
             </span>
           </summary>
-          <div data-faq-a className="pr-[50px] pb-6 text-muted transition-[height] duration-[450ms] ease-brand max-md:p-0 max-md:pb-[22px] max-md:text-[1.05rem]">
+          <div data-faq-a className="pr-[50px] pb-6 text-muted-foreground transition-[height] duration-[450ms] ease-brand max-md:p-0 max-md:pb-[22px] max-md:text-[1.05rem]">
             <p>{f.a}</p>
           </div>
         </details>

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { url, waUrl, trialText } from '@/lib/helpers';
-import { btn, Icon } from './ui';
+import { btn, Icon } from './brand';
 import { NAV, navHref } from './nav';
 
 export default function MobileMenu() {

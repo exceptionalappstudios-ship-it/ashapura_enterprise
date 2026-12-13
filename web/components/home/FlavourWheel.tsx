@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '@/lib/helpers';
-import { Icon, btn } from '../ui';
+import { Icon, btn } from '../brand';
 import { prefersReduced } from '../hooks';
 
 export type WheelItem = {
