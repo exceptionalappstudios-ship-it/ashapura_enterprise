@@ -9,4 +9,4 @@ export const NAV: [string, string][] = [
   ['Blog', 'blog/'],
 ];
 // On the home page, # links stay on the page; other links go to the rest of the site
-export const navHref = (h: string) => (h.startsWith('#') ? h : url(h));
+export const navHref = (h: string, home = true) => (h.startsWith('#') ? (home ? h : url(h)) : url(h));

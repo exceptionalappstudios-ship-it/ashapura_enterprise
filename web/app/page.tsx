@@ -16,6 +16,7 @@ import TasteVideo from '@/components/home/TasteVideo';
 import FaqList from '@/components/home/FaqList';
 import FinalPouches from '@/components/home/FinalPouches';
 import Duo from '@/components/home/Duo';
+import Partners, { PartnerMark } from '@/components/Partners';
 
 const title = 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate';
 const description =
@@ -155,8 +156,8 @@ export default function Home() {
                   <ul className="flex flex-wrap gap-2.5">
                     {partners.map((pt) => (
                       <li key={pt.name}>
-                        <a href={pt.url} target="_blank" rel="noopener" className="inline-block rounded-full border border-paper/22 px-4 py-2.5 font-display text-[1.15rem] tracking-[.02em] text-paper uppercase transition-colors duration-300 hover:border-caramel hover:bg-caramel hover:text-cocoa">
-                          {pt.name}
+                        <a href={pt.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-paper/22 px-4 py-2.5 font-display text-[1.15rem] tracking-[.02em] text-paper uppercase transition-colors duration-300 hover:border-caramel hover:bg-caramel hover:text-cocoa">
+                          {pt.logo && <PartnerMark pt={pt} className="-ml-1.5 size-7" />}{pt.name}
                         </a>
                       </li>
                     ))}
@@ -237,37 +238,7 @@ export default function Home() {
         </section>
 
         {/* ---------- Partners ---------- */}
-        {partners.length > 0 && (
-          <section id="partners" className="overflow-hidden bg-paper py-[clamp(80px,9vw,130px)]">
-            <div className="wrap">
-              <div className={cx(head, 'reveal max-w-[640px]')}>
-                <p className={kicker}>Our partners</p>
-                <h2 className={h2}>On the menu at.</h2>
-                <p className={lead}>Cafés and dessert spots already serving shakes made with AE Foods premixes.</p>
-              </div>
-              <ul className="mt-10 grid grid-cols-3 gap-[18px] max-md:grid-cols-1">
-                {partners.map((pt, i) => (
-                  <li key={pt.name} className="reveal" style={{ '--i': i } as React.CSSProperties}>
-                    <a
-                      href={pt.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="group flex h-full flex-col items-start gap-3.5 rounded-xl border border-line bg-cream px-7 py-[30px] text-ink transition-[translate,box-shadow,background-color] duration-[450ms] ease-brand hover:-translate-y-1.5 hover:bg-beige hover:shadow-[0_24px_40px_-24px_rgba(42,22,16,.45)] max-md:flex-row max-md:flex-wrap max-md:items-center max-md:p-5"
-                    >
-                      <span aria-hidden="true" className="grid size-[84px] place-items-center overflow-hidden rounded-full bg-cocoa font-display text-[2rem] tracking-[.02em] text-caramel-2 uppercase max-md:size-16 max-md:text-[1.5rem]">
-                        {pt.logo ? <img src={url(pt.logo)} alt="" loading="lazy" className="size-full bg-white object-cover" /> : pt.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2)}
-                      </span>
-                      <span className="mt-1.5 font-display text-[clamp(1.6rem,2.2vw,2rem)] leading-none uppercase max-md:mt-0 max-md:flex-1">{pt.name}</span>
-                      <span className="inline-flex items-center gap-1.5 text-[.9rem] font-bold text-mocha max-md:basis-full">
-                        View on {pt.via} <Icon name="arrow" className="size-4 transition-transform duration-300 ease-brand group-hover:translate-x-1" />
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+        <Partners />
 
         {/* ---------- From the blog ---------- */}
         <section id="blog" className={cx(section, 'bg-cream')}>

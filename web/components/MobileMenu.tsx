@@ -4,7 +4,7 @@ import { url, waUrl, trialText } from '@/lib/helpers';
 import { btn, Icon } from './brand';
 import { NAV, navHref } from './nav';
 
-export default function MobileMenu() {
+export default function MobileMenu({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const first = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function MobileMenu() {
               <a
                 key={t}
                 ref={i === 0 ? first : undefined}
-                href={navHref(h)}
+                href={navHref(h, home)}
                 onClick={close}
                 style={{ animationDelay: `${i * 55 + 60}ms` }}
                 className="translate-y-4 animate-menu-in border-b border-paper/10 py-2 font-display text-[clamp(2.1rem,9vw,2.8rem)] opacity-0"

@@ -3,7 +3,7 @@ import { btn } from './brand';
 import MobileMenu from './MobileMenu';
 import { NAV, navHref } from './nav';
 
-export default function Header() {
+export default function Header({ home = true }: { home?: boolean }) {
   return (
     <>
       <a href="#main" className="absolute -left-[999px] top-2 z-[999] rounded-full bg-caramel px-4 py-2.5 text-cocoa-2 focus:left-2">
@@ -17,7 +17,7 @@ export default function Header() {
           </a>
           <nav className="mx-auto flex gap-0.5 max-lg:hidden" aria-label="Main">
             {NAV.map(([t, h]) => (
-              <a key={t} href={navHref(h)} className="rounded-full px-3.5 py-2 text-[.93rem] font-bold opacity-85 transition-[opacity,background-color] duration-200 hover:bg-paper/10 hover:opacity-100">
+              <a key={t} href={navHref(h, home)} className="rounded-full px-3.5 py-2 text-[.93rem] font-bold opacity-85 transition-[opacity,background-color] duration-200 hover:bg-paper/10 hover:opacity-100">
                 {t}
               </a>
             ))}
@@ -26,7 +26,7 @@ export default function Header() {
             <a className={btn('caramel', 'sm', 'max-sm:hidden')} data-btn href={waUrl(trialText())} target="_blank" rel="noopener" data-track="sample_whatsapp">
               <span>Trial pack ₹79</span>
             </a>
-            <MobileMenu />
+            <MobileMenu home={home} />
           </div>
         </div>
       </header>

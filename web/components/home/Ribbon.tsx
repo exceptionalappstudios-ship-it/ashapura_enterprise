@@ -5,7 +5,7 @@ import { prefersReduced } from '../hooks';
 const WORDS = 'Taaasty ✦ Thiiick ✦ Creeeamy ✦ Ready in minutes ✦ Just add milk ✦ ';
 
 /** Caramel ribbon with text that flows along a wavy path */
-export default function Ribbon() {
+export default function Ribbon({ words = WORDS }: { words?: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const tp = useRef<SVGTextPathElement>(null);
 
@@ -32,7 +32,7 @@ export default function Ribbon() {
         <path id="ribbon-path" d="M-200 150 C 100 40, 350 40, 600 120 S 1100 210, 1300 100 S 1650 40, 1900 110" fill="none" />
         <use href="#ribbon-path" className="ribbon-band" />
         <text className="ribbon-text">
-          <textPath ref={tp} href="#ribbon-path" startOffset="0">{WORDS.repeat(4).trim()}</textPath>
+          <textPath ref={tp} href="#ribbon-path" startOffset="0">{words.repeat(4).trim()}</textPath>
         </text>
       </svg>
     </section>

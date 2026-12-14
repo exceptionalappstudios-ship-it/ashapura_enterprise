@@ -172,6 +172,11 @@
   &[data-in] { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { opacity: 1; transform: none; }
 }
+/* Faster reveal for the newer pages: everything settles in under 0.7 s */
+@utility quick {
+  & .reveal { transition-duration: 0.55s, 0.6s; transition-delay: calc(var(--i, 0) * 50ms); transform: translateY(18px); }
+  & .reveal[data-in] { transform: none; }
+}
 /* Staggered entrance for hero copy */
 @utility enter {
   & > * { opacity: 0; transform: translateY(18px); animation: var(--animate-up-fast); }
