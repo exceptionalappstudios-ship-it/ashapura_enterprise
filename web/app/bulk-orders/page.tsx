@@ -107,7 +107,7 @@ export default function BulkOrders() {
               <p className="max-w-[44ch] text-[clamp(1.02rem,1.3vw,1.15rem)] text-paper/78">
                 Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix, supplied in bulk. The same thick shake every time, whoever is making it.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 max-md:flex-col max-md:gap-2.5">
+              <div className="-mx-12 mt-8 -mb-12 flex flex-wrap gap-3 px-12 pb-12 max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.1rem]" {...wa(BULK_MSG)}>
                   <Icon name="wa" /> <span>Get bulk price on WhatsApp</span>
                 </ButtonLink>
@@ -159,9 +159,9 @@ export default function BulkOrders() {
         {/* ---------- 4. Why cafés switch (video) ---------- */}
         <section className={cx(section, darkGlow, 'relative overflow-hidden text-cream')}>
           <div className="wrap grid grid-cols-[.9fr_1.1fr] items-center gap-[clamp(30px,5vw,80px)] max-md:grid-cols-1">
-            <div className="reveal relative aspect-[4/5] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.7)] max-md:aspect-[4/3]">
-              <img src={url('assets/img/scenes/hero-splash-800.webp')} alt="" loading="lazy" decoding="async" className={splash} />
-              <TasteVideo src={url('assets/img/scenes/hero-loop.mp4')} className={splash} />
+            <div className="reveal relative aspect-[4/5] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.7)] max-md:mx-auto max-md:w-[min(340px,84vw)]">
+              <img src={url('assets/img/bulk/splash-poster.webp')} alt="" loading="lazy" decoding="async" className={splash} />
+              <TasteVideo src={url('assets/img/bulk/splash.mp4')} className={splash} />
               <span className="absolute bottom-5 left-5 rounded-full bg-caramel-2 px-4 py-2 font-display text-[1.2rem] tracking-[.04em] text-cocoa-2 uppercase">Thick, every glass</span>
             </div>
             <div>
@@ -324,6 +324,6 @@ export default function BulkOrders() {
   );
 }
 
-// the glass sits at about 77% across the 16:9 splash clip; keep it whole in the 4:5 frame
-const splash = 'absolute inset-0 size-full object-cover object-[94%_50%] max-md:object-[85%_50%]';
+// splash.mp4 is cropped from the home page clip so the glass sits in the middle of the 4:5 frame
+const splash = 'absolute inset-0 size-full object-cover object-center';
 const heroMedia = 'absolute inset-0 size-full object-cover object-[45%_50%] max-md:object-[30%_50%]';

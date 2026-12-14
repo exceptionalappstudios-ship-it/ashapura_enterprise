@@ -69,7 +69,7 @@ export default function Home() {
               <p className="max-w-[46ch] text-[clamp(1.02rem,1.3vw,1.15rem)] text-paper/74 max-md:hidden">
                 Add milk, mix and pour. Thick, creamy shakes at home in a few minutes, and an easy shake menu for your café.
               </p>
-              <div className="mt-[30px] flex flex-wrap gap-3 max-md:mt-[18px] max-md:flex-col max-md:gap-2.5">
+              <div className="-mx-12 mt-[30px] -mb-12 flex flex-wrap gap-3 px-12 pb-12 max-md:mt-[18px] max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.12rem]" {...wa(trialText())} data-track="sample_whatsapp">
                   <span>Order trial pack at just ₹79</span>
                   <Icon name="arrow" className="ml-1 size-5 transition-transform duration-300 ease-brand group-hover:translate-x-1" />

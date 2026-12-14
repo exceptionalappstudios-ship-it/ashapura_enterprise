@@ -41,7 +41,7 @@ const variants = {
   caramel: `${glow} bg-caramel text-cocoa-2 shadow-[0_14px_30px_-14px_rgba(201,139,78,.9)] hover:bg-caramel-2`,
   ink: `${glow} bg-ink text-paper hover:bg-cocoa-2`,
   line: `${glow} border-[1.5px] border-current text-ink hover:bg-ink hover:text-paper hover:border-ink`,
-  ghostLight: `${glow} border-[1.5px] border-paper/35 text-paper hover:border-paper hover:bg-paper/8`,
+  ghostLight: `border-[1.5px] border-paper/35 text-paper hover:border-paper hover:bg-paper/8`,
   wa: `${glow} bg-wa text-[#07361a] shadow-[0_14px_28px_-14px_rgba(37,211,102,.8)]`,
   // bright yellow primary CTA with a pulse, and a light sheen on hover
   pop:

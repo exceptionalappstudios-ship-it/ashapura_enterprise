@@ -1061,3 +1061,9 @@ body.menu-open .nav { position: fixed; }
 .fw__stage { margin-top: clamp(60px, 7vw, 100px); }
 @media (max-width: 900px) { .fw__stage { margin-top: 56px; } }
 .fw__stage { margin-top: clamp(50px, 5vw, 72px); } @media (max-width: 900px) { .fw__stage { margin-top: 56px; } }
+
+/* Dec 14: the yellow CTA's glow was cut off in a hard box (Safari clips shadows to the animated parent's layer).
+   Give the button row room for its glow without moving anything. */
+.hb__copy .hero__ctas { padding: 0 48px 48px; margin-left: -48px; margin-right: -48px; margin-bottom: -48px; }
+/* The pointer-following glow looked like a grey smudge on the outlined dark button */
+.btn--ghost-light::after { display: none; }
