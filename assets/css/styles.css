@@ -1158,3 +1158,4 @@ body.menu-open .nav { position: fixed; }
   .vs__dots button.is-on { width: 24px; background: var(--caramel-2); }
 }
 @media (prefers-reduced-motion: reduce) { .vs__b { animation: none !important; } .vs__ph, .vs__row { transition: none; } }
+.vs__desk .vs__card { width: min(100%, calc((100svh - 190px) * .8), 460px); margin-inline: auto; }
