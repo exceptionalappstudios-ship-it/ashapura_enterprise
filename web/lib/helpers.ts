@@ -3,7 +3,12 @@ import { products, type Product } from './site';
 
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /** URL for a file in public/ or a page of the site */
-export const url = (p = '') => `${BASE}/${p.replace(/^\//, '')}`;
+// Assets can come from another base (used by the preview build, which shares the live site's assets)
+const ASSETS = process.env.NEXT_PUBLIC_ASSET_BASE ?? BASE;
+export const url = (p = '') => {
+  const clean = p.replace(/^\//, '');
+  return `${clean.startsWith('assets/') ? ASSETS : BASE}/${clean}`;
+};
 
 const waNumber = config.WHATSAPP_NUMBER.replace(/\D/g, '');
 export const waUrl = (text = 'Hi AE Foods!') =>

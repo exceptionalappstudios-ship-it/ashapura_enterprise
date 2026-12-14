@@ -136,7 +136,7 @@ export default function BulkOrders() {
                   className={cx(
                     'reveal group relative isolate flex flex-col justify-end overflow-hidden rounded-xl p-[clamp(24px,3vw,40px)] [transition:opacity_.55s_var(--ease-brand),transform_.6s_var(--ease-brand),translate_.4s_var(--ease-brand)] hover:-translate-y-1',
                     w.wide && 'col-span-2 max-md:col-span-1',
-                    w.big ? 'row-span-2 min-h-[520px] bg-cocoa text-paper max-md:row-span-1 max-md:min-h-[420px]' : 'min-h-[250px] bg-cream text-ink',
+                    w.big ? 'row-span-2 min-h-[520px] bg-cocoa text-paper max-md:row-span-1 max-md:min-h-[420px]' : 'min-h-[250px] bg-cream text-ink max-md:min-h-0 max-md:pt-20',
                   )}
                 >
                   {w.big ? (
@@ -196,24 +196,24 @@ export default function BulkOrders() {
               <h2 className={h2}>Pick your <em>flavours.</em></h2>
               <p className={lead}>Tap a flavour to ask for its bulk price on WhatsApp.</p>
             </div>
-            <ul className="grid grid-cols-4 gap-[18px] max-[1100px]:grid-cols-2 max-sm:grid-cols-1">
+            <ul className="grid grid-cols-4 gap-[18px] max-[1100px]:grid-cols-2 max-sm:gap-2.5">
               {products.map((p, i) => (
                 <li
                   key={p.slug}
-                  className="reveal group relative isolate flex flex-col overflow-hidden rounded-xl px-6 pt-6 pb-7 [transition:opacity_.55s_var(--ease-brand),transform_.6s_var(--ease-brand),translate_.4s_var(--ease-brand),box-shadow_.4s] hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(42,22,16,.6)]"
+                  className="reveal group relative isolate flex flex-col overflow-hidden rounded-xl px-6 pt-6 pb-7 max-sm:rounded-[22px] max-sm:px-3.5 max-sm:pt-3 max-sm:pb-4 [transition:opacity_.55s_var(--ease-brand),transform_.6s_var(--ease-brand),translate_.4s_var(--ease-brand),box-shadow_.4s] hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(42,22,16,.6)]"
                   style={{ '--i': i, background: p.theme.bg, color: p.theme.ink } as React.CSSProperties}
                 >
-                  <div aria-hidden="true" className="relative mx-auto mb-4 h-[260px] w-full">
+                  <div aria-hidden="true" className="relative mx-auto mb-4 h-[260px] w-full max-sm:mb-2 max-sm:h-[170px]">
                     <span className="absolute top-1/2 left-1/2 aspect-square w-[78%] -translate-1/2 rounded-full opacity-60 blur-[6px]" style={{ background: `radial-gradient(circle, ${p.theme.glow}, transparent 68%)` }} />
                     <Pouch p={p} alt="" sizes="200px" className="absolute top-1/2 left-1/2 h-[92%] w-auto -translate-1/2 object-contain drop-shadow-[0_22px_24px_rgba(42,22,16,.35)] transition-transform duration-500 ease-brand group-hover:-rotate-4 group-hover:scale-[1.04]" />
                   </div>
-                  <p className="text-[.78rem] font-extrabold tracking-[.14em] uppercase opacity-70">{p.serve}</p>
-                  <h3 className="mt-1 text-[clamp(1.8rem,2.2vw,2.2rem)] leading-none uppercase">{p.short}</h3>
-                  <p className="mt-2 mb-5 text-[.95rem] font-semibold opacity-80">{p.tagline}</p>
+                  <p className="text-[.78rem] font-extrabold tracking-[.14em] uppercase opacity-70 max-sm:text-[.66rem]">{p.serve}</p>
+                  <h3 className="mt-1 text-[clamp(1.8rem,2.2vw,2.2rem)] leading-none uppercase max-sm:text-[1.45rem]">{p.short}</h3>
+                  <p className="mt-2 mb-5 text-[.95rem] font-semibold opacity-80 max-sm:mb-3 max-sm:text-[.82rem] max-sm:leading-snug">{p.tagline}</p>
                   <a
                     {...wa(flavourMsg(p.name), 'bulk_whatsapp', p.short)}
                     data-btn
-                    className="group/b mt-auto inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-5 font-bold text-paper transition-[translate,filter] duration-300 ease-brand hover:-translate-y-0.5 hover:brightness-110"
+                    className="group/b mt-auto inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-5 font-bold max-sm:min-h-11 max-sm:gap-1.5 max-sm:px-2 max-sm:text-[.86rem] text-paper transition-[translate,filter] duration-300 ease-brand hover:-translate-y-0.5 hover:brightness-110"
                     style={{ background: p.theme.ink }}
                   >
                     <Icon name="wa" /> Ask bulk price
