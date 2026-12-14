@@ -4,4 +4,4 @@
 :HL["/ashapura_enterprise/assets/img/logo-160.webp","image"]
 :HL["/ashapura_enterprise/assets/img/products/cold-coco-900.webp","image",{"imageSrcSet":"/ashapura_enterprise/assets/img/products/cold-coco-360.webp 360w, /ashapura_enterprise/assets/img/products/cold-coco-480.webp 480w, /ashapura_enterprise/assets/img/products/cold-coco-640.webp 640w, /ashapura_enterprise/assets/img/products/cold-coco-900.webp 900w","imageSizes":"(max-width: 900px) 220px, 380px","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"O4FmMpulGbM9cZeN5MALa","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"GbH7ziN2X0M-gjl44jR-7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
