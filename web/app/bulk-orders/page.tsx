@@ -32,12 +32,12 @@ const wa = (text: string, track = 'bulk_whatsapp', item?: string) => ({
   href: waUrl(text), target: '_blank', rel: 'noopener', 'data-track': track, ...(item ? { 'data-track-item': item } : {}),
 });
 
-// Photos from Pexels (free licence): cafe 15452125, hotels 7258844, restaurants 14590691, counters 27349280
+// Photos from Pexels (free licence): cafe 15452125, hotels 7258844, restaurants 14590691, counters 39325513
 const WHO: { t: string; d: string; img: string; w: [number, number]; h: number; big?: boolean; wide?: boolean }[] = [
   { t: 'Cafés', d: 'Thick shakes and frappes on the menu, made the same way by whoever is on shift.', img: 'cafe', w: [700, 1400], h: 2104, big: true },
   { t: 'Hotels', d: 'Room service and banquet shakes without a separate dessert prep.', img: 'hotels', w: [600, 1200], h: 1800 },
   { t: 'Restaurants', d: 'Add a shake and frappe section with no new equipment beyond a blender.', img: 'restaurants', w: [600, 1200], h: 800 },
-  { t: 'Shake counters', d: 'Quick, consistent glasses for a busy counter, from the first order of the day to the last.', img: 'counters', w: [600, 1200], h: 1691, wide: true },
+  { t: 'Shake counters', d: 'Quick, consistent glasses for a busy counter, from the first order of the day to the last.', img: 'counters', w: [600, 1200], h: 800, wide: true },
 ];
 
 const FIXES: [string, string, string][] = [
@@ -142,7 +142,7 @@ export default function BulkOrders() {
                   )}
                 >
                   <div aria-hidden="true" className="absolute inset-0 -z-10">
-                    <img src={url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} srcSet={`${url(`assets/img/bulk/${w.img}-${w.w[0]}.webp`)} ${w.w[0]}w, ${url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} ${w.w[1]}w`} sizes={w.wide ? '(max-width: 768px) 100vw, 840px' : '(max-width: 768px) 100vw, 420px'} width={w.w[1]} height={w.h} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.04]" />
+                    <img src={url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} srcSet={`${url(`assets/img/bulk/${w.img}-${w.w[0]}.webp`)} ${w.w[0]}w, ${url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} ${w.w[1]}w`} sizes={w.wide ? '(max-width: 768px) 100vw, 840px' : '(max-width: 768px) 100vw, 420px'} width={w.w[1]} height={w.h} alt="" loading="lazy" decoding="async" className={cx("size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.04]", w.img === "counters" && "object-[50%_62%]")} />
                     <span className={cx('absolute inset-0', w.big ? 'bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.55)_40%,rgba(27,13,8,0)_70%)]' : 'bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.6)_55%,rgba(27,13,8,.15)_100%)]')} />
                   </div>
                   <h3 className={cx('uppercase', w.big ? 'text-[clamp(3rem,5vw,4.4rem)] text-caramel-2' : 'text-[clamp(2rem,2.6vw,2.5rem)] text-paper')}>{w.t}</h3>
