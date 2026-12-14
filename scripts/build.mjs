@@ -302,9 +302,8 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   <div class="hb__glow" aria-hidden="true"></div>
   <div class="wrap hb__in">
     <div class="hb__stage">
-      <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${r}assets/img/hero/burst.mp4"></video>
-      <div class="hb__pack">${pouch(r, p0, { cls: 'hb__pouch', eager: true, sizes: '(max-width: 900px) 220px, 380px', alt: 'AE Foods Instant Cold Coco premix pouch' })}</div>
-      ${products.slice(1).map((p, i) => `<button type="button" class="hb__side hb__side--${i + 1}" data-hb-side aria-label="Show ${esc(p.name)}"><img data-src="${img(r, p.slug, 480)}" data-srcset="${srcset(r, p.slug)}" sizes="(max-width: 900px) 160px, 260px" width="900" height="${Math.round(900 * 1511 / 990)}" alt="AE Foods Instant ${esc(p.name)} pouch" decoding="async"></button>`).join('')}
+      <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${r}assets/img/hero/powder.mp4"></video>
+      <div class="hb__row">${['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate'].map((slug, i) => { const p = products.find((x) => x.slug === slug); const alt = `AE Foods Instant ${esc(p.name)} premix pouch`; const im = slug === 'cold-coco' ? pouch(r, p, { eager: true, sizes: '(max-width: 900px) 120px, 210px', alt }) : `<img data-src="${img(r, p.slug, 480)}" data-srcset="${srcset(r, p.slug)}" sizes="(max-width: 900px) 120px, 210px" width="900" height="${Math.round(900 * 1511 / 990)}" alt="${alt}" decoding="async">`; return `<a class="hb__p hb__p--${i}" href="${r}products/${slug}/">${im}</a>`; }).join('')}</div>
     </div>
     <div class="hb__copy">
       <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
