@@ -1,4 +1,4 @@
-:HL["/ashapura_enterprise/next-preview/_next/static/chunks/40c2k-z9_69hc.css","style"]
+:HL["/ashapura_enterprise/next-preview/_next/static/chunks/1-s3-zyyswbab.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"vrbChEyQPICdYZaTPc2mQ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"E6Mk2952Jl1xjnlrQB5Qi","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

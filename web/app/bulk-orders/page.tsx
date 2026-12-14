@@ -140,12 +140,10 @@ export default function BulkOrders() {
                   )}
                 >
                   {w.big ? (
-                    <div aria-hidden="true" className="absolute inset-x-0 top-[6%] -z-10 flex h-[58%] justify-center">
-                      {products.map((p, j) => (
-                        <div key={p.slug} className="-mx-[5%] h-full origin-bottom transition-transform duration-500 ease-brand" style={{ transform: `rotate(${(j - 1.5) * 9}deg) translateY(${Math.abs(j - 1.5) * 14}px)` }}>
-                          <Pouch p={p} alt="" sizes="180px" className="h-full w-auto object-contain drop-shadow-[0_20px_24px_rgba(0,0,0,.5)]" />
-                        </div>
-                      ))}
+                    <div aria-hidden="true" className="absolute inset-0 -z-10">
+                      {/* Pexels photo 15452125 (free to use, Pexels licence) */}
+                      <img src={url('assets/img/bulk/cafe-1400.webp')} srcSet={`${url('assets/img/bulk/cafe-700.webp')} 700w, ${url('assets/img/bulk/cafe-1400.webp')} 1400w`} sizes="(max-width: 768px) 100vw, 420px" width={1400} height={2104} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.04]" />
+                      <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.55)_40%,rgba(27,13,8,0)_70%)]" />
                     </div>
                   ) : (
                     <Icon name={['store', 'whisk', 'bolt'][i - 1]} className="absolute top-7 right-7 size-9 text-caramel transition-transform duration-500 ease-brand group-hover:-rotate-12" />
@@ -162,8 +160,8 @@ export default function BulkOrders() {
         <section className={cx(section, darkGlow, 'relative overflow-hidden text-cream')}>
           <div className="wrap grid grid-cols-[.9fr_1.1fr] items-center gap-[clamp(30px,5vw,80px)] max-md:grid-cols-1">
             <div className="reveal relative aspect-[4/5] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.7)] max-md:aspect-[4/3]">
-              <img src={url('assets/img/scenes/hero-splash-800.webp')} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-              <TasteVideo src={url('assets/img/scenes/hero-loop.mp4')} className="absolute inset-0 size-full object-cover" />
+              <img src={url('assets/img/scenes/hero-splash-800.webp')} alt="" loading="lazy" decoding="async" className={splash} />
+              <TasteVideo src={url('assets/img/scenes/hero-loop.mp4')} className={splash} />
               <span className="absolute bottom-5 left-5 rounded-full bg-caramel-2 px-4 py-2 font-display text-[1.2rem] tracking-[.04em] text-cocoa-2 uppercase">Thick, every glass</span>
             </div>
             <div>
@@ -326,4 +324,6 @@ export default function BulkOrders() {
   );
 }
 
+// the glass sits at about 77% across the 16:9 splash clip; keep it whole in the 4:5 frame
+const splash = 'absolute inset-0 size-full object-cover object-[94%_50%] max-md:object-[85%_50%]';
 const heroMedia = 'absolute inset-0 size-full object-cover object-[45%_50%] max-md:object-[30%_50%]';
