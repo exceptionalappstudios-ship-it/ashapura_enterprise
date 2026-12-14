@@ -158,9 +158,9 @@ export default function Home() {
                   <ul className="flex flex-wrap gap-2.5">
                     {partners.map((pt) => (
                       <li key={pt.name}>
-                        <a href={pt.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-paper/22 px-4 py-2.5 font-display text-[1.15rem] tracking-[.02em] text-paper uppercase transition-colors duration-300 hover:border-caramel hover:bg-caramel hover:text-cocoa">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-paper/22 px-4 py-2.5 font-display text-[1.15rem] tracking-[.02em] text-paper uppercase">
                           {pt.logo && <PartnerMark pt={pt} className="-ml-1.5 size-7" />}{pt.name}
-                        </a>
+                        </span>
                       </li>
                     ))}
                   </ul>
