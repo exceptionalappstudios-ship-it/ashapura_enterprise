@@ -64,7 +64,7 @@ const FAQS: [string, string][] = [
   ['What is the price for bulk orders?', 'Bulk prices depend on the flavours and quantity you need, so we share them on WhatsApp. Send us a message and we will reply with your price.'],
   ['Is there a minimum order?', 'Yes. We share the minimum order on WhatsApp along with your price.'],
   ['Do you deliver to my city?', 'Tell us your city on WhatsApp and we will confirm delivery for your area.'],
-  ['Can I try it before ordering in bulk?', 'Yes. Order a 100 gm trial pack of any flavour for ₹79 and try it with your own milk and blender.'],
+  ['Can I try it before ordering in bulk?', 'Yes. Order a 100 gm trial pack of any flavour for ₹69 and try it with your own milk and blender.'],
   ['Do my staff need training?', 'No. Add milk and ice, add the premix and blend. New staff can learn it in minutes.'],
   ['Which flavours can I order in bulk?', 'All four: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.'],
 ];
@@ -280,9 +280,9 @@ export default function BulkOrders() {
             </div>
             <div>
               <h2 className="text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[.95]">Not sure yet? Try it first.</h2>
-              <p className="mt-2 max-w-[52ch] text-[1.08rem] font-semibold text-cocoa-2/80">Order a 100 gm trial pack of any flavour for ₹79, make a few glasses at your counter, then decide.</p>
+              <p className="mt-2 max-w-[52ch] text-[1.08rem] font-semibold text-cocoa-2/80">Order a 100 gm trial pack of any flavour for ₹69, make a few glasses at your counter, then decide.</p>
             </div>
-            <ButtonLink variant="ink" size="lg" className="max-md:w-full" {...wa(trialText(), 'sample_whatsapp')}>Order trial pack at just ₹79 <Icon name="arrow" /></ButtonLink>
+            <ButtonLink variant="ink" size="lg" className="max-md:w-full" {...wa(trialText(), 'sample_whatsapp')}>Order trial pack at just ₹69 <Icon name="arrow" /></ButtonLink>
           </div>
         </section>
 

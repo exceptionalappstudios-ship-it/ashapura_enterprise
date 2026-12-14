@@ -48,7 +48,7 @@ export default function MobileMenu({ home = true }: { home?: boolean }) {
           </nav>
           <div className="mt-auto grid gap-3">
             <a className={btn('caramel', 'lg')} data-btn href={waUrl(trialText())} target="_blank" rel="noopener" onClick={close} data-track="sample_whatsapp">
-              Order trial pack at just ₹79
+              Order trial pack at just ₹69
             </a>
             <a className={btn('ghostLight', 'lg')} data-btn href={url('bulk-orders/')}>Bulk enquiry</a>
           </div>

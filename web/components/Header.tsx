@@ -24,7 +24,7 @@ export default function Header({ home = true }: { home?: boolean }) {
           </nav>
           <div className="flex items-center gap-1.5">
             <a className={btn('caramel', 'sm', 'max-sm:hidden')} data-btn href={waUrl(trialText())} target="_blank" rel="noopener" data-track="sample_whatsapp">
-              <span>Trial pack ₹79</span>
+              <span>Trial pack ₹69</span>
             </a>
             <MobileMenu home={home} />
           </div>

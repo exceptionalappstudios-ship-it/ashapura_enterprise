@@ -71,7 +71,7 @@ export default function Home() {
               </p>
               <div className="-mx-12 mt-[30px] -mb-12 flex flex-wrap gap-3 px-12 pb-12 max-md:mt-[18px] max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.12rem]" {...wa(trialText())} data-track="sample_whatsapp">
-                  <span>Order trial pack at just ₹79</span>
+                  <span>Order trial pack at just ₹69</span>
                   <Icon name="arrow" className="ml-1 size-5 transition-transform duration-300 ease-brand group-hover:translate-x-1" />
                 </ButtonLink>
                 <ButtonLink variant="ghostLight" size="lg" href="#flavours" className="max-md:w-full max-md:py-3.5 max-md:text-base">Explore flavours</ButtonLink>
@@ -96,7 +96,7 @@ export default function Home() {
             href: url(`products/${p.slug}/`),
             meta: (
               <>
-                {p.packSizes.length ? p.packSizes.join(' · ') : <span className="tbc text-inherit!">Pack size to be confirmed</span>} · <span>{priceLabel(p.slug)}</span> · Trial pack 100 gm, ₹79
+                {p.packSizes.length ? p.packSizes.join(' · ') : <span className="tbc text-inherit!">Pack size to be confirmed</span>} · <span>{priceLabel(p.slug)}</span> · Trial pack 100 gm, ₹69
               </>
             ),
             orderHref: waUrl(orderText(p.name, p.packSizes[0])),

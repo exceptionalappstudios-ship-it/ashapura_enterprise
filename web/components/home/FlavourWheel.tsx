@@ -123,7 +123,7 @@ export default function FlavourWheel({ items, head }: { items: WheelItem[]; head
                 tabIndex={i === cur ? undefined : -1}
                 className={btn('line', 'lg', 'text-(--fink)! hover:border-(--fink)! hover:bg-(--fink)! hover:text-(--fbg)! max-fw:w-full')}
               >
-                Order trial pack at just ₹79
+                Order trial pack at just ₹69
               </a>
             </div>
           </div>

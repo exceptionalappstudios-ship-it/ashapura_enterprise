@@ -14,7 +14,7 @@ const waNumber = config.WHATSAPP_NUMBER.replace(/\D/g, '');
 export const waUrl = (text = 'Hi AE Foods!') =>
   waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
 export const trialText = (flavour?: string) =>
-  `Hi AE Foods, I'd like to order the 100 gm trial pack (₹79)${flavour ? ` of ${flavour}` : ''}. Please share the details.`;
+  `Hi AE Foods, I'd like to order the 100 gm trial pack (₹69)${flavour ? ` of ${flavour}` : ''}. Please share the details.`;
 export const orderText = (name: string, size?: string) =>
   `Hi AE Foods, I'd like to order ${name}${size ? ` (${size})` : ''}. Please share the price and delivery details.`;
 
