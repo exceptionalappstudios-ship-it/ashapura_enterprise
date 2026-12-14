@@ -456,7 +456,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
         <li>${icon('check')} New staff learn it in minutes</li>
         <li>${icon('check')} Bulk supply for cafés and distributors</li>
       </ul>
-      ${partners.length ? `<div class="aud2__served"><p>Already served at</p><ul>${partners.map((pt) => `<li><a href="${esc(pt.url)}" target="_blank" rel="noopener">${esc(pt.name)}</a></li>`).join('')}</ul></div>` : ''}
+      ${partners.length ? `<div class="aud2__served"><p>Already served at</p><ul>${partners.map((pt) => `<li><a href="${esc(pt.url)}" target="_blank" rel="noopener">${pt.logo ? `<img src="${r}${pt.logo}-160.webp" width="28" height="28" alt="" loading="lazy" decoding="async">` : ''}${esc(pt.name)}</a></li>`).join('')}</ul></div>` : ''}
     </article>
   </div>
 </section>
@@ -538,7 +538,7 @@ ${partners.length ? `
     <ul class="partners__grid">
       ${partners.map((pt, i) => `<li class="pcafe reveal" style="--i:${i}">
         <a href="${esc(pt.url)}" target="_blank" rel="noopener">
-          <span class="pcafe__mark" aria-hidden="true">${pt.logo ? `<img src="${r}${pt.logo}" alt="" loading="lazy">` : esc(pt.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2))}</span>
+          <span class="pcafe__mark" aria-hidden="true">${pt.logo ? `<img src="${r}${pt.logo}-160.webp" srcset="${r}${pt.logo}-160.webp 1x, ${r}${pt.logo}-320.webp 2x" width="160" height="160" alt="" loading="lazy" decoding="async">` : esc(pt.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2))}</span>
           <span class="pcafe__name">${esc(pt.name)}</span>
           <span class="pcafe__via">View on ${esc(pt.via)} ${icon('arrow')}</span>
         </a>
