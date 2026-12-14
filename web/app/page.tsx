@@ -54,7 +54,7 @@ export default function Home() {
         {/* ---------- Hero: pack in front of a short chocolate burst ---------- */}
         <section data-hb aria-label="AE Foods Cold Coco" className="group/hb relative isolate grid min-h-screen min-h-svh overflow-hidden bg-cocoa-2 text-paper max-md:min-h-0">
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,rgba(227,168,108,.32),transparent_70%),radial-gradient(50%_45%_at_70%_55%,rgba(110,60,30,.35),transparent_75%)]" />
-          <div className="wrap grid grid-cols-2 items-center gap-[30px] pt-[calc(var(--nav-h)+10px)] pb-10 max-md:grid-cols-1 max-md:content-start max-md:gap-1.5 max-md:pt-[calc(var(--nav-h)-6px)] max-md:pb-[44px]">
+          <div className="wrap grid grid-cols-[.9fr_1.1fr] items-center gap-[30px] pt-[calc(var(--nav-h)+10px)] pb-10 max-md:grid-cols-1 max-md:content-start max-md:gap-1.5 max-md:pt-[calc(var(--nav-h)-6px)] max-md:pb-[44px]">
             <div className="relative h-[min(78svh,700px)] [container-type:size] max-md:h-[52svh] max-md:max-h-[470px]">
               <HeroLine
                 video={url('assets/img/hero/powder.mp4')}
@@ -64,7 +64,7 @@ export default function Home() {
                 })}
               />
             </div>
-            <div className="enter -order-1 max-w-[600px] max-md:order-none max-md:mx-auto max-md:text-center">
+            <div className="enter relative z-2 -order-1 max-w-[600px] max-md:order-none max-md:mx-auto max-md:text-center">
               <p className={cx(kickerLight, 'max-md:hidden')}>AE Foods · Instant shake premix</p>
               <h1 className="mt-2 mb-[22px] text-[clamp(2.8rem,6.2vw,5.6rem)] leading-none max-md:mb-1 max-md:text-[clamp(2.4rem,11vw,3.4rem)] [&_em]:text-caramel-2">
                 Café-style shakes,<br /><em>ready in minutes.</em>

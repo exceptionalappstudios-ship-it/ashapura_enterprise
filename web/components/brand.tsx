@@ -45,9 +45,9 @@ const variants = {
   wa: `${glow} bg-wa text-[#07361a] shadow-[0_14px_28px_-14px_rgba(37,211,102,.8)]`,
   // bright yellow primary CTA with a pulse, and a light sheen on hover
   pop:
-    'bg-pop text-cocoa-2 font-extrabold! shadow-[0_0_0_0_rgba(246,196,49,.55),0_16px_36px_-12px_rgba(246,196,49,.75)] animate-pop-pulse hover:bg-[#ffd34d] ' +
+    'pop-glow isolation-auto! bg-pop text-cocoa-2 font-extrabold! hover:bg-[#ffd34d] after:z-0 ' +
     // the sheen moves its background, not itself, so the button needs no overflow clip and Safari keeps the whole glow
-    'overflow-visible after:rounded-[inherit] after:bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,.55)_50%,transparent_60%)] after:bg-no-repeat after:bg-size-[250%_100%] after:bg-position-[150%_0] after:animate-pop-sheen after:pointer-events-none motion-reduce:animate-none motion-reduce:after:animate-none',
+    'overflow-visible! after:rounded-[inherit] after:bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,.55)_50%,transparent_60%)] after:bg-no-repeat after:bg-size-[250%_100%] after:bg-position-[150%_0] after:animate-pop-sheen after:pointer-events-none motion-reduce:animate-none motion-reduce:after:animate-none',
 };
 export type BtnVariant = keyof typeof variants;
 export const btn = (variant: BtnVariant, size: keyof typeof sizes = 'md', extra?: string) => cx(base, sizes[size], variants[variant], extra);
