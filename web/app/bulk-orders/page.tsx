@@ -11,6 +11,7 @@ import TasteVideo from '@/components/home/TasteVideo';
 import FaqList from '@/components/home/FaqList';
 import FinalPouches from '@/components/home/FinalPouches';
 import Partners from '@/components/Partners';
+import ProblemsFixed from '@/components/bulk/ProblemsFixed';
 
 const title = 'Bulk Shake Premix for Cafés, Hotels & Restaurants | AE Foods';
 const description =
@@ -121,6 +122,18 @@ export default function BulkOrders() {
         {/* ---------- 2. Ribbon ---------- */}
         <Ribbon words="Cafés ✦ Hotels ✦ Restaurants ✦ Shake counters ✦ Caterers ✦ " />
 
+        {/* ---------- 3. Four problems we fixed (before / after glasses) ---------- */}
+        <section className={cx(section, darkGlow, 'relative text-cream')}>
+          <div className="wrap">
+            <div className={cx(head, 'reveal mx-auto text-center [&>p]:mx-auto')}>
+              <p className={kickerLight}>Why cafés switch to AE Foods</p>
+              <h2 className={cx(h2Light, 'text-cream!')}>4 problems<br /><em>we fixed.</em></h2>
+              <p className={leadLight}>On the left, the usual café shake. On the right, the same shake made with AE Foods premix.</p>
+            </div>
+            <ProblemsFixed fixes={FIXES.map(([before, title, line], i) => ({ before, title, line, img: url(`assets/img/bulk/vs-${i + 1}`), alt: `${title.replace('.', '')}: a usual shake next to one made with AE Foods premix` }))} />
+          </div>
+        </section>
+
         {/* ---------- 3. Who it's for ---------- */}
         <section className={cx(section, 'bg-paper pt-[clamp(90px,11vw,150px)]')}>
           <div className="wrap">
@@ -150,36 +163,6 @@ export default function BulkOrders() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* ---------- 4. Why cafés switch (video) ---------- */}
-        <section className={cx(section, darkGlow, 'relative overflow-hidden text-cream')}>
-          <div className="wrap grid grid-cols-[.9fr_1.1fr] items-center gap-[clamp(30px,5vw,80px)] max-md:grid-cols-1">
-            <div className="reveal relative aspect-[4/5] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.7)] max-md:mx-auto max-md:w-[min(340px,84vw)]">
-              <img src={url('assets/img/bulk/splash-poster.webp')} alt="" loading="lazy" decoding="async" className={splash} />
-              <TasteVideo src={url('assets/img/bulk/splash.mp4')} className={splash} />
-              <span className="absolute bottom-5 left-5 rounded-full bg-caramel-2 px-4 py-2 font-display text-[1.2rem] tracking-[.04em] text-cocoa-2 uppercase">Thick, every glass</span>
-            </div>
-            <div>
-              <div className={cx(head, 'reveal')}>
-                <p className={kickerLight}>Why cafés switch to AE Foods</p>
-                <h2 className={cx(h2Light, 'text-cream!')}>The problems<br /><em>we fixed.</em></h2>
-              </div>
-              <ol className="grid gap-3">
-                {FIXES.map(([before, t, line], i) => (
-                  <li key={t} className="reveal grid grid-cols-[auto_1fr_auto] items-center gap-[18px] rounded-[22px] border border-paper/10 bg-paper/5 px-[22px] py-[18px] max-sm:gap-3.5 max-sm:px-4" style={{ '--i': i } as React.CSSProperties}>
-                    <span className={cx(stepNum, 'min-w-[2ch] text-[2.4rem] max-sm:text-[1.9rem]')}>0{i + 1}</span>
-                    <div className="min-w-0">
-                      <p className="mb-1! text-[.86rem] text-[rgba(247,239,230,.5)]"><s className="decoration-[rgba(227,120,100,.85)] decoration-2">{before}</s></p>
-                      <h3 className="text-[clamp(1.45rem,2vw,1.9rem)] leading-none text-cream uppercase max-sm:text-[1.35rem]">{t}</h3>
-                      <p className="mt-1.5 text-[.95rem] font-semibold text-[rgba(247,239,230,.72)]">{line}</p>
-                    </div>
-                    <span className="grid size-[38px] place-items-center rounded-full bg-caramel-2 text-cocoa-2 max-sm:size-[30px]"><Icon name="check" className="size-[18px]" /></span>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </section>
 
@@ -321,6 +304,4 @@ export default function BulkOrders() {
   );
 }
 
-// splash.mp4 is cropped from the home page clip so the glass sits in the middle of the 4:5 frame
-const splash = 'absolute inset-0 size-full object-cover object-center';
 const heroMedia = 'absolute inset-0 size-full object-cover object-[45%_50%] max-md:object-[30%_50%]';
