@@ -72,7 +72,7 @@ export default function ProblemsFixed({ fixes }: { fixes: Fix[] }) {
       {/* desktop */}
       <div className="grid grid-cols-[minmax(0,.95fr)_1.05fr] items-center gap-[clamp(30px,5vw,80px)] max-md:hidden">
         <div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.75)]">
+          <div className="relative mx-auto aspect-[4/5] w-[min(100%,calc((100svh-190px)*.8),460px)] overflow-hidden rounded-xl bg-cocoa-2 shadow-[0_40px_80px_-36px_rgba(0,0,0,.75)]">
             {fixes.map((f, i) => (
               <div key={f.img} aria-hidden={i !== on} className={`absolute inset-0 transition-[opacity,scale] duration-500 ease-brand ${i === on ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'}`}>
                 <Photo f={f} eager={i === 0} />
