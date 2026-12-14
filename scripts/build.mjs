@@ -480,37 +480,32 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   </div>
 </section>
 
-<section class="section fixes" id="why-ae-foods">
-  <div class="wrap fixes__in">
-    <div class="fixes__visual reveal" aria-hidden="true">
-      <span class="fixes__glow"></span>
-      ${pouch(r, products.find((p) => p.slug === 'coffee-frappe'), { cls: 'fixes__pouch', sizes: '(max-width: 700px) 40vw, 260px', alt: '' })}
-      ${glass(r, products.find((p) => p.slug === 'coffee-frappe'), { cls: 'fixes__glass', sizes: '(max-width: 700px) 45vw, 340px' })}
-      <span class="fixes__tag fixes__tag--a">Thick</span>
-      <span class="fixes__tag fixes__tag--b">Smooth</span>
+<section class="section fixes vs" id="why-ae-foods">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <p class="kicker kicker--light">Why cafés switch to AE Foods</p>
+      <h2 class="h2 h2--light">4 problems<br><em>we fixed.</em></h2>
+      <p class="lead lead--light">On the left, the usual café shake. On the right, the same shake made with AE Foods premix.</p>
     </div>
-    <div class="fixes__body">
-      <div class="head fixes__head reveal">
-        <p class="kicker">Why cafés switch to AE Foods</p>
-        <h2 class="h2">The problems<br><em>we fixed.</em></h2>
-      </div>
-      <ol class="fixes__list">
-        ${[
-          ['Thin, watery coffee shakes', 'Thick, every time.', 'A proper café style thick shake.'],
-          ['Milk, ice and coffee splitting', 'Stays mixed.', 'Smooth from the first sip to the last.'],
-          ['An extra scoop of ice cream', 'No ice cream needed.', 'Creamy on its own.'],
-          ['Shakes loaded with sugar', 'Sweetened naturally.', 'Jaggery powder or monk fruit instead of sugar.'],
-        ].map(([before, title, line], i) => `<li class="fix reveal" style="--i:${i}">
-          <span class="fix__n">0${i + 1}</span>
-          <div class="fix__txt">
-            <p class="fix__before"><s>${before}</s></p>
-            <h3>${title}</h3>
-            <p class="fix__line">${line}</p>
-          </div>
-          <span class="fix__ok">${icon('check')}</span>
-        </li>`).join('')}
-      </ol>
+    ${(() => {
+      const F = [
+        ['Thin, watery coffee shakes', 'Thick, every time.', 'A proper café style thick shake.'],
+        ['Milk, ice and coffee splitting', 'Stays mixed.', 'Smooth from the first sip to the last.'],
+        ['An extra scoop of ice cream', 'No ice cream needed.', 'Creamy on its own.'],
+        ['Shakes loaded with sugar', 'Sweetened naturally.', 'Jaggery powder or monk fruit instead of sugar.'],
+      ];
+      const img = (i, eager) => `<img src="${r}assets/img/bulk/vs-${i + 1}-896.webp" srcset="${r}assets/img/bulk/vs-${i + 1}-448.webp 448w, ${r}assets/img/bulk/vs-${i + 1}-896.webp 896w" sizes="(max-width: 768px) 84vw, 520px" width="896" height="1120" alt="${F[i][1].replace('.', '')}: a usual shake next to one made with AE Foods premix"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+      const badges = `<span class="vs__b vs__b--x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="vs__b vs__b--ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="vs__pill">Usual shake</span><span class="vs__pill vs__pill--ae"><img src="${r}assets/img/logo-160.webp" width="28" height="28" alt="" loading="lazy" decoding="async">Made with AE Foods</span>`;
+      const tick = `<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+      return `<div class="vs__desk" data-vs>
+      <div class="vs__card">${F.map((_, i) => `<div class="vs__ph${i === 0 ? ' is-on' : ''}"${i ? ' aria-hidden="true"' : ''}>${img(i, i === 0)}</div>`).join('')}<div class="vs__badges is-pop">${badges}</div></div>
+      <ol class="vs__list">${F.map(([before, title, line], i) => `<li><button type="button" class="vs__row${i === 0 ? ' is-on' : ''}" aria-pressed="${i === 0}"><span class="vs__n">0${i + 1}</span><span class="vs__t"><span class="vs__before"><s>${before}</s></span><span class="vs__title">${title}</span><span class="vs__line">${line}</span></span><span class="vs__ok">${tick}</span></button></li>`).join('')}</ol>
     </div>
+    <div class="vs__phone" data-vs-phone>
+      <div class="vs__track">${F.map(([before, title, line], i) => `<article class="vs__slide"><div class="vs__card${i === 0 ? ' is-live' : ''}">${img(i, i === 0)}<div class="vs__badges">${badges}</div></div><p class="vs__before"><span class="vs__sn">0${i + 1}</span><s>${before}</s></p><h3 class="vs__title">${title}</h3><p class="vs__line">${line}</p></article>`).join('')}</div>
+      <div class="vs__dots">${F.map(([, title], i) => `<button type="button" class="${i === 0 ? 'is-on' : ''}" aria-label="Show ${title}"></button>`).join('')}</div>
+    </div>`;
+    })()}
   </div>
 </section>
 

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { url } from '@/lib/helpers';
 
 export type Fix = { before: string; title: string; line: string; img: string; alt: string };
 
@@ -8,11 +9,11 @@ const Badges = ({ k }: { k: number }) => (
     <span key={`x${k}`} aria-hidden="true" className="pf-badge absolute top-[6%] left-[6%] grid size-[clamp(36px,4.2vw,52px)] place-items-center rounded-full bg-[#d6402f] text-white shadow-[0_10px_24px_-8px_rgba(0,0,0,.7)]">
       <svg viewBox="0 0 24 24" className="size-[55%]"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
     </span>
-    <span key={`t${k}`} aria-hidden="true" className="pf-badge pf-badge--2 absolute top-[6%] right-[6%] grid size-[clamp(36px,4.2vw,52px)] place-items-center rounded-full bg-caramel-2 text-cocoa-2 shadow-[0_10px_24px_-8px_rgba(0,0,0,.7)]">
+    <span key={`t${k}`} aria-hidden="true" className="pf-badge pf-badge--2 absolute top-[6%] right-[6%] grid size-[clamp(36px,4.2vw,52px)] place-items-center rounded-full bg-[#22a447] text-white shadow-[0_10px_24px_-8px_rgba(0,0,0,.7)]">
       <svg viewBox="0 0 24 24" className="size-[55%]"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </span>
     <span className="absolute bottom-[5%] left-[5%] rounded-full bg-cocoa-2/80 px-3 py-1.5 text-[.78rem] font-bold text-paper/85 backdrop-blur-sm max-sm:text-[.68rem]">Usual shake</span>
-    <span className="absolute right-[5%] bottom-[5%] rounded-full bg-caramel-2 px-3 py-1.5 text-[.78rem] font-extrabold text-cocoa-2 max-sm:text-[.68rem]">Made with AE Foods</span>
+    <span className="absolute right-[5%] bottom-[5%] flex items-center gap-2 rounded-full bg-caramel-2 py-1 pr-3 pl-1 text-[.78rem] font-extrabold text-cocoa-2 max-sm:text-[.68rem]"><img src={url('assets/img/logo-160.webp')} width={28} height={28} alt="" className="size-7 rounded-full bg-cream max-sm:size-6" />Made with AE Foods</span>
   </>
 );
 
@@ -97,7 +98,7 @@ export default function ProblemsFixed({ fixes }: { fixes: Fix[] }) {
                   <span className="block font-display text-[clamp(1.45rem,2vw,1.9rem)] leading-none text-cream uppercase">{f.title}</span>
                   <span className="mt-1.5 block text-[.95rem] font-semibold text-[rgba(247,239,230,.72)]">{f.line}</span>
                 </span>
-                <span className={`grid size-[38px] place-items-center rounded-full transition-colors duration-500 ${i === on ? 'bg-caramel-2 text-cocoa-2' : 'bg-paper/10 text-paper/50'}`}>
+                <span className={`grid size-[38px] place-items-center rounded-full transition-colors duration-500 ${i === on ? 'bg-[#22a447] text-white' : 'bg-paper/10 text-paper/50'}`}>
                   <svg viewBox="0 0 24 24" className="size-[18px]"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </span>
               </button>

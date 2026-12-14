@@ -17,6 +17,7 @@ import FaqList from '@/components/home/FaqList';
 import FinalPouches from '@/components/home/FinalPouches';
 import Duo from '@/components/home/Duo';
 import Partners, { PartnerMark } from '@/components/Partners';
+import ProblemsFixed from '@/components/bulk/ProblemsFixed';
 
 const title = 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate';
 const description =
@@ -195,48 +196,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- The problems we fixed ---------- */}
+        {/* ---------- 4 problems we fixed ---------- */}
         <section
           id="why-ae-foods"
-          className={cx(
-            section,
-            'relative overflow-hidden bg-[radial-gradient(90%_70%_at_22%_40%,#4a2a1c_0%,var(--color-cocoa)_45%,var(--color-cocoa-2)_100%)] text-cream',
-            "before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(rgba(227,168,108,.09)_1px,transparent_1.5px)] before:bg-size-[22px_22px] before:[mask-image:linear-gradient(90deg,transparent,#000_60%)] before:content-['']",
-          )}
+          className={cx(section, 'relative bg-[radial-gradient(90%_70%_at_22%_40%,#4a2a1c_0%,var(--color-cocoa)_45%,var(--color-cocoa-2)_100%)] text-cream')}
         >
-          <div className="wrap relative grid grid-cols-[.9fr_1.1fr] items-center gap-[clamp(30px,5vw,80px)] max-md:grid-cols-1 max-md:gap-0">
-            <div aria-hidden="true" className="reveal relative h-[clamp(440px,46vw,620px)] max-md:mx-auto max-md:mt-2 max-md:-mb-2.5 max-md:h-[340px] max-md:w-full max-md:max-w-[420px] max-sm:h-[300px]">
-              <span className="absolute top-[52%] left-1/2 aspect-square w-[82%] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgba(227,168,108,.45),rgba(201,139,78,.12)_45%,transparent_70%)] blur-[10px]" />
-              <Pouch p={frappe} alt="" sizes="(max-width: 700px) 40vw, 260px" className="absolute bottom-[6%] left-[6%] h-auto w-[46%] animate-fix-float [transform:rotate(-8deg)] drop-shadow-[0_30px_40px_rgba(0,0,0,.55)] motion-reduce:animate-none" />
-              <Glass p={frappe} sizes="(max-width: 700px) 45vw, 340px" className="absolute right-[4%] bottom-[6%] h-auto w-[52%] animate-fix-float-late drop-shadow-[0_30px_40px_rgba(0,0,0,.55)] motion-reduce:animate-none" />
-              <span className={cx(tag, 'top-[12%] right-[8%] rotate-6 bg-caramel-2 max-md:top-[6%] max-md:right-[4%]')}>Thick</span>
-              <span className={cx(tag, 'top-[30%] left-[2%] -rotate-7 bg-cream max-md:top-[2%] max-md:left-[4%]')}>Smooth</span>
+          <div className="wrap">
+            <div className={cx(head, 'reveal mx-auto text-center [&>p]:mx-auto')}>
+              <p className={kickerLight}>Why cafés switch to AE Foods</p>
+              <h2 className={cx(h2Light, 'text-cream!')}>4 problems<br /><em>we fixed.</em></h2>
+              <p className={leadLight}>On the left, the usual café shake. On the right, the same shake made with AE Foods premix.</p>
             </div>
-            <div className="max-md:order-first">
-              <div className={cx(head, 'reveal')}>
-                <p className={kickerLight}>Why cafés switch to AE Foods</p>
-                <h2 className={cx(h2Light, 'text-cream!')}>The problems<br /><em>we fixed.</em></h2>
-              </div>
-              <ol className="mt-[34px] grid gap-3 max-md:mt-[26px]">
-                {FIXES.map(([before, t, line], i) => (
-                  <li
-                    key={t}
-                    className="reveal grid grid-cols-[auto_1fr_auto] items-center gap-[18px] rounded-[22px] border border-paper/10 bg-paper/5 px-[22px] py-[18px] backdrop-blur-[6px] [transition:opacity_.9s_var(--ease-brand),transform_1s_var(--ease-brand),background-color_.4s,border-color_.4s,translate_.5s_var(--ease-brand)] hover:translate-x-1.5 hover:border-[rgba(227,168,108,.45)] hover:bg-paper/9 max-sm:gap-3.5 max-sm:rounded-[18px] max-sm:px-4 max-sm:py-[15px]"
-                    style={{ '--i': i } as React.CSSProperties}
-                  >
-                    <span className="min-w-[2ch] font-display text-[2.4rem] leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-caramel-2)] max-sm:text-[1.9rem]">0{i + 1}</span>
-                    <div className="min-w-0">
-                      <p className="m-0! mb-1! text-[.86rem] text-[rgba(247,239,230,.5)]"><s className="decoration-[rgba(227,120,100,.85)] decoration-2">{before}</s></p>
-                      <h3 className="m-0 p-0 text-[clamp(1.45rem,2vw,1.9rem)] leading-none text-cream uppercase max-sm:text-[1.35rem]">{t}</h3>
-                      <p className="mt-1.5 mb-0 text-[.95rem] font-semibold text-[rgba(247,239,230,.72)] max-sm:text-[.88rem]">{line}</p>
-                    </div>
-                    <span className="grid size-[38px] place-items-center rounded-full bg-caramel-2 text-cocoa-2 max-sm:size-[30px]">
-                      <Icon name="check" className="size-[18px] max-sm:size-3.5" />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ProblemsFixed
+              fixes={FIXES.map(([before, title, line], i) => ({ before, title, line, img: url(`assets/img/bulk/vs-${i + 1}`), alt: `${title.replace('.', '')}: a usual shake next to one made with AE Foods premix` }))}
+            />
           </div>
         </section>
 
@@ -337,7 +310,6 @@ export default function Home() {
 const media = 'absolute inset-0 size-full object-cover object-[74%_0%] md:object-[88%_12%]';
 const panel = 'reveal relative isolate flex min-h-[520px] flex-col overflow-hidden rounded-xl p-[clamp(30px,4vw,56px)] max-md:min-h-0';
 const panelH3 = 'mb-[22px] max-w-[14ch] text-[clamp(2rem,3.2vw,2.9rem)] leading-[.98] uppercase';
-const tag = 'absolute rounded-full px-4 py-2 font-display text-[clamp(1rem,1.5vw,1.3rem)] tracking-[.04em] text-cocoa-2 uppercase shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)]';
 // three pouches fanned in the "For shake lovers" panel; they spread on hover
 const FAN = [
   'left-0 [transform:rotate(-14deg)_translateY(10px)] group-hover/aud:[transform:rotate(-18deg)_translate(-10px,0)]',
