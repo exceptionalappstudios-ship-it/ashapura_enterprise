@@ -1,7 +1,6 @@
-:HL["/ashapura_enterprise/next-preview/_next/static/chunks/3avdsodspzc45.css","style"]
+:HL["/ashapura_enterprise/next-preview/_next/static/chunks/0e_5rmnsbn032.css","style"]
 :HL["/ashapura_enterprise/next-preview/_next/static/media/anton_latin.p.2c_xnsc2yf3c2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/next-preview/_next/static/media/plus_jakarta_sans_latin.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/assets/img/logo-160.webp","image"]
-:HL["/ashapura_enterprise/assets/img/products/cold-coco-900.webp","image",{"imageSrcSet":"/ashapura_enterprise/assets/img/products/cold-coco-360.webp 360w, /ashapura_enterprise/assets/img/products/cold-coco-480.webp 480w, /ashapura_enterprise/assets/img/products/cold-coco-640.webp 640w, /ashapura_enterprise/assets/img/products/cold-coco-900.webp 900w","imageSizes":"(max-width: 900px) 220px, 380px","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"jc5lq6BAY-DSxrQbqtlDO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"6sRMfRDsN1F74HtlyT8CO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

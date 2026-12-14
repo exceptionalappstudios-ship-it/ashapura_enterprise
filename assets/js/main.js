@@ -829,48 +829,33 @@
   ['touchstart', 'scroll', 'click'].forEach((ev) => window.addEventListener(ev, once, { passive: true, once: true }));
 })();
 
-/* Hero: short chocolate burst plays once behind the pack, then holds */
-(() => {
-  const hb = document.querySelector('[data-hb]');
-  const v = hb && hb.querySelector('.hb__burst');
-  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const go = () => {
-    v.muted = true; v.playsInline = true; v.src = v.dataset.src; v.preload = 'auto';
-    v.addEventListener('playing', () => { v.classList.add('is-on'); hb.classList.add('is-burst'); }, { once: true });
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  };
-  // start right after first paint so the pack and text appear first
-  if (document.readyState === 'complete') setTimeout(go, 150); else addEventListener('load', () => setTimeout(go, 150), { once: true });
-  ['touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { if (v.paused && !v.ended && v.src) v.play().catch(() => {}); }, { passive: true, once: true }));
-})();
-
-/* Hero: load the other three packs after the page is ready, fan them out, tap to bring one to the front */
+/* Hero: four packs rise from behind into one line while a powder blast plays behind them */
 (() => {
   const hb = document.querySelector('[data-hb]');
   if (!hb) return;
-  const sides = [...hb.querySelectorAll('[data-hb-side]')];
-  const front = hb.querySelector('.hb__pouch');
-  const pack = hb.querySelector('.hb__pack');
-  if (!sides.length || !front) return;
+  const v = hb.querySelector('.hb__burst');
+  const lazy = [...hb.querySelectorAll('.hb__p img[data-src]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lined = false;
+  const line = () => { if (!lined) { lined = true; hb.classList.add('is-line'); } };
+  const blast = () => {
+    if (reduce || !v) return line();
+    v.muted = true; v.playsInline = true; v.src = v.dataset.src; v.preload = 'auto';
+    v.addEventListener('playing', () => { v.classList.add('is-on'); setTimeout(line, 120); }, { once: true });
+    v.addEventListener('error', line, { once: true });
+    const pr = v.play(); if (pr && pr.catch) pr.catch(line);
+    setTimeout(line, 2500);
+  };
   const start = () => {
-    let left = sides.length;
-    const done = () => { if (--left === 0) setTimeout(() => hb.classList.add('is-fan'), reduce ? 0 : 900); };
-    sides.forEach((b) => {
-      const im = b.querySelector('img');
+    let left = lazy.length;
+    if (!left) return blast();
+    const done = () => { if (--left === 0) blast(); };
+    lazy.forEach((im) => {
       im.addEventListener('load', done, { once: true });
       im.addEventListener('error', done, { once: true });
       im.srcset = im.dataset.srcset; im.src = im.dataset.src;
     });
   };
-  if (document.readyState === 'complete') setTimeout(start, 200); else addEventListener('load', () => setTimeout(start, 200), { once: true });
-  sides.forEach((b) => b.addEventListener('click', () => {
-    const im = b.querySelector('img');
-    const a = { src: front.currentSrc || front.src, srcset: front.srcset, alt: front.alt };
-    front.removeAttribute('fetchpriority');
-    front.srcset = im.srcset; front.src = im.currentSrc || im.src; front.alt = im.alt;
-    im.srcset = a.srcset; im.src = a.src; im.alt = a.alt;
-    b.setAttribute('aria-label', 'Show ' + a.alt.replace(/^AE Foods Instant |( premix)? pouch$/g, ''));
-    pack.classList.remove('is-swap'); void pack.offsetWidth; pack.classList.add('is-swap');
-  }));
+  if (document.readyState === 'complete') setTimeout(start, 150); else addEventListener('load', () => setTimeout(start, 150), { once: true });
+  ['touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { if (v && v.paused && !v.ended && v.src) v.play().catch(() => {}); }, { passive: true, once: true }));
 })();
