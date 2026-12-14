@@ -30,7 +30,7 @@ export default function Footer() {
             <li><a href={url('about/')}>About us</a></li>
             <li><a href={url('contact/')}>Contact us</a></li>
             <li><a href={url('bulk-orders/')}>Bulk orders</a></li>
-            <li><a href={url('bulk-orders/')}>Become a distributor</a></li>
+            <li><a href={url('distributor/')}>Become a distributor</a></li>
             <li><a href={url('blog/')}>Blog</a></li>
             <li><a href={url('#faq')}>FAQ</a></li>
           </ul>

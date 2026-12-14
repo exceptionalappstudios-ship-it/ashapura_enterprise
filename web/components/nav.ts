@@ -5,6 +5,7 @@ export const NAV: [string, string][] = [
   ['How it works', '#how-it-works'],
   ['For business', '#business'],
   ['Bulk orders', 'bulk-orders/'],
+  ['Distributor', 'distributor/'],
   ['FAQ', '#faq'],
   ['Blog', 'blog/'],
 ];

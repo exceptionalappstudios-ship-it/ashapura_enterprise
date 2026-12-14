@@ -56,6 +56,7 @@ const NAV = [
   ['How it works', '#how-it-works'],
   ['For business', '#business'],
   ['Bulk orders', 'bulk-orders/'],
+  ['Distributor', 'distributor/'],
   ['FAQ', '#faq'],
   ['Blog', 'blog/'],
 ];
@@ -120,7 +121,7 @@ function footer(r) {
         <li><a href="${r}about/">About us</a></li>
         <li><a href="${r}contact/">Contact us</a></li>
         <li><a href="${r}bulk-orders/">Bulk orders</a></li>
-        <li><a href="${r}bulk-orders/">Become a distributor</a></li>
+        <li><a href="${r}distributor/">Become a distributor</a></li>
         <li><a href="${r}blog/">Blog</a></li>
         <li><a href="${r}#faq">FAQ</a></li>
       </ul>
@@ -547,7 +548,7 @@ ${partners.length ? `
       <h2 class="h2">From the <em>blog.</em></h2>
       <a class="link hblog__all" href="${r}blog/">All posts</a>
     </div>
-    <div class="bgrid">${posts.map((p, i) => postCard(r, p, i)).join('')}</div>
+    <div class="btiles">${posts.slice(0, 3).map((p, i) => blogTile(r, p, i)).join('')}</div>
   </div>
 </section>
 
@@ -763,6 +764,19 @@ const blogCss = () => `<style>${CSS_BLOG}</style>`;
 const poster = (r, p, { eager = false, sizes = '(max-width: 900px) 100vw, 1100px' } = {}) =>
   `<img src="${r}assets/img/blog/${p.poster}-1600.webp" srcset="${r}assets/img/blog/${p.poster}-800.webp 800w, ${r}assets/img/blog/${p.poster}-1600.webp 1600w" sizes="${sizes}" width="1600" height="905" alt="${esc(p.posterAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Home blog tiles: stock photo (Pexels), dark shade, big title. First tile is tall.
+const TILE = {
+  'start-cold-coco-business-vadodara': ['business', 'What to buy, what it costs and how to price each glass.'],
+  'sell-shakes-in-cafes-with-premixes': ['cafes', 'Simple ways to sell more shakes from your café counter.'],
+  'cold-coco-menu-ideas': ['menu', 'Five drinks you can make from one pack of premix.'],
+};
+const blogTile = (r, p, i) => {
+  const [img, line] = TILE[p.slug] || [null, ''];
+  return `<a class="btile${i === 0 ? ' btile--big' : ''} reveal" style="--i:${i}" href="${r}blog/${p.slug}/">
+    ${img ? `<img src="${r}assets/img/blog/tiles/${img}-1200.webp" srcset="${r}assets/img/blog/tiles/${img}-600.webp 600w, ${r}assets/img/blog/tiles/${img}-1200.webp 1200w" sizes="(max-width: 768px) 100vw, ${i === 0 ? '420px' : '840px'}" alt="" loading="lazy" decoding="async">` : ''}
+    <span class="btile__txt"><span class="btile__t">${esc(p.title)}</span><span class="btile__d">${esc(line)}</span><span class="btile__go">Read the post ${icon('arrow')}</span></span>
+  </a>`;
+};
 const postCard = (r, p, i = 0) => `
 <article class="bcard reveal" style="--i:${i}">
   <a class="bcard__media" href="${r}blog/${p.slug}/" tabindex="-1" aria-hidden="true">${poster(r, p, { sizes: '(max-width: 700px) 100vw, 380px' })}</a>
@@ -815,7 +829,8 @@ function out(rel, html) {
 
 const pages = [];
 // Pages that now come from the Next.js app in web/ (built with `cd web && npx next build`).
-const NEXT_PAGES = ['bulk-orders/'];
+const NEXT_PAGES = ['bulk-orders/', 'distributor/'];
+pages.push('distributor/'); // has no add() call, built only by Next
 const add = (path, opts) => { pages.push(path); if (NEXT_PAGES.includes(path)) return; out(path ? `${path}index.html` : 'index.html', page({ path, depth: path.split('/').filter(Boolean).length, ...opts })); };
 
 add('', {

@@ -54,12 +54,6 @@ const STEPS: [string, string][] = [
   ['Blend and serve', 'Blend until thick, pour, and it is ready to go out.'],
 ];
 
-const ORDER: [string, string][] = [
-  ['Message us', 'Tap any WhatsApp button on this page. The message is already written for you.'],
-  ['Tell us what you need', 'Your business name, city, the flavours and roughly how many packs.'],
-  ['Get your price', 'We reply on WhatsApp with your price and the minimum order.'],
-  ['We deliver', 'Once you confirm, we arrange delivery to your café.'],
-];
 
 const FAQS: [string, string][] = [
   ['What is the price for bulk orders?', 'Bulk prices depend on the flavours and quantity you need, so we share them on WhatsApp. Send us a message and we will reply with your price.'],
@@ -231,25 +225,19 @@ export default function BulkOrders() {
           </div>
         </section>
 
-        {/* ---------- 7. How bulk ordering works ---------- */}
+        {/* ---------- 7. Place your bulk order ---------- */}
         <section className={cx(section, 'bg-paper')}>
-          <div className="wrap">
-            <div className={cx(head, 'reveal')}>
-              <p className={kicker}>How bulk ordering works</p>
-              <h2 className={h2}>One WhatsApp chat.<br /><em>That’s it.</em></h2>
+          <div className="wrap reveal grid grid-cols-2 items-center gap-[clamp(30px,5vw,80px)] max-md:grid-cols-1">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cocoa shadow-[0_40px_80px_-40px_rgba(42,22,16,.6)]">
+              <img src={url('assets/img/steps/step-4-800.webp')} srcSet={`${url('assets/img/steps/step-4-400.webp')} 400w, ${url('assets/img/steps/step-4-800.webp')} 800w`} sizes="(max-width: 768px) 100vw, 560px" width={800} height={600} alt="AE Foods premix delivered to a café counter" loading="lazy" decoding="async" className="size-full object-cover" />
             </div>
-            <ol className="grid grid-cols-4 gap-[18px] max-[1100px]:grid-cols-2 max-sm:grid-cols-1">
-              {ORDER.map(([t, d], i) => (
-                <li key={t} className="reveal relative rounded-xl border border-line bg-cream p-7" style={{ '--i': i } as React.CSSProperties}>
-                  <span className="grid size-12 place-items-center rounded-full bg-cocoa font-display text-[1.4rem] text-caramel-2">{i + 1}</span>
-                  <h3 className="mt-6 text-[1.7rem] leading-none uppercase">{t}</h3>
-                  <p className="mt-2.5 font-semibold text-muted-foreground">{d}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink variant="wa" size="lg" {...wa(BULK_MSG)}><Icon name="wa" /> Start the chat</ButtonLink>
-              <p className="font-semibold text-muted-foreground">Prices and minimum order are shared on WhatsApp.</p>
+            <div>
+              <p className={kicker}>Place your bulk order</p>
+              <h2 className={h2}>Order in bulk<br /><em>on WhatsApp.</em></h2>
+              <p className={cx(lead, 'mt-4')}>Tell us your café, city and flavours. We reply with your price and deliver to your door.</p>
+              <div className="mt-8">
+                <ButtonLink variant="wa" size="lg" className="max-sm:w-full" {...wa(BULK_MSG)}><Icon name="wa" /> Place bulk order</ButtonLink>
+              </div>
             </div>
           </div>
         </section>
