@@ -1,0 +1,320 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   AE Foods design tokens (same values as the original styles.css)
+   ========================================================================== */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 641px; /* max-sm: = phones (≤640px) */
+  --breakpoint-fw: 701px; /* flavour wheel switch (≤700px) */
+  --breakpoint-md: 901px; /* max-md: = tablets and phones (≤900px) */
+  --breakpoint-blog: 961px;
+  --breakpoint-lg: 1081px; /* max-lg: = burger menu (≤1080px) */
+
+  --color-cocoa: #2a1610;
+  --color-cocoa-2: #1b0d08;
+  --color-cocoa-3: #3d2219;
+  --color-mocha: #6e4a37;
+  --color-caramel: #c98b4e;
+  --color-caramel-2: #e3a86c;
+  --color-cream: #f7efe6;
+  --color-paper: #fffaf4;
+  --color-beige: #ecdcc8;
+  --color-red: #c41f30;
+  --color-wa: #25d366;
+  --color-pop: #f6c431;
+  --color-ink: #2a1610;
+  --color-line: rgba(42, 22, 16, 0.12);
+
+  --font-display: var(--font-anton), var(--font-anton-ext), 'Impact', 'Arial Narrow Bold', sans-serif;
+  --font-body: var(--font-jakarta), var(--font-jakarta-ext), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-curvy: var(--font-shrikhand), var(--font-shrikhand-ext), var(--font-anton), 'Impact', sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+
+  --shadow-soft: 0 1px 2px rgba(42, 22, 16, 0.05), 0 14px 34px -18px rgba(42, 22, 16, 0.35);
+  --shadow-deep: 0 40px 80px -36px rgba(27, 13, 8, 0.6);
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-wheel: cubic-bezier(0.65, 0, 0.2, 1);
+
+  --animate-up-fast: up-short 0.8s var(--ease-brand) forwards;
+  --animate-float: float 6s var(--ease-io) infinite alternate;
+  --animate-fw-spin: fwspin 40s linear infinite;
+  --animate-fix-float: fix-float 7s ease-in-out infinite;
+  --animate-fix-float-late: fix-float 7s ease-in-out -3.5s infinite;
+  --animate-hb-in: hb-in 0.9s var(--ease-brand) both;
+  --animate-hb-burst: hb-pop 0.9s var(--ease-brand) both, hb-float 6s ease-in-out 0.9s infinite;
+  --animate-pop-pulse: pop-pulse 2.4s ease-out 1.2s infinite;
+  --animate-pop-sheen: pop-sheen 3.2s ease-in-out 1.6s infinite;
+  --animate-menu-in: menu-in 0.6s var(--ease-brand) forwards;
+  --animate-glass-sheen: glass-sheen 4.5s ease-in-out infinite;
+  --animate-glass-breathe: glass-breathe 5s ease-in-out infinite alternate;
+
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes up-short { to { opacity: 1; transform: none; } }
+@keyframes float { from { translate: 0 -6px; } to { translate: 0 10px; } }
+@keyframes fwspin { to { transform: rotate(360deg); } }
+@keyframes dust {
+  from { transform: translateY(20vh); opacity: 0; }
+  20% { opacity: 0.7; }
+  to { transform: translateY(-40vh) translateX(20px); opacity: 0; }
+}
+@keyframes fix-float { 50% { translate: 0 -12px; } }
+@keyframes hb-in {
+  from { opacity: 0; transform: translateY(24px) rotate(-6deg) scale(0.94); }
+  to { opacity: 1; transform: rotate(-6deg); }
+}
+@keyframes hb-pop {
+  0% { transform: rotate(-6deg) scale(1); }
+  35% { transform: rotate(-3deg) scale(1.07); }
+  100% { transform: rotate(-6deg) scale(1); }
+}
+@keyframes hb-float { 50% { transform: rotate(-4deg) translateY(-10px); } }
+@keyframes pop-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(246, 196, 49, 0.55), 0 16px 36px -12px rgba(246, 196, 49, 0.75); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(246, 196, 49, 0), 0 16px 36px -12px rgba(246, 196, 49, 0.75); }
+}
+@keyframes pop-sheen {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+@keyframes menu-in { to { opacity: 1; transform: none; } }
+@keyframes glass-sheen { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+@keyframes glass-breathe {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.025) translateY(-6px); }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  :root {
+    --nav-h: 74px;
+    --gutter: clamp(20px, 4.5vw, 56px);
+    --wrap: min(1220px, 100% - 2 * var(--gutter));
+  }
+  @media (width < 901px) {
+    :root { --nav-h: 64px; }
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: var(--color-cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    @apply bg-background text-foreground;
+  }
+  @media (width < 901px) {
+    body { font-size: 17.5px; }
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: inherit;
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+  }
+  h1, h2 { text-transform: uppercase; line-height: 0.95; }
+  h3, h4 { letter-spacing: 0.01em; }
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  p, li { font-weight: 500; }
+  em { font-style: normal; font-weight: 500; }
+  h1 em, h2 em { font-weight: 400; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-caramel); outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+/* ---------- Small custom utilities ---------- */
+@utility wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+/* Fades up when scrolled into view (RevealObserver adds data-in) */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s var(--ease-brand), transform 1s var(--ease-brand);
+  transition-delay: calc(var(--i, 0) * 80ms);
+  &[data-in] { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { opacity: 1; transform: none; }
+}
+/* Staggered entrance for hero copy */
+@utility enter {
+  & > * { opacity: 0; transform: translateY(18px); animation: var(--animate-up-fast); }
+  & > :nth-child(2) { animation-delay: 0.08s; }
+  & > :nth-child(3) { animation-delay: 0.16s; }
+  & > :nth-child(4) { animation-delay: 0.24s; }
+  @media (prefers-reduced-motion: reduce) { & > * { opacity: 1; transform: none; } }
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ==========================================================================
+   The few pieces Tailwind utilities can't express cleanly
+   ========================================================================== */
+
+/* SVG ribbon text and ring text */
+.ribbon-band { stroke: var(--color-caramel); stroke-width: 58; stroke-linecap: butt; fill: none; filter: drop-shadow(0 12px 14px rgba(26, 13, 9, 0.35)); }
+.ribbon-text { font-family: var(--font-display); font-size: 36px; text-transform: uppercase; letter-spacing: 0.04em; fill: var(--color-cocoa); dominant-baseline: central; }
+@media (width < 901px) { .ribbon-text { font-size: 36px; } }
+.fw-ringtext { font-family: var(--font-display); font-size: 34px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--fink); opacity: 0.55; }
+
+/* Flavour wheel: items sit on a big circle; --d is the distance from the active one */
+.fw { --R: 860px; --A: 33deg; --W: 390px; }
+@media (width < 701px) { .fw { --R: 340px; --A: 40deg; --W: min(72vw, 300px); } }
+.fw-item {
+  transform:
+    translate(calc(-50% + sin(var(--d) * var(--A)) * var(--R)), calc(-50% + (1 - cos(var(--d) * var(--A))) * var(--R)))
+    rotate(calc(var(--d) * var(--A) * 0.7))
+    scale(var(--s, 0.52));
+}
+.fw-item .fw-duo { transform: rotateY(calc(var(--d) * -28deg)) rotate(calc(var(--d) * -8deg)); }
+
+/* How it works: premix pack enters big, then zooms out to the corner (--pk 0..1) */
+.how-pack {
+  transform:
+    translate(calc((1 - var(--pk, 0)) * -105%), calc((1 - var(--pk, 0)) * 32%))
+    rotate(calc(-14deg + (1 - var(--pk, 0)) * 14deg))
+    scale(calc(1 + (1 - var(--pk, 0)) * 1.55));
+}
+
+/* Hide the iOS play overlay on background video */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-start-playback-button,
+.bg-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+
+/* Film grain-free FAQ marker */
+summary::-webkit-details-marker { display: none; }
+
+/* "To be confirmed" placeholder chip */
+@utility tbc {
+  display: inline-block;
+  font-size: 0.8em;
+  padding: 0.1em 0.55em;
+  border-radius: 6px;
+  background: rgba(201, 139, 78, 0.14);
+  color: #8a5a2c;
+  border: 1px dashed rgba(201, 139, 78, 0.55);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   shadcn/ui tokens, mapped to the AE Foods palette so any shadcn component
+   (Button, Dialog, Sheet, Accordion...) matches the site out of the box.
+   ========================================================================== */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* radii stay the AE Foods ones defined in @theme above (sm 12, md 20, lg 28, xl 40) */
+}
+
+:root {
+  --radius: 20px;
+  --background: #f7efe6; /* cream */
+  --foreground: #2a1610; /* cocoa */
+  --card: #fffaf4; /* paper */
+  --card-foreground: #2a1610;
+  --popover: #fffaf4;
+  --popover-foreground: #2a1610;
+  --primary: #2a1610; /* cocoa */
+  --primary-foreground: #fffaf4;
+  --secondary: #ecdcc8; /* beige */
+  --secondary-foreground: #2a1610;
+  --muted: #ecdcc8;
+  --muted-foreground: #7a6355;
+  --accent: #c98b4e; /* caramel */
+  --accent-foreground: #1b0d08;
+  --destructive: #c41f30;
+  --border: rgba(42, 22, 16, 0.12);
+  --input: rgba(118, 80, 59, 0.22);
+  --ring: #c98b4e;
+  --chart-1: #c98b4e;
+  --chart-2: #6e4a37;
+  --chart-3: #f6c431;
+  --chart-4: #e3a86c;
+  --chart-5: #2a1610;
+}
+
+/* Dark sections (hero, how it works, footer) can opt in with className="dark" */
+.dark {
+  --background: #1b0d08;
+  --foreground: #fffaf4;
+  --card: #2a1610;
+  --card-foreground: #fffaf4;
+  --popover: #2a1610;
+  --popover-foreground: #fffaf4;
+  --primary: #e3a86c;
+  --primary-foreground: #1b0d08;
+  --secondary: #3d2219;
+  --secondary-foreground: #fffaf4;
+  --muted: #3d2219;
+  --muted-foreground: rgba(255, 250, 244, 0.7);
+  --accent: #e3a86c;
+  --accent-foreground: #1b0d08;
+  --destructive: #e5484d;
+  --border: rgba(255, 250, 244, 0.12);
+  --input: rgba(255, 250, 244, 0.2);
+  --ring: #e3a86c;
+}
