@@ -859,3 +859,34 @@
   if (document.readyState === 'complete') setTimeout(start, 150); else addEventListener('load', () => setTimeout(start, 150), { once: true });
   ['touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { if (v && v.paused && !v.ended && v.src) v.play().catch(() => {}); }, { passive: true, once: true }));
 })();
+
+/* Home: 4 problems we fixed (before and after glasses) */
+(function () {
+  var d = document.querySelector('[data-vs]');
+  if (d) {
+    var phs = d.querySelectorAll('.vs__ph'), rows = d.querySelectorAll('.vs__row'), bd = d.querySelector('.vs__badges'), cur = 0;
+    var set = function (i) {
+      if (i === cur) return; cur = i;
+      phs.forEach(function (p, k) { p.classList.toggle('is-on', k === i); p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      rows.forEach(function (r, k) { r.classList.toggle('is-on', k === i); r.setAttribute('aria-pressed', k === i); });
+      bd.classList.remove('is-pop'); void bd.offsetWidth; bd.classList.add('is-pop');
+    };
+    rows.forEach(function (r, i) { ['mouseenter', 'focus', 'click'].forEach(function (e) { r.addEventListener(e, function () { set(i); }); }); });
+    if ('IntersectionObserver' in window && matchMedia('(min-width: 769px)').matches) {
+      var li = [].slice.call(d.querySelectorAll('.vs__list > li'));
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(li.indexOf(e.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+      li.forEach(function (l) { io.observe(l); });
+    }
+  }
+  var ph = document.querySelector('[data-vs-phone]');
+  if (ph) {
+    var t = ph.querySelector('.vs__track'), cards = t.querySelectorAll('.vs__card'), dots = ph.querySelectorAll('.vs__dots button'), on = 0;
+    t.addEventListener('scroll', function () {
+      var w = (t.firstElementChild ? t.firstElementChild.offsetWidth : 1) + 14, i = Math.round(t.scrollLeft / w);
+      if (i === on || i < 0 || i >= cards.length) return; on = i;
+      cards.forEach(function (c, k) { c.classList.toggle('is-live', k === i); });
+      dots.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
+    }, { passive: true });
+    dots.forEach(function (b, i) { b.addEventListener('click', function () { var s = t.children[i]; t.scrollTo({ left: s.offsetLeft - t.offsetLeft, behavior: 'smooth' }); }); });
+  }
+})();
