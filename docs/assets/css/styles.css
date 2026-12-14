@@ -530,7 +530,7 @@ em { font-style: italic; font-weight: 500; }
   .fcard .pcta .btn--ink { flex: 1; }
 }
 /* ---------- Ribbon ---------- */
-.ribbon-wrap { position: relative; z-index: 4; margin-top: -70px; margin-bottom: -60px; pointer-events: none; overflow: hidden; }
+.ribbon-wrap { position: relative; z-index: 4; margin-top: -70px; margin-bottom: -60px; pointer-events: none; overflow: hidden; overflow: clip visible; }
 .ribbon { width: 100%; height: clamp(130px, 15vw, 220px); overflow: visible; }
 .ribbon__band { stroke: var(--caramel); stroke-width: 58; stroke-linecap: butt; fill: none; filter: drop-shadow(0 12px 14px rgba(26, 13, 9, .35)); }
 .ribbon__text { font-family: var(--f-display); font-style: italic; font-weight: 600; font-variation-settings: 'SOFT' 100, 'opsz' 72; font-size: 32px; letter-spacing: .01em; fill: var(--cocoa); dominant-baseline: central; }

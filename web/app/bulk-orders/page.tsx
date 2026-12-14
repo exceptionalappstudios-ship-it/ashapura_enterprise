@@ -91,32 +91,27 @@ export default function BulkOrders() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header home={false} />
       <main id="main">
-        {/* ---------- 1. Hero: café pour video behind the copy ---------- */}
-        <section aria-label="Bulk orders" className="relative isolate grid min-h-svh items-end overflow-hidden bg-cocoa-2 text-paper max-md:min-h-[min(100svh,760px)]">
-          <div aria-hidden="true" className="absolute inset-0 -z-20">
-            <img src={url('assets/img/bulk/hero-poster.webp')} srcSet={`${url('assets/img/bulk/hero-poster-800.webp')} 800w, ${url('assets/img/bulk/hero-poster.webp')} 1600w`} sizes="100vw" alt="" fetchPriority="high" decoding="async" className={heroMedia} />
-            <TasteVideo src={url('assets/img/bulk/hero.mp4')} className={heroMedia} />
+        {/* ---------- 1. Hero: café pour video, plays once and holds on the full glass ---------- */}
+        <section aria-label="Bulk orders" className="relative isolate grid min-h-svh items-center overflow-hidden bg-cocoa-2 text-paper max-md:min-h-0 max-md:items-start">
+          <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-20 w-[64%] [mask-image:linear-gradient(90deg,transparent,#000_28%)] max-md:relative max-md:inset-auto max-md:aspect-[4/3] max-md:w-full max-md:[mask-image:none]">
+            <img src={url('assets/img/bulk/hero-poster.webp')} srcSet={`${url('assets/img/bulk/hero-poster-800.webp')} 800w, ${url('assets/img/bulk/hero-poster.webp')} 1280w`} sizes="100vw" alt="" fetchPriority="high" decoding="async" className={heroMedia} />
+            <TasteVideo src={url('assets/img/bulk/hero.mp4')} srcMobile={url('assets/img/bulk/hero-m.mp4')} loop={false} className={heroMedia} />
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-cocoa-2)_0%,transparent_26%),linear-gradient(180deg,rgba(27,13,8,.6)_0%,transparent_22%)] max-md:bg-[linear-gradient(0deg,var(--color-cocoa-2)_0%,transparent_35%),linear-gradient(180deg,rgba(27,13,8,.7)_0%,transparent_30%)]" />
           </div>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(27,13,8,.92)_0%,rgba(27,13,8,.6)_45%,rgba(27,13,8,.1)_75%),linear-gradient(0deg,rgba(27,13,8,.85)_0%,transparent_45%)] max-md:bg-[linear-gradient(0deg,rgba(27,13,8,.97)_30%,rgba(27,13,8,.55)_62%,rgba(27,13,8,.15)_100%)]" />
-          <div className="wrap grid grid-cols-[1.2fr_.8fr] items-end gap-8 pt-[calc(var(--nav-h)+40px)] pb-[clamp(60px,9vw,120px)] max-md:grid-cols-1 max-md:pb-12">
-            <div className="enter max-w-[640px]">
-              <p className={kickerLight}>Bulk supply · Cafés, hotels, restaurants</p>
-              <h1 className="mt-2 mb-5 text-[clamp(2.9rem,6.4vw,6rem)] leading-[.95] max-md:text-[clamp(2.6rem,12vw,3.6rem)] [&_em]:text-caramel-2">
+          <div className="wrap grid grid-cols-[minmax(0,600px)_1fr] pt-[calc(var(--nav-h)+30px)] pb-[clamp(90px,10vw,140px)] max-md:-mt-16 max-md:grid-cols-1 max-md:pt-0 max-md:pb-10">
+            <div className="enter">
+              <p className={kickerLight}>Bulk supply for cafés and hotels</p>
+              <h1 className="mt-2 mb-5 text-[clamp(2.9rem,5.6vw,5.4rem)] leading-[.95] max-md:text-[clamp(2.6rem,12vw,3.6rem)] [&_em]:text-caramel-2">
                 Thick shakes<br />for your café,<br /><em>in bulk.</em>
               </h1>
               <p className="max-w-[44ch] text-[clamp(1.02rem,1.3vw,1.15rem)] text-paper/78">
-                Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix, supplied in bulk. Same thick shake every time, whoever is making it.
+                Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix, supplied in bulk. The same thick shake every time, whoever is making it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.1rem]" {...wa(BULK_MSG)}>
                   <Icon name="wa" /> <span>Get bulk price on WhatsApp</span>
                 </ButtonLink>
                 <ButtonLink variant="ghostLight" size="lg" href="#flavours" className="max-md:w-full">See the flavours</ButtonLink>
-              </div>
-            </div>
-            <div aria-hidden="true" className="relative mb-[-4%] h-[min(56svh,520px)] max-md:hidden">
-              <div className="absolute right-[6%] bottom-0 aspect-[990/1511] h-full animate-hb-in [transform:rotate(6deg)] motion-reduce:animate-none">
-                <Pouch p={coco} eager sizes="340px" alt="" className="size-full object-contain drop-shadow-[0_40px_50px_rgba(0,0,0,.65)]" />
               </div>
             </div>
           </div>
@@ -331,4 +326,4 @@ export default function BulkOrders() {
   );
 }
 
-const heroMedia = 'absolute inset-0 size-full object-cover object-[70%_50%]';
+const heroMedia = 'absolute inset-0 size-full object-cover object-[45%_50%] max-md:object-[30%_50%]';
