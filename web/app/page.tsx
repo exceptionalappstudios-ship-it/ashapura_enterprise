@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Glass, Photo, Pouch, countFrames, hasScene } from '@/components/Pouch';
 import { Arrow, ButtonLink, Icon, h2, h2Light, head, kicker, kickerLight, lead, leadLight, link, section } from '@/components/brand';
+import SidePacks from '@/components/home/SidePacks';
 import BurstVideo from '@/components/home/BurstVideo';
 import Ribbon from '@/components/home/Ribbon';
 import Stretch from '@/components/home/Stretch';
@@ -55,11 +56,12 @@ export default function Home() {
         <section data-hb aria-label="AE Foods Cold Coco" className="group/hb relative isolate grid min-h-screen min-h-svh overflow-hidden bg-cocoa-2 text-paper max-md:min-h-0">
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,rgba(227,168,108,.32),transparent_70%),radial-gradient(50%_45%_at_70%_55%,rgba(110,60,30,.35),transparent_75%)]" />
           <div className="wrap grid grid-cols-2 items-center gap-[30px] pt-[calc(var(--nav-h)+10px)] pb-10 max-md:grid-cols-1 max-md:content-start max-md:gap-1.5 max-md:pt-[calc(var(--nav-h)-6px)] max-md:pb-[44px]">
-            <div className="relative grid h-[min(78svh,700px)] place-items-center max-md:h-[52svh] max-md:max-h-[470px]">
+            <div className="relative grid h-[min(78svh,700px)] place-items-center [container-type:size] max-md:h-[52svh] max-md:max-h-[470px]">
               <BurstVideo src={url('assets/img/hero/burst.mp4')} />
-              <div className="relative z-1 aspect-[990/1511] h-[74%] animate-hb-in [transform:rotate(-6deg)] group-data-burst/hb:animate-hb-burst motion-reduce:animate-none">
+              <div data-name={p0.name} className="hb-front relative z-1 aspect-[990/1511] h-[74%] animate-hb-in [transform:rotate(-6deg)] group-data-burst/hb:animate-hb-burst motion-reduce:animate-none">
                 <Pouch p={p0} className="size-full object-contain drop-shadow-[0_40px_50px_rgba(0,0,0,.6)]" eager sizes="(max-width: 900px) 220px, 380px" alt="AE Foods Instant Cold Coco premix pouch" />
               </div>
+              <SidePacks packs={products.slice(1).map((p) => ({ name: p.name, alt: `AE Foods Instant ${p.name} pouch`, src: url(`assets/img/products/${p.slug}-480.webp`), srcSet: [360, 480, 640, 900].map((w) => `${url(`assets/img/products/${p.slug}-${w}.webp`)} ${w}w`).join(', ') }))} />
             </div>
             <div className="enter -order-1 max-w-[600px] max-md:order-none max-md:mx-auto max-md:text-center">
               <p className={cx(kickerLight, 'max-md:hidden')}>AE Foods · Instant shake premix</p>

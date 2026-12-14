@@ -323,3 +323,19 @@ summary::-webkit-details-marker { display: none; }
   --input: rgba(255, 250, 244, 0.2);
   --ring: #e3a86c;
 }
+
+/* Hero: the other three packs fan out from behind the front pack */
+.hb-side { position: absolute; left: 50%; top: 50%; z-index: 0; height: 50cqh; aspect-ratio: 990 / 1511; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; margin: -25cqh 0 0 calc(-25cqh * 990 / 1511); transform: rotate(-6deg) scale(.85); transition: transform .6s var(--ease-brand), opacity .35s ease; -webkit-tap-highlight-color: transparent; }
+.hb-side img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .55)); }
+[data-fan] .hb-side { opacity: 1; }
+[data-fan] .hb-side--1 { transform: translate(-27cqh, 13cqh) rotate(-13deg); }
+[data-fan] .hb-side--2 { transform: translate(27cqh, 13cqh) rotate(12deg); }
+[data-fan] .hb-side--3 { transform: translate(0, -25cqh) rotate(2deg) scale(.92); }
+[data-fan] .hb-side:hover { transition-duration: .3s; }
+[data-fan] .hb-side--1:hover { transform: translate(-27cqh, 10cqh) rotate(-13deg); }
+[data-fan] .hb-side--2:hover { transform: translate(27cqh, 10cqh) rotate(12deg); }
+[data-fan] .hb-side--3:hover { transform: translate(0, -28cqh) rotate(2deg) scale(.92); }
+[data-fan] .hb-front { scale: .86; translate: 0 12cqh; transition: scale .6s var(--ease-brand), translate .6s var(--ease-brand); }
+.hb-front.is-swap { animation: hb-swap .45s var(--ease-brand) both !important; }
+@keyframes hb-swap { 0% { transform: rotate(-6deg) scale(.9); opacity: .4; } 100% { transform: rotate(-6deg) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hb-side, [data-fan] .hb-front { transition: none; } .hb-front.is-swap { animation: none !important; } }

@@ -843,3 +843,34 @@
   if (document.readyState === 'complete') setTimeout(go, 150); else addEventListener('load', () => setTimeout(go, 150), { once: true });
   ['touchstart', 'scroll'].forEach((e) => addEventListener(e, () => { if (v.paused && !v.ended && v.src) v.play().catch(() => {}); }, { passive: true, once: true }));
 })();
+
+/* Hero: load the other three packs after the page is ready, fan them out, tap to bring one to the front */
+(() => {
+  const hb = document.querySelector('[data-hb]');
+  if (!hb) return;
+  const sides = [...hb.querySelectorAll('[data-hb-side]')];
+  const front = hb.querySelector('.hb__pouch');
+  const pack = hb.querySelector('.hb__pack');
+  if (!sides.length || !front) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => {
+    let left = sides.length;
+    const done = () => { if (--left === 0) setTimeout(() => hb.classList.add('is-fan'), reduce ? 0 : 900); };
+    sides.forEach((b) => {
+      const im = b.querySelector('img');
+      im.addEventListener('load', done, { once: true });
+      im.addEventListener('error', done, { once: true });
+      im.srcset = im.dataset.srcset; im.src = im.dataset.src;
+    });
+  };
+  if (document.readyState === 'complete') setTimeout(start, 200); else addEventListener('load', () => setTimeout(start, 200), { once: true });
+  sides.forEach((b) => b.addEventListener('click', () => {
+    const im = b.querySelector('img');
+    const a = { src: front.currentSrc || front.src, srcset: front.srcset, alt: front.alt };
+    front.removeAttribute('fetchpriority');
+    front.srcset = im.srcset; front.src = im.currentSrc || im.src; front.alt = im.alt;
+    im.srcset = a.srcset; im.src = a.src; im.alt = a.alt;
+    b.setAttribute('aria-label', 'Show ' + a.alt.replace(/^AE Foods Instant |( premix)? pouch$/g, ''));
+    pack.classList.remove('is-swap'); void pack.offsetWidth; pack.classList.add('is-swap');
+  }));
+})();
