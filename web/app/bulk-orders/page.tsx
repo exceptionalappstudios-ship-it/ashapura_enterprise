@@ -32,11 +32,12 @@ const wa = (text: string, track = 'bulk_whatsapp', item?: string) => ({
   href: waUrl(text), target: '_blank', rel: 'noopener', 'data-track': track, ...(item ? { 'data-track-item': item } : {}),
 });
 
-const WHO: { t: string; d: string; big?: boolean; wide?: boolean }[] = [
-  { t: 'Cafés', d: 'Thick shakes and frappes on the menu, made the same way by whoever is on shift.', big: true },
-  { t: 'Hotels', d: 'Room service and banquet shakes without a separate dessert prep.' },
-  { t: 'Restaurants', d: 'Add a shake and frappe section with no new equipment beyond a blender.' },
-  { t: 'Shake counters', d: 'Quick, consistent glasses for a busy counter, from the first order of the day to the last.', wide: true },
+// Photos from Pexels (free licence): cafe 15452125, hotels 7258844, restaurants 14590691, counters 27349280
+const WHO: { t: string; d: string; img: string; w: [number, number]; h: number; big?: boolean; wide?: boolean }[] = [
+  { t: 'Cafés', d: 'Thick shakes and frappes on the menu, made the same way by whoever is on shift.', img: 'cafe', w: [700, 1400], h: 2104, big: true },
+  { t: 'Hotels', d: 'Room service and banquet shakes without a separate dessert prep.', img: 'hotels', w: [600, 1200], h: 1800 },
+  { t: 'Restaurants', d: 'Add a shake and frappe section with no new equipment beyond a blender.', img: 'restaurants', w: [600, 1200], h: 800 },
+  { t: 'Shake counters', d: 'Quick, consistent glasses for a busy counter, from the first order of the day to the last.', img: 'counters', w: [600, 1200], h: 1691, wide: true },
 ];
 
 const FIXES: [string, string, string][] = [
@@ -136,20 +137,16 @@ export default function BulkOrders() {
                   className={cx(
                     'reveal group relative isolate flex flex-col justify-end overflow-hidden rounded-xl p-[clamp(24px,3vw,40px)] [transition:opacity_.55s_var(--ease-brand),transform_.6s_var(--ease-brand),translate_.4s_var(--ease-brand)] hover:-translate-y-1',
                     w.wide && 'col-span-2 max-md:col-span-1',
-                    w.big ? 'row-span-2 min-h-[520px] bg-cocoa text-paper max-md:row-span-1 max-md:min-h-[420px]' : 'min-h-[250px] bg-cream text-ink max-md:min-h-0 max-md:pt-20',
+                    'bg-cocoa text-paper',
+                    w.big ? 'row-span-2 min-h-[520px] max-md:row-span-1 max-md:min-h-[420px]' : 'min-h-[250px] max-md:min-h-[260px]',
                   )}
                 >
-                  {w.big ? (
-                    <div aria-hidden="true" className="absolute inset-0 -z-10">
-                      {/* Pexels photo 15452125 (free to use, Pexels licence) */}
-                      <img src={url('assets/img/bulk/cafe-1400.webp')} srcSet={`${url('assets/img/bulk/cafe-700.webp')} 700w, ${url('assets/img/bulk/cafe-1400.webp')} 1400w`} sizes="(max-width: 768px) 100vw, 420px" width={1400} height={2104} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.04]" />
-                      <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.55)_40%,rgba(27,13,8,0)_70%)]" />
-                    </div>
-                  ) : (
-                    <Icon name={['store', 'whisk', 'bolt'][i - 1]} className="absolute top-7 right-7 size-9 text-caramel transition-transform duration-500 ease-brand group-hover:-rotate-12" />
-                  )}
-                  <h3 className={cx('uppercase', w.big ? 'text-[clamp(3rem,5vw,4.4rem)] text-caramel-2' : 'text-[clamp(2rem,2.6vw,2.5rem)]')}>{w.t}</h3>
-                  <p className={cx('mt-2 max-w-[34ch] font-semibold', w.big ? 'text-paper/76' : 'text-muted-foreground')}>{w.d}</p>
+                  <div aria-hidden="true" className="absolute inset-0 -z-10">
+                    <img src={url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} srcSet={`${url(`assets/img/bulk/${w.img}-${w.w[0]}.webp`)} ${w.w[0]}w, ${url(`assets/img/bulk/${w.img}-${w.w[1]}.webp`)} ${w.w[1]}w`} sizes={w.wide ? '(max-width: 768px) 100vw, 840px' : '(max-width: 768px) 100vw, 420px'} width={w.w[1]} height={w.h} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.04]" />
+                    <span className={cx('absolute inset-0', w.big ? 'bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.55)_40%,rgba(27,13,8,0)_70%)]' : 'bg-[linear-gradient(0deg,rgba(27,13,8,.95)_0%,rgba(27,13,8,.6)_55%,rgba(27,13,8,.15)_100%)]')} />
+                  </div>
+                  <h3 className={cx('uppercase', w.big ? 'text-[clamp(3rem,5vw,4.4rem)] text-caramel-2' : 'text-[clamp(2rem,2.6vw,2.5rem)] text-paper')}>{w.t}</h3>
+                  <p className="mt-2 max-w-[34ch] font-semibold text-paper/80">{w.d}</p>
                 </li>
               ))}
             </ul>

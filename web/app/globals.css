@@ -86,8 +86,8 @@
   70%, 100% { box-shadow: 0 0 0 16px rgba(246, 196, 49, 0), 0 16px 36px -12px rgba(246, 196, 49, 0.75); }
 }
 @keyframes pop-sheen {
-  0%, 55% { transform: translateX(-120%); }
-  85%, 100% { transform: translateX(120%); }
+  0%, 55% { background-position: 150% 0; }
+  85%, 100% { background-position: -50% 0; }
 }
 @keyframes menu-in { to { opacity: 1; transform: none; } }
 @keyframes glass-sheen { from { background-position: 120% 0; } to { background-position: -40% 0; } }

@@ -1067,3 +1067,9 @@ body.menu-open .nav { position: fixed; }
 .hb__copy .hero__ctas { padding: 0 48px 48px; margin-left: -48px; margin-right: -48px; margin-bottom: -48px; }
 /* The pointer-following glow looked like a grey smudge on the outlined dark button */
 .btn--ghost-light::after { display: none; }
+/* Dec 14: Safari cut the yellow button's glow off in a box. The cause was the sheen: a moving (transformed) layer inside
+   an overflow:hidden button. The sheen now moves its background instead, so the button doesn't need overflow:hidden. */
+.btn--pop { overflow: visible; }
+.btn--pop::after { border-radius: inherit; transform: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%) no-repeat; background-size: 250% 100%; background-position: 150% 0; animation: popSheenBg 3.2s ease-in-out 1.6s infinite; }
+@keyframes popSheenBg { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .btn--pop::after { animation: none; } }
