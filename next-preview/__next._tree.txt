@@ -1,6 +1,6 @@
-:HL["/ashapura_enterprise/next-preview/_next/static/chunks/0e_5rmnsbn032.css","style"]
+:HL["/ashapura_enterprise/next-preview/_next/static/chunks/04-2jlvaociul.css","style"]
 :HL["/ashapura_enterprise/next-preview/_next/static/media/anton_latin.p.2c_xnsc2yf3c2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/next-preview/_next/static/media/plus_jakarta_sans_latin.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/assets/img/logo-160.webp","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"6sRMfRDsN1F74HtlyT8CO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"BPqQ2tlcWn_tEJYSPw6fU","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

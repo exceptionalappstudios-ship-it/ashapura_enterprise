@@ -1086,3 +1086,23 @@ body.menu-open .nav { position: fixed; }
 @media (min-width: 901px) { .hb__p { --w: 34cqw; } .hb__p--0 { --x: -38.25cqw; } .hb__p--1 { --x: -12.75cqw; } .hb__p--2 { --x: 12.75cqw; } .hb__p--3 { --x: 38.25cqw; } }
 @media (prefers-reduced-motion: reduce) { .hb__p { transition: none; } .hb__p--1 { animation: none; } }
 @media (max-width: 900px) { .hb__burst { width: 165cqw; } }
+
+/* Yellow CTA glow: a soft gradient pill behind the button instead of an animated box-shadow,
+   so no browser can clip it into a box or show a hard ring */
+.btn--pop { isolation: auto; box-shadow: none; animation: none; overflow: visible; }
+.btn--pop::after { z-index: 0; }
+.btn--pop::before { content: ''; position: absolute; inset: -16px -22px -26px; z-index: -1; border-radius: 999px; background: radial-gradient(closest-side, rgba(246, 196, 49, .62), rgba(246, 196, 49, .22) 58%, rgba(246, 196, 49, 0) 100%); pointer-events: none; animation: popGlow 2.6s ease-in-out 1.2s infinite; }
+@keyframes popGlow { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .btn--pop::before { animation: none; } }
+
+/* Nav links land with the heading just under the header, not after the section padding */
+#how-it-works { scroll-margin-top: calc(-1 * (var(--nav-h) + 8px)); }
+#flavours { scroll-margin-top: calc(16px - clamp(70px, 8vw, 110px)); }
+#business { scroll-margin-top: calc(16px - clamp(70px, 9vw, 130px)); }
+.section[id]:not(#business) { scroll-margin-top: calc(16px - clamp(80px, 10vw, 140px)); }
+
+/* Bigger packs in the hero line */
+@media (min-width: 901px) { .hb__p { --w: 34cqw; } .hb__p--0 { --x: -35.5cqw; } .hb__p--1 { --x: -8.5cqw; } .hb__p--2 { --x: 18.5cqw; } .hb__p--3 { --x: 45.5cqw; } .hb__p--0, .hb__p--3 { --y: 2cqh; } .hb__p--0 { --r: -5deg; } .hb__p--3 { --r: 5deg; } .hb__burst { margin-left: 5cqw; } }
+@media (max-width: 900px) { .hb__p { --w: 31cqw; } .hb__p--0 { --x: -34.5cqw; } .hb__p--1 { --x: -11.5cqw; } .hb__p--2 { --x: 11.5cqw; } .hb__p--3 { --x: 34.5cqw; } .hb__p--0 { --r: -5deg; } .hb__p--3 { --r: 5deg; } }
+@media (min-width: 901px) { .hb__in { grid-template-columns: .9fr 1.1fr; } }
+.hb__copy { position: relative; z-index: 2; }
