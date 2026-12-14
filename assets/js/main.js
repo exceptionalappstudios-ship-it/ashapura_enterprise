@@ -556,7 +556,7 @@
   const sampleForm = $('[data-sample-form]');
   let lastSampleUrl = '';
   const openSample = (flavour) => {
-    openWa(`Hi AE Foods, I'd like to order the 100 gm trial pack (₹79)${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
+    openWa(`Hi AE Foods, I'd like to order the 100 gm trial pack (₹69)${flavour ? ` of ${flavour}` : ''}. Please share the details.`);
     track('sample_whatsapp', { flavour: flavour || 'any' });
   };
   const closeSample = () => { if (modal) modal.close ? modal.close() : modal.removeAttribute('open'); };
