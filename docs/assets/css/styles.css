@@ -1179,3 +1179,11 @@ body.menu-open .nav { position: fixed; }
   .btile--big { min-height: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { .btile, .btile img { transition: none; } }
+/* Hero: fit short laptop screens, packs pulled left so the last one is not cut */
+@media (min-width: 901px) {
+  .hb__copy .hero__title { font-size: min(clamp(2.8rem, 6.2vw, 5.6rem), 10.5svh); margin-bottom: min(22px, 2.4svh); }
+  .hb__copy .hero__ctas { margin-top: min(30px, 3.4svh); }
+  .hb__in { padding-bottom: 56px; }
+  .hb__p { --w: 31cqw; } .hb__p--0 { --x: -42cqw; } .hb__p--1 { --x: -15cqw; } .hb__p--2 { --x: 12cqw; } .hb__p--3 { --x: 39cqw; }
+  .hb__burst { margin-left: -1cqw; }
+}
