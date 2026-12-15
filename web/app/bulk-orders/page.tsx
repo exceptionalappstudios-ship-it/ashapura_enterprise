@@ -37,7 +37,7 @@ const wa = (text: string, track = 'bulk_whatsapp', item?: string) => ({
 const WHO: { t: string; d: string; img: string; w: [number, number]; h: number; big?: boolean; wide?: boolean }[] = [
   { t: 'Cafés', d: 'Thick shakes and frappes on the menu, made the same way by whoever is on shift.', img: 'cafe', w: [700, 1400], h: 2104, big: true },
   { t: 'Hotels', d: 'Room service and banquet shakes without a separate dessert prep.', img: 'hotels', w: [600, 1200], h: 1800 },
-  { t: 'Restaurants', d: 'Add a shake and frappe section with no new equipment beyond a blender.', img: 'restaurants', w: [600, 1200], h: 800 },
+  { t: 'Restaurants', d: 'Add shakes and frappes to the menu with just a blender.', img: 'restaurants', w: [600, 1200], h: 800 },
   { t: 'Shake counters', d: 'Quick, consistent glasses for a busy counter, from the first order of the day to the last.', img: 'counters', w: [600, 1200], h: 800, wide: true },
 ];
 

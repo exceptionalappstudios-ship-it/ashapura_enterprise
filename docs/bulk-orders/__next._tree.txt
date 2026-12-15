@@ -5,4 +5,4 @@
 :HL["/ashapura_enterprise/assets/img/bulk/hero-poster.webp","image",{"imageSrcSet":"/ashapura_enterprise/assets/img/bulk/hero-poster-800.webp 800w, /ashapura_enterprise/assets/img/bulk/hero-poster.webp 1280w","imageSizes":"100vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"bulk-orders","h":64,"c":"$Q2"}]]
-0:{"b":"4GBmogtejVvjNAQv3TYfW","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Ks4qc8UJOfLsOo0oIvboD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
