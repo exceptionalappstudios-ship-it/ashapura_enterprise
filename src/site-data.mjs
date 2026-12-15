@@ -102,7 +102,7 @@ export const faqs = [
   },
   { q: 'How long does preparation take?', a: 'Not long at all. You just add milk and mix or blend.' },
   { q: 'What flavours are available?', a: 'Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.' },
-  { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a 100 gm trial pack for ₹79 to try them first.' },
+  { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a 100 gm trial pack for ₹69 to try them first.' },
   { q: 'Do you offer bulk orders?', a: 'Yes. Send us a bulk enquiry with your business details and the quantity you need, and our team will get back to you.' },
   { q: 'Can I use these premixes in my café?', a: 'Yes. They’re made for cafés, restaurants, juice shops and food stalls that want the same shake every time, without a long recipe.' },
   { q: 'How can I become a distributor?', a: 'Message us on WhatsApp and tell us you would like to become a distributor. We will share the details.' },
@@ -119,10 +119,10 @@ export const testimonials = [
 ];
 
 // Businesses already serving AE Foods premixes (supplied by AE Foods, Dec 2026).
-// To add a logo: put the file in docs/assets/img/partners/ and set `logo: 'assets/img/partners/<file>'`.
+// To add a logo: put the file in docs/assets/img/partners/ and set `logo: 'assets/img/partners/<name>'` (needs <name>-160.webp and <name>-320.webp).
 export const partners = [
-  { name: 'Chocoberry Hub', url: 'https://www.instagram.com/chocoberry_hub/', via: 'Instagram', logo: null },
-  { name: 'Choco Fusion Cafe', url: 'https://share.google/CGT4JkMdVyYXVIXFR', via: 'Google', logo: null },
-  { name: 'Suto Cafe', url: 'https://share.google/1ZFdOVI4Q8dHrAdgL', via: 'Google', logo: null },
-  { name: 'Sip and Smile', url: 'https://g.page/r/CWW2QSauO0nfEAE/review', via: 'Google', logo: null },
+  { name: 'Suto Cafe', url: 'https://share.google/1ZFdOVI4Q8dHrAdgL', via: 'Google', logo: 'assets/img/partners/suto' },
+  { name: 'Chocoberry Hub', url: 'https://www.instagram.com/chocoberry_hub/', via: 'Instagram', logo: 'assets/img/partners/chocoberry-hub' },
+  { name: 'Choco Fusion Cafe', url: 'https://share.google/CGT4JkMdVyYXVIXFR', via: 'Google', logo: 'assets/img/partners/choco-fusion' },
+  { name: 'Sip and Smile', url: 'https://g.page/r/CWW2QSauO0nfEAE/review', via: 'Google', logo: 'assets/img/partners/sip-and-smile' },
 ];
