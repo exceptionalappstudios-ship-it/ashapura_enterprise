@@ -11,7 +11,7 @@ export const brand = {
   legalName: 'Ashapura Enterprise',
   tagline: 'Delicious shakes. Ready in minutes. Business opportunities in every pack.',
   description:
-    'AE Foods by Ashapura Enterprise makes instant shake premixes: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. For your kitchen at home, and for cafés, restaurants and food businesses.',
+    'AE Foods by Ashapura Enterprise makes instant shake premixes: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate. For your kitchen at home, and for cafés, restaurants and food businesses.',
   // TODO: replace with real contact details
   email: 'hello@example.com',
   phoneDisplay: '+91 98980 20939',
@@ -93,15 +93,49 @@ export const products = [
     prep: ['Add hot milk to the premix.', 'Mix.', 'Enjoy.'],
     theme: { bg: '#F2AE5E', ink: '#3A1238', accent: '#5B1E57', glow: '#FFC47A' },
   },
+  {
+    slug: 'choco-frappe',
+    name: 'Choco Frappe Premix',
+    short: 'Choco Frappe',
+    word: 'CHOCO',
+    kicker: 'Instant',
+    flavour: 'Chocolate',
+    serve: 'Chilled & blended',
+    tagline: 'Café-style chocolate frappe, thick and creamy.',
+    description:
+      'Chocolate, blended thick and icy. Add chilled milk and a few ice cubes, blend for a minute and you have a café-style choco frappe. Top it with whipped cream and chocolate shavings.',
+    benefit: 'A chocolate frappe your customers will order again, made in one minute.',
+    packClaims: ['Just add chilled milk, blend & enjoy', 'Café style, thick & creamy', 'Instant & easy', 'Smooth & creamy', 'Premium quality'],
+    packSizes: ['500 gm'],
+    prep: ['Add 180 ml chilled milk to a blender.', 'Add 50 gm Choco Frappe Premix.', 'Add 5 to 6 ice cubes.', 'Blend for 1 minute until smooth and thick.'],
+    theme: { bg: '#F4DE8A', ink: '#2E180F', accent: '#5A3420', glow: '#FFE9A0' },
+  },
+  {
+    slug: 'mocha-coffee',
+    name: 'Mocha Coffee Premix',
+    short: 'Mocha Coffee',
+    word: 'MOCHA',
+    kicker: 'Instant',
+    flavour: 'Coffee & chocolate',
+    serve: 'Hot or cold',
+    tagline: 'Coffee and chocolate together, rich mocha flavour.',
+    description:
+      'Coffee and chocolate in one glass. Just add hot or cold milk for a rich mocha. For a thick iced mocha, blend it with chilled milk and ice for a minute.',
+    benefit: 'A coffee and chocolate drink that works hot in winter and iced in summer.',
+    packClaims: ['Just add hot or cold milk', 'Rich mocha flavour', 'Premium quality', 'Energy booster', 'No preservatives'],
+    packSizes: [], // TODO: confirm pack size(s)
+    prep: ['Add 180 ml chilled milk to a blender.', 'Add 50 gm Mocha Coffee Premix.', 'Add 5 to 6 ice cubes.', 'Blend for 1 minute until smooth and thick.'],
+    theme: { bg: '#D9A066', ink: '#2A1610', accent: '#4A2A1A', glow: '#F0C48C' },
+  },
 ];
 
 export const faqs = [
   {
     q: 'How do I prepare the premix shakes?',
-    a: 'Coffee Frappe and Vanilla Frappe: add chilled milk, blend and enjoy. Hot Chocolate: add hot milk, mix and enjoy. Cold Coco: add ice and chilled milk, add the premix and blend. Exact quantities are printed on each pack.',
+    a: 'Coffee Frappe, Choco Frappe and Vanilla Frappe: add chilled milk, blend and enjoy. Mocha Coffee: add hot or cold milk. Hot Chocolate: add hot milk, mix and enjoy. Cold Coco: add ice and chilled milk, add the premix and blend. Exact quantities are printed on each pack.',
   },
   { q: 'How long does preparation take?', a: 'Not long at all. You just add milk and mix or blend.' },
-  { q: 'What flavours are available?', a: 'Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.' },
+  { q: 'What flavours are available?', a: 'Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate.' },
   { q: 'Can individuals order?', a: 'Yes. Tap Order now to order on WhatsApp, or start with a 100 gm trial pack for ₹69 to try them first.' },
   { q: 'Do you offer bulk orders?', a: 'Yes. Send us a bulk enquiry with your business details and the quantity you need, and our team will get back to you.' },
   { q: 'Can I use these premixes in my café?', a: 'Yes. They’re made for cafés, restaurants, juice shops and food stalls that want the same shake every time, without a long recipe.' },

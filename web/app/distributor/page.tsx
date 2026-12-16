@@ -15,7 +15,7 @@ import StepCards from '@/components/StepCards';
 
 const title = 'Become an AE Foods Distributor | Shake Premix Distributorship';
 const description =
-  'Distribute AE Foods shake premix in your city: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate for cafés, hotels and restaurants. Talk to us on WhatsApp.';
+  'Distribute AE Foods shake premix in your city: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate for cafés, hotels and restaurants. Talk to us on WhatsApp.';
 
 export const metadata: Metadata = {
   title,
@@ -33,7 +33,7 @@ const wa = (text: string, track = 'distributor_whatsapp') => ({ href: waUrl(text
 const WHY: [string, string, string][] = [
   ['bolt', 'Easy to sell in', 'Cafés get a thick shake with just milk, ice and a blender. No new machine, no barista.'],
   ['heart', 'Shakes people come back for', 'Thick and smooth, no ice cream needed, sweetened with jaggery powder or monk fruit.'],
-  ['store', 'One range, many outlets', 'Cafés, hotels, restaurants and shake counters can all use the same four packs.'],
+  ['store', 'One range, many outlets', 'Cafés, hotels, restaurants and shake counters can all use the same six packs.'],
   ['box', 'Reorders, not one-offs', 'A premix gets used every day, so the outlets you supply keep coming back for more.'],
 ];
 
@@ -45,7 +45,7 @@ const WHO: [string, string][] = [
 ];
 
 const GET: [string, string][] = [
-  ['Steady supply', 'All four flavours, Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate, restocked when you need them.'],
+  ['Steady supply', 'All six flavours, Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate, restocked when you need them.'],
   ['Trial packs', 'Cafés can try a 100 gm trial pack for ₹69 before they order from you.'],
   ['Team support', 'Questions, stock and orders, all on one WhatsApp chat with the AE Foods team.'],
   ['Details on WhatsApp', 'Margins and other details are shared with you one to one on WhatsApp.'],
@@ -104,7 +104,7 @@ export default function Distributor() {
                 Distribute<br />AE Foods<br /><em>in your city.</em>
               </h1>
               <p className="max-w-[44ch] text-[clamp(1.02rem,1.3vw,1.15rem)] text-paper/78">
-                We are looking for distributors for our Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premixes. A product cafés use every day and reorder every week.
+                We are looking for distributors for our Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate premixes. A product cafés use every day and reorder every week.
               </p>
               <div className="-mx-12 mt-8 -mb-12 flex flex-wrap gap-3 px-12 pb-12 max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.1rem]" {...wa(DIST_MSG)}>
@@ -151,10 +151,10 @@ export default function Distributor() {
           <div className="wrap">
             <div className={cx(head, 'reveal mx-auto text-center [&>p]:mx-auto')}>
               <p className={kicker}>The range</p>
-              <h2 className={h2}>Four flavours<br /><em>to distribute.</em></h2>
+              <h2 className={h2}>Six flavours<br /><em>to distribute.</em></h2>
               <p className={lead}>Hot and cold, for every season. Tap a pack to see the flavour.</p>
             </div>
-            <ul className="grid grid-cols-4 gap-[18px] max-[1100px]:grid-cols-2 max-sm:gap-2.5">
+            <ul className="grid grid-cols-3 gap-[18px] max-[1100px]:grid-cols-2 max-sm:gap-2.5">
               {products.map((p, i) => (
                 <li key={p.slug} className="reveal" style={{ '--i': i } as React.CSSProperties}>
                   <a

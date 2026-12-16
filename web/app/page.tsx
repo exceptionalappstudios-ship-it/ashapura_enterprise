@@ -21,7 +21,7 @@ import ProblemsFixed from '@/components/bulk/ProblemsFixed';
 
 const title = 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate';
 const description =
-  'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.';
+  'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.';
 
 export const metadata: Metadata = {
   title,
@@ -59,7 +59,7 @@ export default function Home() {
             <div className="relative h-[min(78svh,700px)] [container-type:size] max-md:h-[52svh] max-md:max-h-[470px]">
               <HeroLine
                 video={url('assets/img/hero/powder.mp4')}
-                packs={['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate'].map((slug) => {
+                packs={['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate', 'mocha-coffee', 'choco-frappe'].map((slug) => {
                   const p = products.find((x) => x.slug === slug)!;
                   return { slug, href: url(`products/${slug}/`), eager: slug === 'cold-coco', alt: `AE Foods Instant ${p.name} premix pouch`, src: url(`assets/img/products/${slug}-480.webp`), srcSet: [360, 480, 640, 900].map((w) => `${url(`assets/img/products/${slug}-${w}.webp`)} ${w}w`).join(', ') };
                 })}
@@ -92,7 +92,7 @@ export default function Home() {
           head={
             <div className="wrap reveal relative z-3 text-center">
               <h2 className={h2}>Pick your favourite.</h2>
-              <p className={cx(lead, 'mx-auto mt-3.5 text-inherit! opacity-75')}>Four instant premixes. One scoop, a glass of milk and you’re done.</p>
+              <p className={cx(lead, 'mx-auto mt-3.5 text-inherit! opacity-75')}>Six instant premixes. One scoop, a glass of milk and you’re done.</p>
             </div>
           }
           items={products.map((p) => ({
@@ -138,7 +138,7 @@ export default function Home() {
               <p className={kicker}>For shake lovers</p>
               <h3 className={panelH3}>Your favourite shakes, whenever you crave them.</h3>
               <ul className="grid max-w-[26ch] gap-2.5 font-semibold">
-                {['Just add milk and blend', 'Ready in a few minutes', 'Four flavours, hot and cold'].map((t) => <li key={t} className="flex items-start gap-2.5">{check} {t}</li>)}
+                {['Just add milk and blend', 'Ready in a few minutes', 'Six flavours, hot and cold'].map((t) => <li key={t} className="flex items-start gap-2.5">{check} {t}</li>)}
               </ul>
               <div aria-hidden="true" className="absolute -right-2.5 -bottom-10 -z-10 h-[70%] w-[62%] max-md:right-[4%] max-md:-bottom-[30px] max-md:h-[280px] max-md:w-[92%]">
                 {products.slice(0, 3).map((p, i) => (
@@ -318,7 +318,7 @@ const FAN = [
 ];
 const BIZ: [string, string][] = [
   ['Easy preparation', 'Just add milk. New staff learn it in minutes.'],
-  ['Four flavours, hot & cold', 'A fuller menu from a single supplier.'],
+  ['Six flavours, hot & cold', 'A fuller menu from a single supplier.'],
   ['Consistent every cup', 'Same taste, every order, every outlet.'],
   ['Made for food outlets', 'Cafés, juice shops, kiosks and restaurants.'],
   ['Bulk supply', 'Order in the quantities your business needs.'],

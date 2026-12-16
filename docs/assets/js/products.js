@@ -51,5 +51,31 @@ window.AE_PRODUCTS = [
    "accent": "#5B1E57",
    "glow": "#FFC47A"
   }
+ },
+ {
+  "slug": "choco-frappe",
+  "name": "Choco Frappe Premix",
+  "short": "Choco Frappe",
+  "packSizes": [
+   "500 gm"
+  ],
+  "theme": {
+   "bg": "#F4DE8A",
+   "ink": "#2E180F",
+   "accent": "#5A3420",
+   "glow": "#FFE9A0"
+  }
+ },
+ {
+  "slug": "mocha-coffee",
+  "name": "Mocha Coffee Premix",
+  "short": "Mocha Coffee",
+  "packSizes": [],
+  "theme": {
+   "bg": "#D9A066",
+   "ink": "#2A1610",
+   "accent": "#4A2A1A",
+   "glow": "#F0C48C"
+  }
  }
 ];

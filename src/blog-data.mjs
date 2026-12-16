@@ -102,7 +102,7 @@ export const posts = [
 </ul>
 
 <h2>Where AE Foods fits in</h2>
-<p>AE Foods makes <a class="link" href="../../products/cold-coco/">Instant Cold Coco Premix</a> along with Coffee Frappe, Vanilla Frappe and Hot Chocolate premixes, so you can start with one flavour and add more when you are ready. If you are planning a cold coco counter in Vadodara, order a trial pack to test it with your own milk and blender, or send us a <a class="link" href="../../bulk-orders/">bulk enquiry</a> to talk about regular supply.</p>
+<p>AE Foods makes <a class="link" href="../../products/cold-coco/">Instant Cold Coco Premix</a> along with Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate premixes, so you can start with one flavour and add more when you are ready. If you are planning a cold coco counter in Vadodara, order a trial pack to test it with your own milk and blender, or send us a <a class="link" href="../../bulk-orders/">bulk enquiry</a> to talk about regular supply.</p>
 `,
   },
   {
@@ -173,7 +173,7 @@ export const posts = [
 <p>Keep pouches sealed, in a cool and dry place, away from steam and direct sunlight. Always use a dry scoop, since moisture is what spoils powder mixes. Follow the storage and preparation instructions printed on the pack.</p>
 
 <h2>Try it in your café</h2>
-<p>AE Foods supplies Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premixes for cafés, restaurants and food businesses. Several cafés already serve them. The easiest way to decide is to order a trial pack and make a few drinks with your own milk and blender. When you are ready for regular stock, send a <a class="link" href="../../bulk-orders/">bulk enquiry</a> and we will get back to you.</p>
+<p>AE Foods supplies Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate premixes for cafés, restaurants and food businesses. Several cafés already serve them. The easiest way to decide is to order a trial pack and make a few drinks with your own milk and blender. When you are ready for regular stock, send a <a class="link" href="../../bulk-orders/">bulk enquiry</a> and we will get back to you.</p>
 `,
   },
   {

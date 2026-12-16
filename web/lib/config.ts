@@ -8,6 +8,8 @@ export const config = {
     'coffee-frappe': {},
     'vanilla-frappe': {},
     'hot-chocolate': { '100 gm': null },
+    'choco-frappe': { '500 gm': null },
+    'mocha-coffee': {},
   } as Record<string, Record<string, number | null>>,
   GA_MEASUREMENT_ID: '',
   META_PIXEL_ID: '',
