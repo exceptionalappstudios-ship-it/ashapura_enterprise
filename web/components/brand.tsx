@@ -44,6 +44,7 @@ const variants = {
   ghostLight: `border-[1.5px] border-paper/35 text-paper hover:border-paper hover:bg-paper/8`,
   wa: `${glow} bg-wa text-[#07361a] shadow-[0_14px_28px_-14px_rgba(37,211,102,.8)]`,
   // bright yellow primary CTA with a pulse, and a light sheen on hover
+  navPop: `${glow} bg-pop text-cocoa-2 font-extrabold! shadow-[0_0_0_2px_rgba(255,255,255,.28),0_10px_26px_-10px_rgba(246,196,49,.9)] hover:bg-[#ffd34d]`,
   pop:
     'pop-glow isolation-auto! bg-pop text-cocoa-2 font-extrabold! hover:bg-[#ffd34d] after:z-0 ' +
     // the sheen moves its background, not itself, so the button needs no overflow clip and Safari keeps the whole glow

@@ -277,11 +277,12 @@ const HERO_FRAMES = existsSync(join(HERO_DIR, 'd')) ? readdirSync(join(HERO_DIR,
 const COCO_FRAMES = existsSync(join(COCO_DIR, 'd')) ? readdirSync(join(COCO_DIR, 'd')).filter((f) => f.endsWith('.webp')).length : 0;
 const glass = (r, p, { cls = '', sizes = '(max-width: 700px) 50vw, 360px', eager = false } = {}) =>
   has(`glass-${p.slug}-900.webp`)
-    ? `<img class="${cls}" src="${sc(r, `glass-${p.slug}-900.webp`)}" srcset="${sc(r, `glass-${p.slug}-480.webp`)} 480w, ${sc(r, `glass-${p.slug}-900.webp`)} 900w" sizes="${sizes}" width="900" height="1355" alt="${esc(p.short)} made with AE Foods premix" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    ? `<img class="${cls}" src="${sc(r, `glass-${p.slug}-900.webp`)}" srcset="${sc(r, `glass-${p.slug}-480.webp`)} 480w, ${has(`glass-${p.slug}-640.webp`) ? `${sc(r, `glass-${p.slug}-640.webp`)} 640w, ` : ''}${sc(r, `glass-${p.slug}-900.webp`)} 900w" sizes="${sizes}" width="900" height="1355" alt="${esc(p.short)} made with AE Foods premix" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
     : '';
 const duo = (r, p, opts = {}) => {
-  const g = glass(r, p, { cls: 'duo__glass', ...opts });
-  return `<div class="duo ${g ? '' : 'duo--solo'}">${pouch(r, p, { cls: 'duo__pouch', eager: opts.eager, sizes: opts.sizes, alt: `AE Foods ${p.name} pouch` })}${g}</div>`;
+  // the glass fills 66% and the pouch 56% of the duo's width, so each gets its own sizes hint
+  const g = glass(r, p, { cls: 'duo__glass', ...opts, sizes: opts.glassSizes || opts.sizes });
+  return `<div class="duo ${g ? '' : 'duo--solo'}">${pouch(r, p, { cls: 'duo__pouch', eager: opts.eager, sizes: opts.pouchSizes || opts.sizes, alt: `AE Foods ${p.name} pouch` })}${g}</div>`;
 };
 const photo = (r, n, alt, cls = '', sizes = '100vw') =>
   has(`${n}-1600.webp`)
@@ -303,7 +304,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   <div class="hb__glow" aria-hidden="true"></div>
   <div class="wrap hb__in">
     <div class="hb__stage">
-      <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${r}assets/img/hero/powder.mp4"></video>
+      <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" poster="${r}assets/img/hero/powder-poster.webp" data-src="${r}assets/img/hero/powder.mp4"></video>
       <div class="hb__row">${['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate', 'mocha-coffee', 'choco-frappe'].map((slug, i) => { const p = products.find((x) => x.slug === slug); const alt = `AE Foods Instant ${esc(p.name)} premix pouch`; const im = slug === 'cold-coco' ? pouch(r, p, { eager: true, sizes: '(max-width: 900px) 120px, 210px', alt }) : `<img data-src="${img(r, p.slug, 480)}" data-srcset="${srcset(r, p.slug)}" sizes="(max-width: 900px) 120px, 210px" width="900" height="${Math.round(900 * 1511 / 990)}" alt="${alt}" decoding="async">`; return `<a class="hb__p hb__p--${i}" href="${r}products/${slug}/">${im}</a>`; }).join('')}</div>
     </div>
     <div class="hb__copy">
@@ -372,7 +373,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
     </div>
     <ul class="fw__wheel" aria-live="polite">
       ${products.map((p, i) => `<li class="fw__item${i === 0 ? ' is-active' : ''}" data-fw-item="${i}" style="--d:${i === 0 ? 0 : i <= products.length / 2 ? i : i - products.length}">
-        <button type="button" class="fw__pick" data-fw-go="${i}" aria-label="Show ${esc(p.name)}">${duo(r, p, { sizes: '(max-width: 700px) 70vw, 420px' })}</button>
+        <button type="button" class="fw__pick" data-fw-go="${i}" aria-label="Show ${esc(p.name)}">${duo(r, p, { glassSizes: '(max-width: 700px) 48vw, 260px', pouchSizes: '(max-width: 700px) 42vw, 220px' })}</button>
       </li>`).join('')}
     </ul>
     <button type="button" class="fw__arrow fw__arrow--prev" data-fw-prev aria-label="Previous flavour">${icon('arrow')}</button>
@@ -658,9 +659,9 @@ function productPage(p) {
 </section>`;
 }
 
-const card = (p, r, i = 0) => `
+const card = (p, r, i = 0, eager = false) => `
 <article class="pcard reveal" style="--bg:${p.theme.bg};--ink:${p.theme.ink};--accent:${p.theme.accent};--i:${i}">
-  <a class="pcard__media" href="${r}products/${p.slug}/" aria-label="${esc(p.name)}">${duo(r, p, { sizes: '(max-width: 700px) 40vw, 220px' })}</a>
+  <a class="pcard__media" href="${r}products/${p.slug}/" aria-label="${esc(p.name)}">${duo(r, p, { sizes: '(max-width: 700px) 40vw, 220px', eager })}</a>
   <div class="pcard__body">
     <p class="eyebrow">${p.serve}</p>
     <h3><a href="${r}products/${p.slug}/">${p.name}</a></h3>
@@ -681,7 +682,7 @@ const listing = (r) => `
   <h1 class="h1">Instant shake premixes</h1>
   <p class="lead lead--light">Six flavours, made for home cravings and busy counters. Order on WhatsApp, start with a trial pack, or ask about bulk supply.</p>
 </div></section>
-<section class="section"><div class="wrap"><div class="cards cards--4">${products.map((p, i) => card(p, r, i)).join('')}</div></div></section>
+<section class="section"><div class="wrap"><div class="cards cards--4">${products.map((p, i) => card(p, r, i, i === 0)).join('')}</div></div></section>
 <section class="section split"><div class="wrap"><article class="split__card split__card--b2b reveal">
   <p class="eyebrow eyebrow--light">Buying for a business?</p>
   <h3>Bulk shake premix supply for cafés, restaurants and distributors.</h3>
