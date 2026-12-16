@@ -16,6 +16,8 @@ window.AE_CONFIG = {
     'coffee-frappe': {},
     'vanilla-frappe': {},
     'hot-chocolate': { '100 gm': null },
+    'choco-frappe': { '500 gm': null },
+    'mocha-coffee': {},
   },
 
   // Optional: an HTTPS form endpoint (e.g. Formspree, Web3Forms, Google Apps Script)
