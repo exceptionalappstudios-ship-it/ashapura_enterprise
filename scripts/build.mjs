@@ -295,7 +295,7 @@ const STRETCH = [
   ['Qui', 'i', 'ck', 'Just add milk. Ready in minutes.'],
 ];
 
-const HERO_WORD = { 'cold-coco': 'Coco', 'coffee-frappe': 'Coffee', 'vanilla-frappe': 'Vanilla', 'hot-chocolate': 'Choco' };
+const HERO_WORD = { 'cold-coco': 'Coco', 'coffee-frappe': 'Coffee', 'vanilla-frappe': 'Vanilla', 'hot-chocolate': 'Choco', 'choco-frappe': 'Frappe', 'mocha-coffee': 'Mocha' };
 function home(r) {
   const p0 = products[0];
   return `
@@ -304,7 +304,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
   <div class="wrap hb__in">
     <div class="hb__stage">
       <video class="hb__burst" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="${r}assets/img/hero/powder.mp4"></video>
-      <div class="hb__row">${['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate'].map((slug, i) => { const p = products.find((x) => x.slug === slug); const alt = `AE Foods Instant ${esc(p.name)} premix pouch`; const im = slug === 'cold-coco' ? pouch(r, p, { eager: true, sizes: '(max-width: 900px) 120px, 210px', alt }) : `<img data-src="${img(r, p.slug, 480)}" data-srcset="${srcset(r, p.slug)}" sizes="(max-width: 900px) 120px, 210px" width="900" height="${Math.round(900 * 1511 / 990)}" alt="${alt}" decoding="async">`; return `<a class="hb__p hb__p--${i}" href="${r}products/${slug}/">${im}</a>`; }).join('')}</div>
+      <div class="hb__row">${['coffee-frappe', 'cold-coco', 'vanilla-frappe', 'hot-chocolate', 'mocha-coffee', 'choco-frappe'].map((slug, i) => { const p = products.find((x) => x.slug === slug); const alt = `AE Foods Instant ${esc(p.name)} premix pouch`; const im = slug === 'cold-coco' ? pouch(r, p, { eager: true, sizes: '(max-width: 900px) 120px, 210px', alt }) : `<img data-src="${img(r, p.slug, 480)}" data-srcset="${srcset(r, p.slug)}" sizes="(max-width: 900px) 120px, 210px" width="900" height="${Math.round(900 * 1511 / 990)}" alt="${alt}" decoding="async">`; return `<a class="hb__p hb__p--${i}" href="${r}products/${slug}/">${im}</a>`; }).join('')}</div>
     </div>
     <div class="hb__copy">
       <p class="kicker kicker--light">AE Foods · Instant shake premix</p>
@@ -328,7 +328,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
         <a class="btn btn--ghost-light btn--lg" href="#flavours">Explore flavours</a>
       </div>
       <ul class="hero__proof">
-        <li>${icon('check')} 4 flavours</li><li>${icon('check')} Just add milk</li><li>${icon('check')} For home &amp; business</li>
+        <li>${icon('check')} 6 flavours</li><li>${icon('check')} Just add milk</li><li>${icon('check')} For home &amp; business</li>
       </ul>
     </div>
     <div class="hero__stage">
@@ -363,7 +363,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
 <section class="fw" id="flavours" data-fw style="--fbg:${products[0].theme.bg};--fink:${products[0].theme.ink};--facc:${products[0].theme.accent}">
   <div class="fw__head wrap reveal">
     <h2 class="h2">Pick your favourite.</h2>
-    <p class="lead">Four instant premixes. One scoop, a glass of milk and you’re done.</p>
+    <p class="lead">Six instant premixes. One scoop, a glass of milk and you’re done.</p>
   </div>
   <div class="fw__stage">
     <div class="fw__disc" aria-hidden="true">
@@ -445,7 +445,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
       <ul class="aud2__list">
         <li>${icon('check')} Just add milk and blend</li>
         <li>${icon('check')} Ready in a few minutes</li>
-        <li>${icon('check')} Four flavours, hot and cold</li>
+        <li>${icon('check')} Six flavours, hot and cold</li>
       </ul>
       <div class="aud2__packs" aria-hidden="true">${products.slice(0, 3).map((p, i) => `<div class="aud2__pack" style="--i:${i}">${pouch(r, p, { alt: '', sizes: '200px' })}</div>`).join('')}</div>
     </article>
@@ -472,7 +472,7 @@ ${BURST ? `<section class="hb" data-hb aria-label="AE Foods Cold Coco">
     <ul class="biz__list">
       ${[
         ['Easy preparation', 'Just add milk. New staff learn it in minutes.'],
-        ['Four flavours, hot & cold', 'A fuller menu from a single supplier.'],
+        ['Six flavours, hot & cold', 'A fuller menu from a single supplier.'],
         ['Consistent every cup', 'Same taste, every order, every outlet.'],
         ['Made for food outlets', 'Cafés, juice shops, kiosks and restaurants.'],
         ['Bulk supply', 'Order in the quantities your business needs.'],
@@ -627,7 +627,7 @@ function productPage(p) {
     </article>
     <article class="pd-card reveal" style="--i:1">
       <h2>How to prepare</h2>
-      ${p.prep ? `<ol class="prep">${p.prep.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p class="tbc">Exact quantities as printed on the pack (ratio to be confirmed for the website).</p>` : `<p class="tbc">Preparation instructions to be confirmed.</p>`}
+      ${p.prep ? `<ol class="prep">${p.prep.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>${p.prep.some((x) => /\d/.test(x)) ? '' : '<p class="tbc">Exact quantities as printed on the pack (ratio to be confirmed for the website).</p>'}` : `<p class="tbc">Preparation instructions to be confirmed.</p>`}
     </article>
     <article class="pd-card pd-card--wide reveal" style="--i:2">
       <h2>Specifications</h2>
@@ -679,7 +679,7 @@ const listing = (r) => `
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow eyebrow--light">Shop</p>
   <h1 class="h1">Instant shake premixes</h1>
-  <p class="lead lead--light">Four flavours, made for home cravings and busy counters. Order on WhatsApp, start with a trial pack, or ask about bulk supply.</p>
+  <p class="lead lead--light">Six flavours, made for home cravings and busy counters. Order on WhatsApp, start with a trial pack, or ask about bulk supply.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="cards cards--4">${products.map((p, i) => card(p, r, i)).join('')}</div></div></section>
 <section class="section split"><div class="wrap"><article class="split__card split__card--b2b reveal">
@@ -743,7 +743,7 @@ const bulkPage = (r) => `
   <p class="lead lead--light">Bulk shake premix supply for cafés, restaurants, juice shops, hotels and distributors. Message us on WhatsApp and we’ll get back to you.</p>
 </div></section>
 <section class="section usp"><div class="wrap"><div class="usp__grid usp__grid--3">
-  ${[['store', 'For cafés & restaurants', 'Add thick, café-style shakes to your menu without complicated prep.'], ['box', 'Bulk supply', 'All four flavours available for bulk orders.'], ['party', 'Distributors', 'Want to stock AE Foods in your area? Message us on WhatsApp.']].map(([ic, t, d], i) => `<article class="usp__card reveal" style="--i:${i}"><div class="usp__icon">${icon(ic)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}
+  ${[['store', 'For cafés & restaurants', 'Add thick, café-style shakes to your menu without complicated prep.'], ['box', 'Bulk supply', 'All six flavours available for bulk orders.'], ['party', 'Distributors', 'Want to stock AE Foods in your area? Message us on WhatsApp.']].map(([ic, t, d], i) => `<article class="usp__card reveal" style="--i:${i}"><div class="usp__icon">${icon(ic)}</div><h3>${t}</h3><p>${d}</p></article>`).join('')}
 </div></div></section>
 <section class="section bulk" id="enquiry"><div class="wrap bulk__grid">
   <div class="bulk__info">
@@ -836,12 +836,12 @@ const add = (path, opts) => { pages.push(path); if (NEXT_PAGES.includes(path)) r
 add('', {
   isHome: true, bodyClass: 'home',
   title: 'AE Foods | Instant Shake Premixes: Cold Coco, Frappe & Hot Chocolate',
-  description: 'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.',
+  description: 'Instant milkshake premixes by AE Foods: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate. Ready in minutes at home, plus bulk shake premix supply for cafés, restaurants and distributors.',
   body: home, jsonld: [faqLd], extraHead: blogCss,
 });
 add('products/', {
   title: 'Shop Instant Shake Premixes | AE Foods',
-  description: 'Shop AE Foods instant shake premixes: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Ready-to-make shakes for home and business.',
+  description: 'Shop AE Foods instant shake premixes: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate. Ready-to-make shakes for home and business.',
   body: listing,
 });
 for (const p of products) {
@@ -862,7 +862,7 @@ for (const p of products) {
 }
 add('bulk-orders/', {
   title: 'Bulk Shake Premix Supplier for Cafés & Restaurants | AE Foods',
-  description: 'Wholesale shake premix from AE Foods. Bulk supply of Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix for cafés, restaurants, hotels and distributors.',
+  description: 'Wholesale shake premix from AE Foods. Bulk supply of Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate premix for cafés, restaurants, hotels and distributors.',
   body: bulkPage,
 });
 add('checkout/', { title: 'Order on WhatsApp | AE Foods', description: 'Place your AE Foods order on WhatsApp.', noindex: true, body: simple('Order on WhatsApp', `<p>We take all orders on WhatsApp. Tap below, tell us the flavours and number of packs you need, and we’ll reply with the price and delivery details.</p><p><a class="btn btn--wa btn--lg" href="#" data-wa-link data-wa-text="Hi AE Foods, I'd like to place an order.">${icon('wa')} Order on WhatsApp</a></p>`) });

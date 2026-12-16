@@ -1,8 +1,8 @@
-:HL["/ashapura_enterprise/_next/static/chunks/3hnhnahs3_nql.css","style"]
+:HL["/ashapura_enterprise/_next/static/chunks/3wayhg_ylhsm0.css","style"]
 :HL["/ashapura_enterprise/_next/static/media/anton_latin.p.2c_xnsc2yf3c2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/_next/static/media/plus_jakarta_sans_latin.p.1nsast9qgxif8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ashapura_enterprise/assets/img/logo-160.webp","image"]
 :HL["/ashapura_enterprise/assets/img/bulk/hero-poster.webp","image",{"imageSrcSet":"/ashapura_enterprise/assets/img/bulk/hero-poster-800.webp 800w, /ashapura_enterprise/assets/img/bulk/hero-poster.webp 1280w","imageSizes":"100vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"bulk-orders","h":64,"c":"$Q2"}]]
-0:{"b":"Ks4qc8UJOfLsOo0oIvboD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"clGybS50CQAEQH1P0w7_G","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

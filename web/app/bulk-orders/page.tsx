@@ -15,7 +15,7 @@ import ProblemsFixed from '@/components/bulk/ProblemsFixed';
 
 const title = 'Bulk Shake Premix for Cafés, Hotels & Restaurants | AE Foods';
 const description =
-  'Buy AE Foods shake premix in bulk for your café, hotel or restaurant: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate. Get your bulk price on WhatsApp.';
+  'Buy AE Foods shake premix in bulk for your café, hotel or restaurant: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate. Get your bulk price on WhatsApp.';
 
 export const metadata: Metadata = {
   title,
@@ -61,7 +61,7 @@ const FAQS: [string, string][] = [
   ['Do you deliver to my city?', 'Tell us your city on WhatsApp and we will confirm delivery for your area.'],
   ['Can I try it before ordering in bulk?', 'Yes. Order a 100 gm trial pack of any flavour for ₹69 and try it with your own milk and blender.'],
   ['Do my staff need training?', 'No. Add milk and ice, add the premix and blend. New staff can learn it in minutes.'],
-  ['Which flavours can I order in bulk?', 'All four: Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate.'],
+  ['Which flavours can I order in bulk?', 'All six: Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate.'],
 ];
 const jsonLd = [
   {
@@ -101,7 +101,7 @@ export default function BulkOrders() {
                 Thick shakes<br />for your café,<br /><em>in bulk.</em>
               </h1>
               <p className="max-w-[44ch] text-[clamp(1.02rem,1.3vw,1.15rem)] text-paper/78">
-                Cold Coco, Coffee Frappe, Vanilla Frappe and Hot Chocolate premix, supplied in bulk. The same thick shake every time, whoever is making it.
+                Cold Coco, Coffee Frappe, Choco Frappe, Mocha Coffee, Vanilla Frappe and Hot Chocolate premix, supplied in bulk. The same thick shake every time, whoever is making it.
               </p>
               <div className="-mx-12 mt-8 -mb-12 flex flex-wrap gap-3 px-12 pb-12 max-md:flex-col max-md:gap-2.5">
                 <ButtonLink variant="pop" size="lg" className="max-md:w-full max-md:py-5 max-md:text-[1.1rem]" {...wa(BULK_MSG)}>
@@ -164,11 +164,11 @@ export default function BulkOrders() {
         <section id="flavours" className={cx(section, 'scroll-mt-4 bg-cream')}>
           <div className="wrap">
             <div className={cx(head, 'reveal mx-auto text-center [&>p]:mx-auto')}>
-              <p className={kicker}>Four flavours</p>
+              <p className={kicker}>Six flavours</p>
               <h2 className={h2}>Pick your <em>flavours.</em></h2>
               <p className={lead}>Tap a flavour to ask for its bulk price on WhatsApp.</p>
             </div>
-            <ul className="grid grid-cols-4 gap-[18px] max-[1100px]:grid-cols-2 max-sm:gap-2.5">
+            <ul className="grid grid-cols-3 gap-[18px] max-[1100px]:grid-cols-2 max-sm:gap-2.5">
               {products.map((p, i) => (
                 <li
                   key={p.slug}

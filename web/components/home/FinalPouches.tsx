@@ -2,7 +2,7 @@
 import { useRef, type ReactNode } from 'react';
 import { useScrollFrame } from '../hooks';
 
-const POS = ['left-[4%] top-[10%] [--rot:-16deg]', 'right-[5%] top-[8%] [--rot:14deg]', 'left-[9%] bottom-[6%] [--rot:10deg]', 'right-[9%] bottom-[4%] [--rot:-12deg]'];
+const POS = ['left-[4%] top-[10%] [--rot:-16deg]', 'right-[5%] top-[8%] [--rot:14deg]', 'left-[9%] bottom-[6%] [--rot:10deg]', 'right-[9%] bottom-[4%] [--rot:-12deg]', 'left-[-1%] top-[42%] [--rot:7deg] max-md:hidden', 'right-[-1%] top-[40%] [--rot:-8deg] max-md:hidden'];
 
 /** Pouches around the final call to action drift at different speeds as you scroll */
 export default function FinalPouches({ pouches }: { pouches: ReactNode[] }) {
