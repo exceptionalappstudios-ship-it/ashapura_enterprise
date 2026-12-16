@@ -1200,3 +1200,7 @@ body.menu-open .nav { position: fixed; }
 /* Speed (Dec 16): the blast's first frame is shown as a poster from the start, so the hero
    paints right away (better LCP) and the video then plays on from that same frame. */
 .hb__burst { opacity: 1; }
+
+/* Nav trial button: bright yellow so it stands out on the dark hero and the light header */
+.nav__sample { background: #f6c431; color: var(--cocoa-2); font-weight: 800; box-shadow: 0 0 0 2px rgba(255, 255, 255, .28), 0 10px 26px -10px rgba(246, 196, 49, .9); }
+.nav__sample:hover { background: #ffd34d; }
